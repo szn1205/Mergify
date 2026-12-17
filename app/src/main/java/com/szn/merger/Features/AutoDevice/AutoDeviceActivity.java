@@ -6,21 +6,14 @@ import static com.szn.merger.Features.AutoDevice.AutoDeviceManager.listSplits;
 import static com.szn.merger.Features.AutoDevice.AutoDeviceManager.selectedSplits;
 
 import android.app.Activity;
-import android.graphics.Color;
-import android.graphics.drawable.ColorDrawable;
 import android.os.Bundle;
 import android.util.DisplayMetrics;
-import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
-import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
 import android.widget.EditText;
 import android.widget.ImageButton;
-import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.PopupWindow;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -30,14 +23,14 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.button.MaterialButton;
-import com.google.android.material.card.MaterialCardView;
-import com.google.android.material.radiobutton.MaterialRadioButton;
-import com.szn.merger.Utils.CustomView.CustomSwitchItem;
 import com.szn.merger.R;
-import com.szn.merger.Utils.Helpers.ThemeManager;
 import com.szn.merger.Utils.Adapter.CheckBoxAdapter;
+import com.szn.merger.Utils.CustomView.CustomDropdownItem;
+import com.szn.merger.Utils.CustomView.CustomSwitchItem;
+import com.szn.merger.Utils.Helpers.ThemeManager;
 import com.szn.merger.Utils.Helpers.Utils;
 
 import java.util.ArrayList;
@@ -47,19 +40,15 @@ import java.util.concurrent.CountDownLatch;
 
 public class AutoDeviceActivity extends AppCompatActivity {
     BottomSheetDialog bottomSheetDialog;
+    CustomDropdownItem ABIDropdown, DPIDropdown, LANGUAGEDropdown, fallbackDropdown;
     private RecyclerView recyclerCustom;
-    ImageView availableSplitsCheck, dialogSelectorCheck;
-    TextView title, ABIMode, DPIMode, LANGUAGEMode, customPlaceholder, currentFallbackOption;
+    TextView title;
     EditText textOnSearch;
-    ImageButton backButton, nextButton;
     MaterialToolbar toolbar;
-    View universalPage, customPage, fallbackDialog;
+    ImageButton backButton;
     public static int currentCaller;
     private CheckBoxAdapter customAdapter;
-    MaterialRadioButton disabledRadio, fromDeviceRadio, customRadio;
     CustomSwitchItem autoDetect, autoConfig;
-    LinearLayout ABILinear, DPILinear, LANGUAGELinear;
-    MaterialCardView gotoABI, gotoDPI, gotoLANGUAGE;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -77,15 +66,9 @@ public class AutoDeviceActivity extends AppCompatActivity {
     private void initViews() {
         autoDetect = findViewById(R.id.AutoDetect);
         autoConfig = findViewById(R.id.AutoConfig);
-        ABILinear = findViewById(R.id.ABI);
-        DPILinear = findViewById(R.id.DPI);
-        LANGUAGELinear = findViewById(R.id.LANGUAGE);
-        gotoABI = findViewById(R.id.gotoABI);
-        gotoDPI = findViewById(R.id.gotoDPI);
-        gotoLANGUAGE = findViewById(R.id.gotoLANGUAGE);
-        ABIMode = findViewById(R.id.ABImode_placeholder);
-        DPIMode = findViewById(R.id.DPImode_placeholder);
-        LANGUAGEMode = findViewById(R.id.LANGUAGEmode_placeholder);
+        ABIDropdown = findViewById(R.id.ABI);
+        DPIDropdown = findViewById(R.id.DPI);
+        LANGUAGEDropdown = findViewById(R.id.LANGUAGE);
         toolbar = findViewById(R.id.toolbar);
     }
 
@@ -93,38 +76,10 @@ public class AutoDeviceActivity extends AppCompatActivity {
         autoDetect.setChecked(isAutoDetectEnabled(this));
         autoConfig.setChecked(isAutoConfigEnabled(this));
         toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
-        restorePlaceholder(AutoDeviceManager.ABI, ABIMode);
-        restorePlaceholder(AutoDeviceManager.DPI, DPIMode);
-        restorePlaceholder(AutoDeviceManager.LANGUAGE, LANGUAGEMode);
-    }
 
-    private void restorePlaceholder(int caller, TextView placeholder) {
-        String mode = AutoDeviceManager.getMode(this, caller);
-
-        switch (mode) {
-            case AutoDeviceManager.MODE_DISABLED:
-                placeholder.setText(R.string.mode_disabled);
-                break;
-
-            case AutoDeviceManager.MODE_FROM_DEVICE:
-                placeholder.setText(R.string.mode_from_device);
-                break;
-
-            case AutoDeviceManager.MODE_CUSTOM:
-                List<String> customModes = AutoDeviceManager.getCustomModes(this, caller);
-
-                if (customModes.isEmpty()) {
-                    AutoDeviceManager.saveMode(this, caller, AutoDeviceManager.MODE_DISABLED);
-                    placeholder.setText(R.string.mode_disabled);
-                } else {
-                    placeholder.setText(getString(R.string.custom_mode, android.text.TextUtils.join(", ", customModes)));
-                }
-                break;
-
-            default:
-                placeholder.setText(getString(R.string.custom_mode, mode));
-                break;
-        }
+        setupDropdown(ABIDropdown, AutoDeviceManager.ABI);
+        setupDropdown(DPIDropdown, AutoDeviceManager.DPI);
+        setupDropdown(LANGUAGEDropdown, AutoDeviceManager.LANGUAGE);
     }
 
     private void setupListener() {
@@ -137,110 +92,145 @@ public class AutoDeviceActivity extends AppCompatActivity {
             AutoDeviceManager.setAutoConfigEnabled(this, isChecked);
             updateState();
         });
-
-        ABILinear.setOnClickListener(v -> gotoABI.performClick());
-        DPILinear.setOnClickListener(v -> gotoDPI.performClick());
-        LANGUAGELinear.setOnClickListener(v -> gotoLANGUAGE.performClick());
-
-        gotoABI.setOnClickListener(view -> {
-            currentCaller = AutoDeviceManager.ABI;
-            showUniversalBottomSheet();
-        });
-
-        gotoDPI.setOnClickListener(view -> {
-            currentCaller = AutoDeviceManager.DPI;
-            showUniversalBottomSheet();
-        });
-
-        gotoLANGUAGE.setOnClickListener(view -> {
-            currentCaller = AutoDeviceManager.LANGUAGE;
-            showUniversalBottomSheet();
-        });
     }
 
-    private void showFallbackPopup(View anchor) {
-        View availableSplit = fallbackDialog.findViewById(R.id.availableSplit);
-        View splitPicker = fallbackDialog.findViewById(R.id.split_picker);
+    private void setupDropdown(CustomDropdownItem dropdown, int caller) {
+        dropdown.setOptions(getString(R.string.mode_disabled), getString(R.string.mode_from_device));
 
-        PopupWindow popupWindow = new PopupWindow(fallbackDialog, (int) (280 * getResources().getDisplayMetrics().density), ViewGroup.LayoutParams.WRAP_CONTENT, true);
-        popupWindow.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-        popupWindow.setOutsideTouchable(true);
-        popupWindow.setElevation(10 * getResources().getDisplayMetrics().density);
-        popupWindow.showAsDropDown(anchor, 0, 4, Gravity.END);
-
-        availableSplit.setOnClickListener(v -> {
-            AutoDeviceManager.saveFallbackMode(this, currentCaller, AutoDeviceManager.FALLBACK_MODE_AVAILABLE);
-            currentFallbackOption.setText(R.string.use_available_split);
-            availableSplitsCheck.setVisibility(View.VISIBLE);
-            dialogSelectorCheck.setVisibility(View.GONE);
-            popupWindow.dismiss();
+        dropdown.setCustomAction(getString(R.string.mode_custom), () -> {
+            currentCaller = caller;
+            showCustomBottomSheet();
         });
 
-        splitPicker.setOnClickListener(v -> {
-            AutoDeviceManager.saveFallbackMode(this, currentCaller, AutoDeviceManager.FALLBACK_MODE_DIALOG);
-            currentFallbackOption.setText(R.string.show_split_selector);
-            dialogSelectorCheck.setVisibility(View.VISIBLE);
-            availableSplitsCheck.setVisibility(View.GONE);
-            popupWindow.dismiss();
+        dropdown.setOnDismissListener(() -> {
+            int i = dropdown.getSelectedIndex();
+            if (i == 0) AutoDeviceManager.saveMode(this, caller, AutoDeviceManager.MODE_DISABLED);
+            else if (i == 1)
+                AutoDeviceManager.saveMode(this, caller, AutoDeviceManager.MODE_FROM_DEVICE);
         });
+
+        refreshDropdown(caller);
     }
 
-    private void showUniversalBottomSheet() {
+    private CustomDropdownItem getDropdown(int caller) {
+        switch (caller) {
+            case AutoDeviceManager.ABI:
+                return ABIDropdown;
+            case AutoDeviceManager.DPI:
+                return DPIDropdown;
+            default:
+                return LANGUAGEDropdown;
+        }
+    }
+
+    private void refreshDropdown(int caller) {
+        CustomDropdownItem dropdown = getDropdown(caller);
+        String mode = AutoDeviceManager.getMode(this, caller);
+
+        switch (mode) {
+            case AutoDeviceManager.MODE_DISABLED:
+                dropdown.setDefaultOption(getString(R.string.mode_disabled));
+                break;
+
+            case AutoDeviceManager.MODE_FROM_DEVICE:
+                dropdown.setDefaultOption(getString(R.string.mode_from_device));
+                break;
+
+            case AutoDeviceManager.MODE_CUSTOM:
+                List<String> customModes = AutoDeviceManager.getCustomModes(this, caller);
+                if (customModes.isEmpty()) {
+                    AutoDeviceManager.saveMode(this, caller, AutoDeviceManager.MODE_DISABLED);
+                    dropdown.setDefaultOption(getString(R.string.mode_disabled));
+                } else {
+                    dropdown.setDefaultOption("Custom: " + customModes.size() + " selected");
+                }
+                break;
+
+            default:
+                dropdown.setDefaultOption(getString(R.string.custom_mode, mode));
+                break;
+        }
+    }
+
+    private void showCustomBottomSheet() {
         bottomSheetDialog = new BottomSheetDialog(this);
-        View bottomSheetView = LayoutInflater.from(this).inflate(R.layout.auto_device_bottom_sheet, null);
-        bottomSheetDialog.setContentView(bottomSheetView);
+        View sheet = LayoutInflater.from(this).inflate(R.layout.auto_device_bottom_sheet, null);
+        bottomSheetDialog.setContentView(sheet);
 
-        MaterialCardView disabledCard = bottomSheetView.findViewById(R.id.disabledCard),
-                fromDeviceCard = bottomSheetView.findViewById(R.id.fromDeviceCard),
-                customCard = bottomSheetView.findViewById(R.id.customCard),
-                fallbackCard = bottomSheetView.findViewById(R.id.fallback);
+        backButton = sheet.findViewById(R.id.backButton);
+        title = sheet.findViewById(R.id.text_placeholder);
+        textOnSearch = sheet.findViewById(R.id.search_placeholder);
+        recyclerCustom = sheet.findViewById(R.id.recyclerCustom);
+        fallbackDropdown = sheet.findViewById(R.id.fallbackDropdown);
 
-        currentFallbackOption = bottomSheetView.findViewById(R.id.currentFallbackOption);
-        fallbackCard.setOnClickListener(anchor -> showFallbackPopup(anchor));
+        backButton.setOnClickListener(v -> bottomSheetDialog.dismiss());
 
-        universalPage = bottomSheetView.findViewById(R.id.universalPage);
-        customPage = bottomSheetView.findViewById(R.id.customPage);
+        bottomSheetDialog.setOnDismissListener(d -> {
+            if (customAdapter != null)
+                updateCustomUI(getStorageValues(customAdapter.getCheckedItems()));
+        });
 
-        title = bottomSheetView.findViewById(R.id.text_placeholder);
-        textOnSearch = bottomSheetView.findViewById(R.id.search_placeholder);
-        backButton = bottomSheetView.findViewById(R.id.backButton);
-        nextButton = bottomSheetView.findViewById(R.id.nextCustom);
-        recyclerCustom = bottomSheetView.findViewById(R.id.recyclerCustom);
-        customPlaceholder = bottomSheetView.findViewById(R.id.customSubtitle);
-        customRadio = bottomSheetView.findViewById(R.id.radioCustom);
-        disabledRadio = bottomSheetView.findViewById(R.id.radioDisabled);
-        fromDeviceRadio = bottomSheetView.findViewById(R.id.radioFromdevice);
+        setupFallbackDropdown();
+        setupCustomList();
 
-        nextButton.setOnClickListener(v -> customCard.performClick());
-        customRadio.setOnClickListener(v -> customCard.performClick());
-        disabledRadio.setOnClickListener(v -> disabledCard.performClick());
-        fromDeviceRadio.setOnClickListener(v -> fromDeviceCard.performClick());
-
-        restoreRadioState();
+        bottomSheetDialog.getBehavior().setSkipCollapsed(true);
+        bottomSheetDialog.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
         bottomSheetDialog.show();
+    }
 
-        disabledCard.setOnClickListener(v -> {
-            disabledRadio.setChecked(true);
-            fromDeviceRadio.setChecked(false);
-            customRadio.setChecked(false);
-            selectMode(AutoDeviceManager.MODE_DISABLED, getString(R.string.mode_disabled));
+    private void setupFallbackDropdown() {
+        String optAvailable = getString(R.string.use_available_split);
+        String optDialog = getString(R.string.show_split_selector);
+
+        fallbackDropdown.setOptions(optAvailable, optDialog);
+
+        boolean useAvailable = AutoDeviceManager.getFallbackMode(this, currentCaller)
+                .equals(AutoDeviceManager.FALLBACK_MODE_AVAILABLE);
+        fallbackDropdown.setDefaultOption(useAvailable ? optAvailable : optDialog);
+
+        fallbackDropdown.setOnDismissListener(() -> {
+            int i = fallbackDropdown.getSelectedIndex();
+            if (i == 0)
+                AutoDeviceManager.saveFallbackMode(this, currentCaller, AutoDeviceManager.FALLBACK_MODE_AVAILABLE);
+            else if (i == 1)
+                AutoDeviceManager.saveFallbackMode(this, currentCaller, AutoDeviceManager.FALLBACK_MODE_DIALOG);
         });
+    }
 
-        fromDeviceCard.setOnClickListener(v -> {
-            disabledRadio.setChecked(false);
-            fromDeviceRadio.setChecked(true);
-            customRadio.setChecked(false);
-            selectMode(AutoDeviceManager.MODE_FROM_DEVICE, getString(R.string.mode_from_device));
+    private void setupCustomList() {
+        recyclerCustom.setLayoutManager(new LinearLayoutManager(this));
+
+        String[] list;
+        switch (currentCaller) {
+            case AutoDeviceManager.ABI:
+                list = getResources().getStringArray(R.array.abi_list);
+                updateTextPlaceholder(title, textOnSearch, getString(R.string.label_abi));
+                break;
+            case AutoDeviceManager.DPI:
+                list = getResources().getStringArray(R.array.dpi_list);
+                updateTextPlaceholder(title, textOnSearch, getString(R.string.label_dpi));
+                break;
+            case AutoDeviceManager.LANGUAGE:
+                list = getResources().getStringArray(R.array.language_list);
+                updateTextPlaceholder(title, textOnSearch, getString(R.string.label_language));
+                break;
+            default:
+                list = new String[0];
+                break;
+        }
+
+        final CheckBoxAdapter[] adapterRef = new CheckBoxAdapter[1];
+        customAdapter = new CheckBoxAdapter(Arrays.asList(list), (position, value, selectedCount) -> {
+            List<String> customModes = getStorageValues(adapterRef[0].getCheckedItems());
+            AutoDeviceManager.saveCustomModes(this, currentCaller, customModes);
         });
+        adapterRef[0] = customAdapter;
 
-        customCard.setOnClickListener(v -> showCustomPage());
+        customAdapter.setCheckedItems(
+                getDisplayValues(AutoDeviceManager.getCustomModes(this, currentCaller), list));
+        recyclerCustom.setAdapter(customAdapter);
 
-        bottomSheetDialog.setOnDismissListener(dialog -> {
-            if (customPage != null && customPage.getVisibility() == View.VISIBLE && customAdapter != null) {
-                List<String> customModes = getStorageValues(customAdapter.getCheckedItems());
-                updateCustomUI(customModes);
-            }
-        });
+        Utils.animateTextChange(textOnSearch, recyclerCustom, 150, customAdapter::filter);
     }
 
     private static String getMissingTitle(Activity activity, int caller) {
@@ -274,6 +264,7 @@ public class AutoDeviceActivity extends AppCompatActivity {
                 return activity.getString(R.string.missing_split);
         }
     }
+
     public static void showMissingSplitsPicker(Activity activity, List<String> allEntries, int caller) {
         List<String> splits = listSplits(allEntries);
         List<String> filteredSplits = new ArrayList<>();
@@ -310,7 +301,7 @@ public class AutoDeviceActivity extends AppCompatActivity {
                     selectedCount = view.findViewById(R.id.selected);
             RecyclerView recyclerView = view.findViewById(R.id.recyclerView);
             MaterialButton button = view.findViewById(R.id.btnOk),
-                    selectAll= view.findViewById(R.id.selectAll);
+                    selectAll = view.findViewById(R.id.selectAll);
 
             recyclerView.setLayoutManager(new LinearLayoutManager(activity));
             dialogTitle.setText(getMissingTitle(activity, caller));
@@ -373,7 +364,7 @@ public class AutoDeviceActivity extends AppCompatActivity {
                 int dialogWidth = (int) (metrics.widthPixels * 0.92f);
                 int dialogHeight;
                 if (total <= 8) dialogHeight = WindowManager.LayoutParams.WRAP_CONTENT;
-                    else dialogHeight = (int) (metrics.heightPixels * 0.8f);
+                else dialogHeight = (int) (metrics.heightPixels * 0.8f);
 
                 window.setLayout(dialogWidth, dialogHeight);
             }
@@ -415,6 +406,7 @@ public class AutoDeviceActivity extends AppCompatActivity {
                 adapter.toggleSelectAll();
                 selectAll.setText(R.string.deselect_all);
             });
+
             recyclerView.setAdapter(adapter);
 
             AlertDialog dialog = new AlertDialog.Builder(activity).setView(view).create();
@@ -457,29 +449,14 @@ public class AutoDeviceActivity extends AppCompatActivity {
     }
 
     private void updateCustomUI(List<String> customModes) {
-        if (customModes.isEmpty()) {
-            AutoDeviceManager.saveCustomModes(this, currentCaller, customModes);
-
-            disabledRadio.setChecked(true);
-            fromDeviceRadio.setChecked(false);
-            customRadio.setChecked(false);
-            customPlaceholder.setText(R.string.choose_the_setting_manually);
-
-            AutoDeviceManager.saveMode(this, currentCaller, AutoDeviceManager.MODE_DISABLED);
-            updateCurrentPlaceholder(getString(R.string.mode_disabled));
-            return;
-        }
-
         AutoDeviceManager.saveCustomModes(this, currentCaller, customModes);
-        AutoDeviceManager.saveMode(this, currentCaller, AutoDeviceManager.MODE_CUSTOM);
 
-        String text = getString(R.string.custom_mode, android.text.TextUtils.join(", ", customModes));
+        if (!customModes.isEmpty())
+            AutoDeviceManager.saveMode(this, currentCaller, AutoDeviceManager.MODE_CUSTOM);
+        else if (AutoDeviceManager.MODE_CUSTOM.equals(AutoDeviceManager.getMode(this, currentCaller)))
+            AutoDeviceManager.saveMode(this, currentCaller, AutoDeviceManager.MODE_DISABLED);
 
-        disabledRadio.setChecked(false);
-        fromDeviceRadio.setChecked(false);
-        customRadio.setChecked(true);
-        customPlaceholder.setText(text);
-        updateCurrentPlaceholder(text);
+        refreshDropdown(currentCaller);
     }
 
     private List<String> getStorageValues(List<String> checkedItems) {
@@ -527,120 +504,6 @@ public class AutoDeviceActivity extends AppCompatActivity {
         return displayValues;
     }
 
-    private void showCustomPage() {
-        fallbackDialog = getLayoutInflater().inflate(R.layout.fallback_dropdown, null);
-        availableSplitsCheck = fallbackDialog.findViewById(R.id.check_available_splits);
-        dialogSelectorCheck = fallbackDialog.findViewById(R.id.check_split_selector);
-        boolean isUseAvailableSplits = AutoDeviceManager.getFallbackMode(this, currentCaller).equals(AutoDeviceManager.FALLBACK_MODE_AVAILABLE);
-        if (isUseAvailableSplits) {
-            currentFallbackOption.setText(R.string.use_available_split);
-            availableSplitsCheck.setVisibility(View.VISIBLE);
-            dialogSelectorCheck.setVisibility(View.GONE);
-        } else {
-            currentFallbackOption.setText(R.string.show_split_selector);
-            dialogSelectorCheck.setVisibility(View.VISIBLE);
-            availableSplitsCheck.setVisibility(View.GONE);
-        }
-
-        recyclerCustom.setLayoutManager(new LinearLayoutManager(this));
-        universalPage.setVisibility(View.GONE);
-        customPage.setVisibility(View.VISIBLE);
-
-        String[] list;
-
-        switch (currentCaller) {
-            case AutoDeviceManager.ABI:
-                list = getResources().getStringArray(R.array.abi_list);
-                updateTextPlaceholder(title, textOnSearch, getString(R.string.label_abi));
-                break;
-
-            case AutoDeviceManager.DPI:
-                list = getResources().getStringArray(R.array.dpi_list);
-                updateTextPlaceholder(title, textOnSearch, getString(R.string.label_dpi));
-                break;
-
-            case AutoDeviceManager.LANGUAGE:
-                list = getResources().getStringArray(R.array.language_list);
-                updateTextPlaceholder(title, textOnSearch, getString(R.string.label_language));
-                break;
-
-            default:
-                list = new String[0];
-                break;
-        }
-
-        final CheckBoxAdapter[] adapterRef = new CheckBoxAdapter[1];
-
-        customAdapter = new CheckBoxAdapter(Arrays.asList(list), (position, value, selectedCount) -> {
-            List<String> customModes = getStorageValues(adapterRef[0].getCheckedItems());
-            AutoDeviceManager.saveCustomModes(this, currentCaller, customModes);
-        });
-
-        adapterRef[0] = customAdapter;
-
-        List<String> savedCustomModes = AutoDeviceManager.getCustomModes(this, currentCaller);
-        customAdapter.setCheckedItems(getDisplayValues(savedCustomModes, list));
-
-        recyclerCustom.setAdapter(customAdapter);
-
-        Utils.animateTextChange(textOnSearch, recyclerCustom, 150, customAdapter::filter);
-
-        backButton.setOnClickListener(v -> {
-            List<String> customModes = getStorageValues(customAdapter.getCheckedItems());
-            updateCustomUI(customModes);
-            universalPage.setVisibility(View.VISIBLE);
-            customPage.setVisibility(View.GONE);
-        });
-    }
-
-    private void restoreRadioState() {
-        disabledRadio.setChecked(false);
-        fromDeviceRadio.setChecked(false);
-        customRadio.setChecked(false);
-        customPlaceholder.setText(R.string.choose_the_setting_manually);
-
-        String mode = AutoDeviceManager.getMode(this, currentCaller);
-
-        switch (mode) {
-            case AutoDeviceManager.MODE_DISABLED:
-                disabledRadio.setChecked(true);
-                break;
-            case AutoDeviceManager.MODE_FROM_DEVICE:
-                fromDeviceRadio.setChecked(true);
-                break;
-            case AutoDeviceManager.MODE_CUSTOM:
-                List<String> customModes = AutoDeviceManager.getCustomModes(this, currentCaller);
-
-                if (!customModes.isEmpty()) {
-                    customRadio.setChecked(true);
-                    customPlaceholder.setText(getString(R.string.custom_mode, android.text.TextUtils.join(", ", customModes)));
-                }
-                break;
-        }
-    }
-
-    private void selectMode(String value, String text) {
-        AutoDeviceManager.saveMode(this, currentCaller, value);
-        updateCurrentPlaceholder(text);
-        bottomSheetDialog.dismiss();
-    }
-
-    private void updateCurrentPlaceholder(String text) {
-        switch (currentCaller) {
-            case AutoDeviceManager.ABI:
-                ABIMode.setText(text);
-                break;
-
-            case AutoDeviceManager.DPI:
-                DPIMode.setText(text);
-                break;
-
-            case AutoDeviceManager.LANGUAGE:
-                LANGUAGEMode.setText(text);
-                break;
-        }
-    }
-
     private void updateTextPlaceholder(TextView title, EditText textOnSearch, String pickerOf) {
         title.setText(getString(R.string.select_picker, pickerOf));
         textOnSearch.setHint(getString(R.string.search_picker, pickerOf));
@@ -654,23 +517,9 @@ public class AutoDeviceActivity extends AppCompatActivity {
 
         boolean ruleEnabled = autoDetectEnabled && autoConfigEnabled;
 
-        ABILinear.setAlpha(ruleEnabled ? 1f : 0.5f);
-        DPILinear.setAlpha(ruleEnabled ? 1f : 0.5f);
-        LANGUAGELinear.setAlpha(ruleEnabled ? 1f : 0.5f);
-
-        ABILinear.setClickable(ruleEnabled);
-        DPILinear.setClickable(ruleEnabled);
-        LANGUAGELinear.setClickable(ruleEnabled);
-
-        ABILinear.setFocusable(ruleEnabled);
-        DPILinear.setFocusable(ruleEnabled);
-        LANGUAGELinear.setFocusable(ruleEnabled);
-
-        gotoABI.setClickable(ruleEnabled);
-        gotoABI.setFocusable(ruleEnabled);
-        gotoDPI.setClickable(ruleEnabled);
-        gotoDPI.setFocusable(ruleEnabled);
-        gotoLANGUAGE.setClickable(ruleEnabled);
-        gotoLANGUAGE.setFocusable(ruleEnabled);
+        for (CustomDropdownItem d : new CustomDropdownItem[]{ABIDropdown, DPIDropdown, LANGUAGEDropdown}) {
+            d.setAlpha(ruleEnabled ? 1f : 0.5f);
+            d.findViewById(R.id.root).setClickable(ruleEnabled);
+        }
     }
 }

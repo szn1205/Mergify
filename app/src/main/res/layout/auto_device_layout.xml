@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
     android:layout_height="match_parent">
@@ -17,7 +16,7 @@
         app:titleTextAppearance="@style/CustomCollapsedTitle"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"/>
+        app:layout_constraintEnd_toEndOf="parent" />
 
     <androidx.core.widget.NestedScrollView
         android:id="@+id/scroll"
@@ -42,10 +41,10 @@
                 android:textSize="15sp"
                 android:paddingStart="8dp"
                 android:layout_marginTop="8dp"
-                android:layout_marginBottom="20dp"/>
+                android:layout_marginBottom="20dp" />
 
-            <com.google.android.material.card.MaterialCardView
-                style="@style/Widget.Card.RoundedMiddle">
+            <com.google.android.material.card.MaterialCardView style="@style/Widget.Card.RoundedMiddle">
+
                 <com.szn.merger.Utils.CustomView.CustomSwitchItem
                     android:id="@+id/AutoDetect"
                     android:layout_width="match_parent"
@@ -60,18 +59,19 @@
                 android:layout_marginTop="28dp"
                 android:text="@string/header_detection_rules"
                 android:textStyle="bold"
-                android:textSize="22sp"/>
+                android:textSize="22sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="@string/desc_detection_rules"
                 android:textSize="14sp"
-                android:layout_marginBottom="16dp"/>
+                android:layout_marginBottom="16dp" />
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_marginTop="5dp"
                 style="@style/Widget.Card.RoundedMiddle">
+
                 <com.szn.merger.Utils.CustomView.CustomSwitchItem
                     android:id="@+id/AutoConfig"
                     android:layout_width="match_parent"
@@ -80,250 +80,84 @@
                     app:itemIcon="@drawable/ic_auto_detect" />
             </com.google.android.material.card.MaterialCardView>
 
+            <!-- ABI -->
             <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="70dp"
-                android:layout_marginTop="6dp"
-                style="@style/Widget.Card.RoundedMiddle">
-
-                <LinearLayout
-                    android:id="@+id/ABI"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="18dp">
-
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        app:tint="?attr/colorOnSurface"
-                        android:src="@drawable/ic_abi" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_marginStart="16dp"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/label_abi"
-                            android:maxLines="1"
-                            android:textStyle="bold"
-                            android:textSize="17sp"/>
-                    </LinearLayout>
-
-                    <com.google.android.material.card.MaterialCardView
-                        android:id="@+id/gotoABI"
-                        android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        style="@style/Widget.Material3.CardView.Outlined">
-
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="match_parent"
-                            android:gravity="center_vertical"
-                            android:paddingStart="16dp"
-                            android:paddingEnd="12dp"
-                            android:orientation="horizontal">
-
-                            <TextView
-                                android:id="@+id/ABImode_placeholder"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:maxLines="1"
-                                android:maxWidth="100dp"
-                                android:ellipsize="end"
-                                android:text="@string/mode_disabled"
-                                android:textSize="14sp"/>
-
-                            <ImageView
-                                android:layout_width="20dp"
-                                android:layout_height="20dp"
-                                android:layout_marginStart="8dp"
-                                android:src="@drawable/ic_back"
-                                app:tint="?attr/colorOnSurface"
-                                android:scaleX="-1"/>
-                        </LinearLayout>
-                    </com.google.android.material.card.MaterialCardView>
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="70dp"
-                android:layout_marginTop="6dp"
-                style="@style/Widget.Card.RoundedMiddle">
-
-                <LinearLayout
-                    android:id="@+id/DPI"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="18dp">
-
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        app:tint="?attr/colorOnSurface"
-                        android:src="@drawable/ic_dpi" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_marginStart="16dp"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/label_dpi"
-                            android:maxLines="1"
-                            android:textStyle="bold"
-                            android:textSize="17sp"/>
-                    </LinearLayout>
-
-                    <com.google.android.material.card.MaterialCardView
-                        android:id="@+id/gotoDPI"
-                        android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        style="@style/Widget.Material3.CardView.Outlined">
-
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="match_parent"
-                            android:gravity="center_vertical"
-                            android:paddingStart="16dp"
-                            android:paddingEnd="12dp"
-                            android:orientation="horizontal">
-
-                            <TextView
-                                android:id="@+id/DPImode_placeholder"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:maxLines="1"
-                                android:maxWidth="100dp"
-                                android:ellipsize="end"
-                                android:textSize="14sp"
-                                android:text="@string/mode_from_device"/>
-
-                            <ImageView
-                                android:layout_width="20dp"
-                                android:layout_height="20dp"
-                                android:layout_marginStart="8dp"
-                                android:src="@drawable/ic_back"
-                                app:tint="?attr/colorOnSurface"
-                                android:scaleX="-1"/>
-                        </LinearLayout>
-                    </com.google.android.material.card.MaterialCardView>
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                android:layout_width="match_parent"
-                android:layout_height="70dp"
-                android:layout_marginTop="6dp"
-                style="@style/Widget.Card.RoundedMiddle">
-
-                <LinearLayout
-                    android:id="@+id/LANGUAGE"
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="18dp">
-
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        app:tint="?attr/colorOnSurface"
-                        android:src="@drawable/ic_language" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_marginStart="16dp"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:text="@string/label_language"
-                            android:textStyle="bold"
-                            android:maxLines="1"
-                            android:textSize="17sp"/>
-                    </LinearLayout>
-
-                    <com.google.android.material.card.MaterialCardView
-                        android:id="@+id/gotoLANGUAGE"
-                        android:layout_width="wrap_content"
-                        android:layout_height="match_parent"
-                        style="@style/Widget.Material3.CardView.Outlined">
-
-                        <LinearLayout
-                            android:layout_width="wrap_content"
-                            android:layout_height="match_parent"
-                            android:gravity="center_vertical"
-                            android:paddingStart="16dp"
-                            android:paddingEnd="12dp"
-                            android:orientation="horizontal">
-
-                            <TextView
-                                android:id="@+id/LANGUAGEmode_placeholder"
-                                android:layout_width="wrap_content"
-                                android:layout_height="wrap_content"
-                                android:maxLines="1"
-                                android:ellipsize="end"
-                                android:maxWidth="100dp"
-                                android:text="@string/mode_custom"
-                                android:textSize="14sp" />
-
-                            <ImageView
-                                android:layout_width="20dp"
-                                android:layout_height="20dp"
-                                android:layout_marginStart="8dp"
-                                android:src="@drawable/ic_back"
-                                app:tint="?attr/colorOnSurface"
-                                android:scaleX="-1"/>
-                        </LinearLayout>
-                    </com.google.android.material.card.MaterialCardView>
-                </LinearLayout>
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/infoCard"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
+                android:layout_marginTop="6dp"
                 style="@style/Widget.Card.RoundedMiddle">
+
+                <com.szn.merger.Utils.CustomView.CustomDropdownItem
+                    android:id="@+id/ABI"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:icon="@drawable/ic_abi"
+                    app:title="@string/label_abi"
+                    app:subtitle="@string/mode_disabled" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- DPI -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                style="@style/Widget.Card.RoundedMiddle">
+
+                <com.szn.merger.Utils.CustomView.CustomDropdownItem
+                    android:id="@+id/DPI"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:icon="@drawable/ic_dpi"
+                    app:title="@string/label_dpi"
+                    app:subtitle="@string/mode_from_device" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- LANGUAGE -->
+            <com.google.android.material.card.MaterialCardView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="6dp"
+                style="@style/Widget.Card.RoundedMiddle">
+
+                <com.szn.merger.Utils.CustomView.CustomDropdownItem
+                    android:id="@+id/LANGUAGE"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:icon="@drawable/ic_language"
+                    app:title="@string/label_language"
+                    app:subtitle="@string/mode_custom" />
+            </com.google.android.material.card.MaterialCardView>
+
+            <!-- Info card -->
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/infoCard"
+                style="@style/Widget.Card.RoundedMiddle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="24dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:orientation="horizontal"
+                    android:layout_height="wrap_content"
                     android:gravity="center_vertical"
+                    android:orientation="horizontal"
                     android:padding="16dp">
 
                     <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        app:tint="?attr/colorOnSurface"
-                        android:src="@drawable/ic_info"/>
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_info"
+                        app:tint="?attr/colorOnSecondaryContainer" />
 
                     <TextView
                         android:layout_width="0dp"
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:layout_marginStart="12dp"
-                        android:justificationMode="inter_word"
                         android:text="@string/info_auto_config"
-                        android:textSize="13sp"/>
+                        android:textColor="?attr/colorOnSecondaryContainer"
+                        android:textSize="13sp" />
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
         </LinearLayout>
