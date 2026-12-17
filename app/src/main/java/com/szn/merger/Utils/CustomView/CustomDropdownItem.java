@@ -3,15 +3,18 @@ package com.szn.merger.Utils.CustomView;
 import android.content.Context;
 import android.content.res.TypedArray;
 import android.graphics.Color;
+import android.graphics.Rect;
 import android.graphics.drawable.ColorDrawable;
 import android.util.AttributeSet;
 import android.view.Gravity;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
+import android.widget.ScrollView;
 import android.widget.TextView;
 
 import androidx.interpolator.view.animation.FastOutSlowInInterpolator;
@@ -31,6 +34,24 @@ public class CustomDropdownItem extends LinearLayout {
     private View lastChecked;
     private String[] options;
     private Runnable onDismissListener;
+    private String customLabel;
+    private Runnable customAction;
+    private EditText input;
+    private int selectedIndex = -1;
+    private boolean settingText;
+    private OnTextEdited textListener;
+
+    public interface OnTextEdited {
+        void onEdited(int index, String text);
+    }
+
+    public void setOnTextEditedListener(OnTextEdited l) {
+        textListener = l;
+    }
+
+    public int getSelectedIndex() {
+        return selectedIndex;
+    }
 
     public CustomDropdownItem(Context context) {
         super(context);
@@ -66,14 +87,15 @@ public class CustomDropdownItem extends LinearLayout {
 
             title.setText(titleText);
 
-            if (subtitleText == null || subtitleText.trim().isEmpty()) {
-                subtitle.setVisibility(GONE);
-            } else {
+            if (subtitleText == null || subtitleText.trim().isEmpty()) subtitle.setVisibility(GONE);
+            else {
                 subtitle.setText(subtitleText);
                 subtitle.setVisibility(VISIBLE);
             }
 
             updateIcon(iconResId);
+            if (a.getBoolean(R.styleable.CustomDropdownItem_editableTitle, false))
+                makeEditable(title);
             a.recycle();
         }
 
@@ -98,26 +120,73 @@ public class CustomDropdownItem extends LinearLayout {
         textContainer.setLayoutParams(params);
     }
 
+    private void setTitle(String text) {
+        settingText = true;
+        ((TextView) findViewById(R.id.txt_title)).setText(text);
+        if (input != null) input.setText(text);
+        settingText = false;
+    }
+
+    private void makeEditable(TextView title) {
+        input = new EditText(getContext());
+        input.setText(title.getText());
+        input.setTextColor(title.getTextColors());
+        input.setTextSize(android.util.TypedValue.COMPLEX_UNIT_PX, title.getTextSize());
+        input.setTypeface(title.getTypeface());
+        input.setBackground(null);
+        input.setPadding(0, 0, 0, 0);
+        input.setSingleLine(true);
+        title.setVisibility(GONE);
+        textContainer.addView(input, 0, new LinearLayout.LayoutParams(LayoutParams.MATCH_PARENT, LayoutParams.WRAP_CONTENT));
+
+        input.addTextChangedListener(new android.text.TextWatcher() {
+            public void beforeTextChanged(CharSequence s, int a, int b, int c) {
+            }
+
+            public void onTextChanged(CharSequence s, int a, int b, int c) {
+            }
+
+            public void afterTextChanged(android.text.Editable s) {
+                if (settingText || options == null || selectedIndex < 0) return;
+                selectedOption = options[selectedIndex] = s.toString();
+                if (textListener != null) textListener.onEdited(selectedIndex, selectedOption);
+            }
+        });
+    }
+
     public void setOptions(String... options) {
-        this.options = options;
+        this.options = options == null ? null : options.clone();
+        lastChecked = null;
 
         if (options == null || options.length == 0) {
             selectedOption = null;
             defaultOption = null;
-            lastChecked = null;
             return;
         }
 
         defaultOption = options[0];
 
-        if (selectedOption == null) selectedOption = defaultOption;
-        ((TextView) findViewById(R.id.txt_title)).setText(selectedOption);
+        TextView titleView = findViewById(R.id.txt_title);
+        String current = titleView.getText().toString();
+
+        if (selectedOption == null || !containsOption(options, selectedOption))
+            selectedOption = containsOption(options, current) ? current : defaultOption;
+
+        selectedIndex = java.util.Arrays.asList(options).indexOf(selectedOption);
+        setTitle(selectedOption);
+    }
+
+    private boolean containsOption(String[] list, String value) {
+        if (value == null) return false;
+        for (String s : list) if (value.equals(s)) return true;
+        return false;
     }
 
     public void setDefaultOption(String option) {
         defaultOption = option;
         selectedOption = option;
-        ((TextView) findViewById(R.id.txt_title)).setText(option);
+        selectedIndex = options == null ? -1 : java.util.Arrays.asList(options).indexOf(option);
+        setTitle(option);
     }
 
     public String getDefaultOption() {
@@ -132,7 +201,13 @@ public class CustomDropdownItem extends LinearLayout {
         onDismissListener = listener;
     }
 
+    public void setCustomAction(String label, Runnable action) {
+        customLabel = label;
+        customAction = action;
+    }
+
     private void showPopupWindow() {
+        int maxRowWidth = 0;
         LinearLayout container = new LinearLayout(getContext());
         container.setOrientation(LinearLayout.VERTICAL);
         container.setPadding(0, dpToPx(8), 0, dpToPx(8));
@@ -144,45 +219,93 @@ public class CustomDropdownItem extends LinearLayout {
         card.setPreventCornerOverlap(true);
         card.setClipToOutline(true);
         card.setStrokeWidth(0);
-        card.setCardBackgroundColor(MaterialColors.getColor(card, com.google.android.material.R.attr.colorSurfaceVariant));
-        card.addView(container);
+        card.setCardBackgroundColor(MaterialColors.getColor(card, com.google.android.material.R.attr.colorSurfaceContainerHigh));
+
+        ScrollView scroll = new ScrollView(getContext());
+        scroll.setVerticalScrollBarEnabled(false);
+        scroll.addView(container);
+
+        LinearLayout wrapper = new LinearLayout(getContext());
+        wrapper.setOrientation(LinearLayout.VERTICAL);
+        wrapper.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+
+        if (customLabel != null && customAction != null) {
+            wrapper.setPadding(0, 0, 0, dpToPx(8));
+
+            View divider = new View(getContext());
+            divider.setBackgroundColor(MaterialColors.getColor(divider, com.google.android.material.R.attr.colorOutlineVariant));
+
+            LinearLayout.LayoutParams dividerParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dpToPx(1));
+            dividerParams.setMargins(dpToPx(20), dpToPx(8), dpToPx(20), dpToPx(4));
+            wrapper.addView(divider, dividerParams);
+
+            View customRow = LayoutInflater.from(getContext()).inflate(R.layout.item_dropdown_custom, wrapper, false);
+            ((TextView) customRow.findViewById(R.id.customText)).setText(customLabel);
+            customRow.measure(View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+            maxRowWidth = Math.max(maxRowWidth, customRow.getMeasuredWidth());
+            customRow.setOnClickListener(v -> {
+                dismissPopupWindow();
+                customAction.run();
+            });
+            wrapper.addView(customRow);
+        }
+
+        card.addView(wrapper);
 
         lastChecked = null;
 
         for (String option : options) {
+            final int index = container.getChildCount();
             View row = LayoutInflater.from(getContext()).inflate(R.layout.item_dropdown_option, container, false);
             TextView optionText = row.findViewById(R.id.optionText);
             ImageView check = row.findViewById(R.id.check);
 
             optionText.setText(option);
+            check.setVisibility(VISIBLE);
+            row.measure(View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+            maxRowWidth = Math.max(maxRowWidth, row.getMeasuredWidth());
 
-            if (option.equals(selectedOption)) {
-                check.setVisibility(VISIBLE);
-                lastChecked = row;
-            } else {
-                check.setVisibility(GONE);
-            }
+            if (index == selectedIndex) lastChecked = row;
+            else check.setVisibility(GONE);
 
             row.setOnClickListener(v -> {
-                if (lastChecked == v) {
-                    dismissPopupWindow();
-                    return;
+                if (lastChecked != v) {
+                    if (lastChecked != null)
+                        lastChecked.findViewById(R.id.check).setVisibility(GONE);
+                    v.findViewById(R.id.check).setVisibility(VISIBLE);
+                    lastChecked = v;
+                    selectedIndex = index;
+                    selectedOption = options[index];
+                    setTitle(selectedOption);
                 }
-
-                if (lastChecked != null) lastChecked.findViewById(R.id.check).setVisibility(GONE);
-
-                v.findViewById(R.id.check).setVisibility(VISIBLE);
-                lastChecked = v;
-                selectedOption = option;
-                ((TextView) findViewById(R.id.txt_title)).setText(option);
-
                 dismissPopupWindow();
             });
 
             container.addView(row);
         }
 
-        popupWindow = new PopupWindow(card, dpToPx(280), ViewGroup.LayoutParams.WRAP_CONTENT, true);
+        int minWidth = dpToPx(160);
+        int maxWidth = Math.min(dpToPx(280), getResources().getDisplayMetrics().widthPixels - dpToPx(32));
+        int popupWidth = Math.max(minWidth, Math.min(maxRowWidth, maxWidth));
+        int margin = dpToPx(4);
+        int contentHeight = dpToPx(56) * options.length + dpToPx(16);
+        if (customLabel != null && customAction != null) contentHeight += dpToPx(57);
+
+        int[] loc = new int[2];
+        getLocationOnScreen(loc);
+
+        Rect frame = new Rect();
+        getWindowVisibleDisplayFrame(frame);
+
+        int spaceBelow = frame.bottom - (loc[1] + getHeight()) - margin;
+        int spaceAbove = loc[1] - frame.top - margin;
+        boolean openUp = spaceBelow < contentHeight && spaceAbove > spaceBelow;
+        int popupHeight = Math.min(contentHeight, openUp ? spaceAbove : spaceBelow);
+
+        card.getLayoutParams().width = popupWidth;
+        card.getLayoutParams().height = popupHeight;
+
+        popupWindow = new PopupWindow(card, popupWidth, popupHeight, true);
         popupWindow.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
         popupWindow.setOutsideTouchable(true);
         popupWindow.setElevation(dpToPx(10));
@@ -196,7 +319,8 @@ public class CustomDropdownItem extends LinearLayout {
         expanded = true;
         arrow.animate().rotation(180f).setDuration(250).setInterpolator(new FastOutSlowInInterpolator()).start();
 
-        popupWindow.showAsDropDown(this, 0, dpToPx(4), Gravity.END);
+        int yOffset = openUp ? -(getHeight() + popupHeight + margin) : margin;
+        popupWindow.showAsDropDown(this, 0, yOffset, Gravity.END);
     }
 
     public void dismissPopupWindow() {
