@@ -8,6 +8,7 @@ import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
+import android.graphics.drawable.InsetDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
@@ -878,15 +879,22 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
     }
 
     private void confirmDelete(KeystoreManager.Item item) {
-        new AlertDialog.Builder(context)
-                .setTitle("Delete keystore?")
-                .setMessage("\"" + item.name + "\" will be permanently deleted. Apps signed with it can't be updated with a different key.")
-                .setNegativeButton(android.R.string.cancel, null)
-                .setPositiveButton("Delete", (d, w) -> {
-                    manager.delete(item);
-                    reload(manager.getListItems());
-                })
-                .show();
+        View view = LayoutInflater.from(context).inflate(R.layout.dialog_delete_keystore, null);
+
+        put(view, R.id.deleteName, item.name);
+        put(view, R.id.deleteFile, item.fileName);
+
+        AlertDialog dialog = new AlertDialog.Builder(context).setView(view).create();
+        if (dialog.getWindow() != null) dialog.getWindow().setBackgroundDrawable(new InsetDrawable(new ColorDrawable(Color.TRANSPARENT), dp(24)));
+
+        view.findViewById(R.id.btnCancelDelete).setOnClickListener(v -> dialog.dismiss());
+        view.findViewById(R.id.btnConfirmDelete).setOnClickListener(v -> {
+            dialog.dismiss();
+            manager.delete(item);
+            reload(manager.getListItems());
+        });
+
+        dialog.show();
     }
 
     private void restoreSelection() {
