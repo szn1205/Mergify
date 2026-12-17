@@ -526,40 +526,34 @@ public class SigningActivity extends AppCompatActivity {
     }
 
     private void showSchemesBottomSheet() {
-        BottomSheetDialog bottomSheetDialog = new BottomSheetDialog(this);
-        View bottomSheetView = LayoutInflater.from(this).inflate(R.layout.sign_schemes_sheet, null);
-        bottomSheetDialog.setContentView(bottomSheetView);
-        bottomSheetDialog.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
-        bottomSheetDialog.getBehavior().setSkipCollapsed(true);
-        bottomSheetDialog.show();
+        BottomSheetDialog dialog = new BottomSheetDialog(this);
+        View view = LayoutInflater.from(this).inflate(R.layout.sign_schemes_sheet, null);
+        dialog.setContentView(view);
+        dialog.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
+        dialog.getBehavior().setSkipCollapsed(true);
 
-        V1 = bottomSheetView.findViewById(R.id.checkV1);
-        V2 = bottomSheetView.findViewById(R.id.checkV2);
-        V3 = bottomSheetView.findViewById(R.id.checkV3);
-        V4 = bottomSheetView.findViewById(R.id.checkV4);
-        V3_1 = bottomSheetView.findViewById(R.id.checkV3_1);
+        V1 = view.findViewById(R.id.checkV1);
+        V2 = view.findViewById(R.id.checkV2);
+        V3 = view.findViewById(R.id.checkV3);
+        V4 = view.findViewById(R.id.checkV4);
+        V3_1 = view.findViewById(R.id.checkV3_1);
 
-        MaterialButton doneButton = bottomSheetView.findViewById(R.id.doneButton);
         restoreState();
 
-        MaterialCardView V1Card = bottomSheetView.findViewById(R.id.V1Card), V2Card = bottomSheetView.findViewById(R.id.V2Card), V3Card = bottomSheetView.findViewById(R.id.V3Card), V4Card = bottomSheetView.findViewById(R.id.V4Card), V3_1Card = bottomSheetView.findViewById(R.id.V3_1Card);
+        view.findViewById(R.id.V1Card).setOnClickListener(v -> V1.performClick());
+        view.findViewById(R.id.V2Card).setOnClickListener(v -> V2.performClick());
+        view.findViewById(R.id.V3Card).setOnClickListener(v -> V3.performClick());
+        view.findViewById(R.id.V4Card).setOnClickListener(v -> V4.performClick());
+        view.findViewById(R.id.V3_1Card).setOnClickListener(v -> V3_1.performClick());
 
-        V1Card.setOnClickListener(v -> V1.performClick());
-        V2Card.setOnClickListener(v -> V2.performClick());
-        V3Card.setOnClickListener(v -> V3.performClick());
-        V4Card.setOnClickListener(v -> V4.performClick());
-        V3_1Card.setOnClickListener(v -> V3_1.performClick());
+        V1.setOnCheckedChangeListener((b, checked) -> SigningManager.setV1Enabled(this, checked));
+        V2.setOnCheckedChangeListener((b, checked) -> SigningManager.setV2Enabled(this, checked));
+        V3.setOnCheckedChangeListener((b, checked) -> SigningManager.setV3Enabled(this, checked));
+        V4.setOnCheckedChangeListener((b, checked) -> SigningManager.setV4Enabled(this, checked));
+        V3_1.setOnCheckedChangeListener((b, checked) -> SigningManager.setV3_1Enabled(this, checked));
 
-        V1.setOnCheckedChangeListener((buttonView, isChecked) -> SigningManager.setV1Enabled(this, isChecked));
-        V2.setOnCheckedChangeListener((buttonView, isChecked) -> SigningManager.setV2Enabled(this, isChecked));
-        V3.setOnCheckedChangeListener((buttonView, isChecked) -> SigningManager.setV3Enabled(this, isChecked));
-        V4.setOnCheckedChangeListener((buttonView, isChecked) -> SigningManager.setV4Enabled(this, isChecked));
-        V3_1.setOnCheckedChangeListener((buttonView, isChecked) -> SigningManager.setV3_1Enabled(this, isChecked));
-
-        doneButton.setOnClickListener(v -> {
-            updatePlaceholder();
-            bottomSheetDialog.dismiss();
-        });
+        dialog.setOnDismissListener(d -> updatePlaceholder());
+        dialog.show();
     }
 
     private void restoreState() {

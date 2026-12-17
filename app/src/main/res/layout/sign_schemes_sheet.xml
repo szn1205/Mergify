@@ -261,15 +261,6 @@
             </LinearLayout>
 
         </com.google.android.material.card.MaterialCardView>
-        <com.google.android.material.button.MaterialButton
-            android:id="@+id/doneButton"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:text="@string/done"
-            android:textSize="14sp"
-            android:padding="16dp"
-            android:layout_marginTop="16dp"
-            app:cornerRadius="16dp"/>
     </LinearLayout>
 
 </LinearLayout>
