@@ -12,6 +12,8 @@
     <declare-styleable name="CustomDropdownItem">
         <attr name="title" format="string" />
         <attr name="subtitle" format="string" />
+        <attr name="icon" format="reference" />
+        <attr name="editableTitle" format="boolean" />
     </declare-styleable>
 
 </resources>

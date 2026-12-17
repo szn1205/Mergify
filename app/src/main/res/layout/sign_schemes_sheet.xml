@@ -174,7 +174,7 @@
 
         <!-- V3.1 -->
         <com.google.android.material.card.MaterialCardView
-            android:id="@+id/V3.1Card"
+            android:id="@+id/V3_1Card"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="12dp"
@@ -210,7 +210,7 @@
                 </LinearLayout>
 
                 <com.google.android.material.checkbox.MaterialCheckBox
-                    android:id="@+id/checkV4"
+                    android:id="@+id/checkV3_1"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content" />
             </LinearLayout>
@@ -255,7 +255,7 @@
                 </LinearLayout>
 
                 <com.google.android.material.checkbox.MaterialCheckBox
-                    android:id="@+id/checkV3_1"
+                    android:id="@+id/checkV4"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"/>
             </LinearLayout>

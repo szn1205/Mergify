@@ -8,6 +8,7 @@ import com.szn.merger.PrefsManager;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.security.KeyStore;
 import java.security.PrivateKey;
@@ -15,51 +16,46 @@ import java.security.cert.X509Certificate;
 import java.util.Collections;
 
 public class SigningManager {
+
     private static File ksFile;
-    private static String DEFAULT_ALIAS = "androiddebugkey"; //NON-NLS
+    private static String DEFAULT_ALIAS = "androiddebugkey";
     private static final String KEYSTORE_TYPE = "PKCS12";
-    private static final char[] PASSWORD = "android".toCharArray(); //NON-NLS
-    public static final String KEY_AUTO_SIGN = "auto_sign"; //NON-NLS
+    private static final char[] PASSWORD = "android".toCharArray();
+
+    public static final String KEY_AUTO_SIGN = "auto_sign";
     public static final String KEYSTORE_FILE = "debug.keystore";
-    public static final String KEY_V1 = "v1"; //NON-NLS
-    public static final String KEY_V2 = "v2"; //NON-NLS
-    public static final String KEY_V3 = "v3"; //NON-NLS
-    public static final String KEY_V4 = "v4"; //NON-NLS
-    public static final String KEY_V3_1 = "v3.1"; //NON-NLS
+    public static final String KEY_V1 = "v1";
+    public static final String KEY_V2 = "v2";
+    public static final String KEY_V3 = "v3";
+    public static final String KEY_V4 = "v4";
+    public static final String KEY_V3_1 = "v3.1";
 
     public static boolean isSignEnabled(Context context) {
-        return PrefsManager.getInstance(context)
-                .getBoolean(KEY_AUTO_SIGN, false);
+        return PrefsManager.getInstance(context).getBoolean(KEY_AUTO_SIGN, false);
     }
 
     public static void setSignEnabled(Context context, boolean enabled) {
-        PrefsManager.getInstance(context)
-                .saveBoolean(KEY_AUTO_SIGN, enabled);
+        PrefsManager.getInstance(context).saveBoolean(KEY_AUTO_SIGN, enabled);
     }
 
     public static boolean isV1Enabled(Context context) {
-        return PrefsManager.getInstance(context)
-                .getBoolean(KEY_V1, true);
+        return PrefsManager.getInstance(context).getBoolean(KEY_V1, true);
     }
 
     public static void setV1Enabled(Context context, boolean enabled) {
-        PrefsManager.getInstance(context)
-                .saveBoolean(KEY_V1, enabled);
+        PrefsManager.getInstance(context).saveBoolean(KEY_V1, enabled);
     }
 
     public static boolean isV2Enabled(Context context) {
-        return PrefsManager.getInstance(context)
-                .getBoolean(KEY_V2, true);
+        return PrefsManager.getInstance(context).getBoolean(KEY_V2, true);
     }
 
     public static void setV2Enabled(Context context, boolean enabled) {
-        PrefsManager.getInstance(context)
-                .saveBoolean(KEY_V2, enabled);
+        PrefsManager.getInstance(context).saveBoolean(KEY_V2, enabled);
     }
 
     public static boolean isV3Enabled(Context context) {
-        return PrefsManager.getInstance(context)
-                .getBoolean(KEY_V3, true);
+        return PrefsManager.getInstance(context).getBoolean(KEY_V3, true);
     }
 
     public static void setV3Enabled(Context context, boolean enabled) {
@@ -104,68 +100,45 @@ public class SigningManager {
         }
     }
 
-    public static File signApk(Context context, File mergedApk) {
+    public static File signApk(Context context, File mergedApk) throws IOException {
         if (!isSignEnabled(context)) return mergedApk;
+
         try {
-            if (ksFile == null) {
-                getKeystoreFile(context);
-            }
-
-            KeyStore ks = KeyStore.getInstance(KEYSTORE_TYPE);
-
-            // Load file into the keystore
-            try (FileInputStream fis = new FileInputStream(ksFile)) {
-                ks.load(fis, PASSWORD);
-            }
-
-            // Retrieve alias safely; if empty, fallback to the default Android debug key
-            String alias = DEFAULT_ALIAS;
-            if (ks.aliases().hasMoreElements()) {
-                alias = ks.aliases().nextElement();
-            }
-
-            // Retrieve PrivateKey and Certificate using the same password ("android")
-            PrivateKey privateKey = (PrivateKey) ks.getKey(alias, PASSWORD);
-            X509Certificate cert = (X509Certificate) ks.getCertificate(alias);
-
-            if (privateKey == null || cert == null) {
-                throw new Exception("PrivateKey or Certificate not found inside debug.keystore!");
-            }
-
-            File tempSigned = new File(mergedApk.getParent(), ".temp_signed.apk");
-
-            // Signer Configuration
-            ApkSigner.SignerConfig signerConfig =
-                    new ApkSigner.SignerConfig.Builder(
-                            alias,
-                            privateKey,
-                            Collections.singletonList(cert)
-                    ).build();
-
-            ApkSigner signer = new ApkSigner.Builder(Collections.singletonList(signerConfig))
-                    .setInputApk(mergedApk)
-                    .setOutputApk(tempSigned)
-                    .setV1SigningEnabled(isV1Enabled(context))
-                    .setV2SigningEnabled(isV2Enabled(context))
-                    .setV3SigningEnabled(isV3Enabled(context))
-                    .setV4SigningEnabled(isV4Enabled(context))
-                    .build();
-
-            // Execute the signing process (This process takes a few seconds depending on the APK size)
-            signer.sign();
-
-            if (tempSigned.exists() && tempSigned.length() > 0) {
-                if (mergedApk.exists()) {
-                    mergedApk.delete();
-                }
-                tempSigned.renameTo(mergedApk);
-            }
-
+            ApkSigner.SignerConfig config = resolveSignerConfig(context);
+            ApkSigningHelper.signInPlace(context, mergedApk, config);
             return mergedApk;
-
         } catch (Exception e) {
-            e.printStackTrace();
-            return mergedApk;
+            throw new IOException("Signing failed: " + e.getMessage(), e);
         }
+    }
+
+    private static ApkSigner.SignerConfig resolveSignerConfig(Context context) throws Exception {
+        KeystoreManager manager = new KeystoreManager(context);
+        KeystoreManager.Item item = manager.getSelected();
+
+        if (item == null || KeystoreManager.isBuiltIn(item)) return getDebugSignerConfig(context);
+
+        return manager.getSignerConfig(item);
+    }
+
+    private static ApkSigner.SignerConfig getDebugSignerConfig(Context context) throws Exception {
+        if (ksFile == null || !ksFile.exists()) getKeystoreFile(context);
+
+        KeyStore ks = KeyStore.getInstance(KEYSTORE_TYPE);
+
+        try (FileInputStream fis = new FileInputStream(ksFile)) {
+            ks.load(fis, PASSWORD);
+        }
+
+        String alias = DEFAULT_ALIAS;
+        if (ks.aliases().hasMoreElements()) alias = ks.aliases().nextElement();
+
+        PrivateKey privateKey = (PrivateKey) ks.getKey(alias, PASSWORD);
+        X509Certificate cert = (X509Certificate) ks.getCertificate(alias);
+
+        if (privateKey == null || cert == null)
+            throw new IllegalStateException("PrivateKey or Certificate not found inside debug.keystore!");
+
+        return new ApkSigner.SignerConfig.Builder(alias, privateKey, Collections.singletonList(cert)).build();
     }
 }

@@ -3,65 +3,73 @@ package com.szn.merger.Utils.Signing;
 import android.content.Intent;
 import android.net.Uri;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
+import android.view.ViewGroup;
 import android.widget.ImageView;
-import android.widget.LinearLayout;
-import android.widget.RelativeLayout;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
-import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.appbar.MaterialToolbar;
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.checkbox.MaterialCheckBox;
 import com.google.android.material.color.MaterialColors;
-import com.google.android.material.datepicker.MaterialDatePicker;
 import com.google.android.material.textfield.TextInputEditText;
-import com.google.android.material.timepicker.MaterialTimePicker;
-import com.google.android.material.timepicker.TimeFormat;
 import com.szn.merger.CustomSwitchItem;
 import com.szn.merger.R;
 import com.szn.merger.ThemeManager;
 import com.szn.merger.Utils.CustomView.CustomDropdownItem;
-import com.szn.merger.Utils.RadioAdapter;
 
-import java.text.SimpleDateFormat;
-import java.util.Arrays;
-import java.util.Calendar;
-import java.util.Date;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 import java.util.StringJoiner;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 
 public class SigningActivity extends AppCompatActivity {
+
     private CustomSwitchItem signSwitch;
     TextInputEditText keystoreNameInput, alias, password, confirmPassword, importPassword, commonNameInput, organizationInput, organizationalUnitInput, localityInput, stateInput, countryInput;
     private MaterialCardView signSchemes;
-    private static MaterialCheckBox V1, V2, V3, V4, V3_1;
+    private MaterialCheckBox V1, V2, V3, V4, V3_1;
     private TextView currentSchemes;
     private MaterialToolbar toolbar;
     private RecyclerView keystoreRecycler;
     private KeystoreAdapter adapter;
-    private MaterialButton btnGenerate;
-    private MaterialButton btnImport;
-    private String keystoreName, aliasName, pass, confirm, importPass;
+    private MaterialButton btnGenerate, btnImport;
+
+    private String keystoreName, aliasName, pass, confirm, importPass, importAliasValue, importKeyPass;
     private Uri selectedKeystoreUri;
     private String selectedKeystoreType, selectedKeystoreName;
-    private String currentKeystoreType = "PKCS12";
-    private String currentKeyAlgorithm = "RSA";
-    private String currentKeySize = "2048";
-    private String currentECCurve = "secp256r1";
-    private String currentRSASignatureAlgorithm = "SHA256withRSA";
-    private String currentECSignatureAlgorithm = "SHA256withECDSA";
+    private TextView importSelectTextView, importEntryCount, errImportPassword, importFileNameView;
+    private View importEntryBox;
+    private ViewGroup importEntryList;
+    private MaterialButton importBtnRef;
+    private KeystoreImporter.Inspected inspected;
+    private int inspectToken = 0;
+    private final Map<String, Boolean> ready = new LinkedHashMap<>();
+    private final Map<String, TextInputEditText> keyFields = new LinkedHashMap<>();
+    private final Runnable inspectRunnable = this::inspectNow;
+
+    private static final String DEFAULT_KEYSTORE_TYPE = "PKCS12";
+    private String currentKeystoreType = DEFAULT_KEYSTORE_TYPE;
+    private final ExecutorService executor = Executors.newSingleThreadExecutor();
+
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         ThemeManager.applyTheme(this);
@@ -75,6 +83,12 @@ public class SigningActivity extends AppCompatActivity {
         updatePlaceholder();
     }
 
+    @Override
+    protected void onDestroy() {
+        executor.shutdownNow();
+        super.onDestroy();
+    }
+
     private void initView() {
         signSwitch = findViewById(R.id.SignSwitch);
         signSchemes = findViewById(R.id.signSchemes);
@@ -84,381 +98,168 @@ public class SigningActivity extends AppCompatActivity {
         btnGenerate = findViewById(R.id.btnGenerate);
         btnImport = findViewById(R.id.btnImport);
     }
+
     private void setupListener() {
-        signSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            SigningManager.setSignEnabled(this, isChecked);
-        });
-        signSchemes.setOnClickListener(v -> {
-            showSchemesBottomSheet();
-        });
+        signSwitch.setOnCheckedChangeListener((buttonView, isChecked) -> SigningManager.setSignEnabled(this, isChecked));
+        signSchemes.setOnClickListener(v -> showSchemesBottomSheet());
         toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
-
         btnGenerate.setOnClickListener(v -> showGenerateBottomSheet());
-        btnImport.setOnClickListener( v-> showImportBottomSheet());
+        btnImport.setOnClickListener(v -> showImportBottomSheet());
     }
+
     private void setupRecycler() {
-
-        KeystoreManager manager =
-                new KeystoreManager(this);
-
-        adapter =
-                new KeystoreAdapter(
-                        this,
-                        manager.getAll()
-                );
-
-        keystoreRecycler.setLayoutManager(
-                new LinearLayoutManager(this)
-        );
-
+        KeystoreManager manager = new KeystoreManager(this);
+        adapter = new KeystoreAdapter(this, manager.getListItems());
+        keystoreRecycler.setLayoutManager(new LinearLayoutManager(this));
         keystoreRecycler.setAdapter(adapter);
     }
 
-    private boolean validateGenerateInput() {
+    private void showGenerateBottomSheet() {
+        currentKeystoreType = DEFAULT_KEYSTORE_TYPE;
 
+        BottomSheetDialog dialog = new BottomSheetDialog(this);
+        View root = LayoutInflater.from(this).inflate(R.layout.keystore_generator_bottom_sheet, null);
+        dialog.setContentView(root);
+        dialog.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
+        dialog.getBehavior().setSkipCollapsed(true);
+        dialog.show();
+
+        keystoreNameInput = root.findViewById(R.id.keystoreNameInput);
+        password = root.findViewById(R.id.passwordInput);
+        confirmPassword = root.findViewById(R.id.repeatPasswordInput);
+
+        KeystoreEntryEditor editor = new KeystoreEntryEditor(this, root, root.findViewById(R.id.sheetScroll));
+        KeystoreEntryEditor.State first = new KeystoreEntryEditor.State(null);
+        first.alias = "key1";
+
+        List<KeystoreEntryEditor.State> drafts = new ArrayList<>();
+        drafts.add(first);
+        editor.setEntries(drafts, 0);
+        editor.setSeparateKeyPassword(separateKeyPassword());
+
+        CustomDropdownItem type = root.findViewById(R.id.KeystoreTypeDropdown);
+        type.setOptions(getResources().getStringArray(R.array.keystore_types));
+        type.setDefaultOption(currentKeystoreType);
+        type.setOnDismissListener(() -> {
+            String selected = type.getSelectedOption();
+            if (selected == null) return;
+            currentKeystoreType = selected;
+            editor.setSeparateKeyPassword(separateKeyPassword());
+        });
+
+        MaterialButton generateBtn = root.findViewById(R.id.btnGenerate);
+        generateBtn.setOnClickListener(v -> {
+            keystoreName = textOf(keystoreNameInput);
+            pass = textOf(password);
+            confirm = textOf(confirmPassword);
+
+            if (!validateKeystoreInput() || !editor.validate()) return;
+            generateBtn.setEnabled(false);
+            startGenerate(dialog, generateBtn, editor);
+        });
+    }
+
+    private static String textOf(TextInputEditText input) {
+        return input.getText() == null ? "" : input.getText().toString().trim();
+    }
+
+    private boolean separateKeyPassword() {
+        return KeystoreManager.supportsSeparateKeyPassword(currentKeystoreType.trim().split("\\s+")[0]);
+    }
+
+    private boolean validateKeystoreInput() {
         if (keystoreName.isEmpty()) {
             keystoreNameInput.setError("Required");
+            keystoreNameInput.requestFocus();
             return false;
         }
-        if (aliasName.isEmpty()) {
-            alias.setError("Required");
+
+        if (keystoreName.matches(".*[\\\\/:*?\"<>|].*")) {
+            keystoreNameInput.setError("Contains invalid characters");
+            keystoreNameInput.requestFocus();
             return false;
         }
 
         if (pass.length() < 6) {
             password.setError("At least 6 characters");
+            password.requestFocus();
             return false;
         }
 
         if (!pass.equals(confirm)) {
             confirmPassword.setError("Password doesn't match");
+            confirmPassword.requestFocus();
             return false;
         }
 
         return true;
     }
-    private void generateKeystore(String name, String aliasName, String password, String commonName, String organization, String organizationalUnit, String locality, String state, String country, Date validityNotBefore, Date validityNotAfter) {
-        try {
-            KeystoreManager manager = new KeystoreManager(this);
 
-            KeystoreGenerator generator = new KeystoreGenerator(name, aliasName, password, commonName, organization, organizationalUnit, locality, state, country, validityNotBefore, validityNotAfter);
+    private void startGenerate(BottomSheetDialog dialog, MaterialButton generateBtn, KeystoreEntryEditor editor) {
+        final String name = keystoreName;
+        final String passValue = pass;
+        final String type = currentKeystoreType;
+        final String signingAlias = editor.getSelectedAlias();
 
-            KeystoreManager.Item item = generator.generate(manager.getFolder());
-            Log.d(
-                    "KEYSTORE",
-                    "Saved: " + item.fileName);
-            manager.save(item);
+        final List<KeystoreGenerator.Entry> specs = new ArrayList<>();
+        for (KeystoreEntryEditor.State s : editor.getEntries()) specs.add(s.toSpec());
 
-            adapter.reload(manager.getAll());
+        executor.execute(() -> {
+            try {
+                KeystoreManager manager = new KeystoreManager(this);
+                KeystoreGenerator generator = new KeystoreGenerator(name, passValue, type);
+                for (KeystoreGenerator.Entry s : specs) generator.addEntry(s);
+                generator.setSigningAlias(signingAlias);
 
-        } catch (Exception e) {
-            e.printStackTrace();
-        }
-    }
+                KeystoreManager.Item item = generator.generate(manager.getFolder());
+                manager.save(item);
+                manager.setSelectedId(item.id);
 
-    private void showValidityOption(CustomDropdownItem validityInput, Date[] validity) {
-        View popupView = LayoutInflater.from(this).inflate(R.layout.validity_dropdown, null);
-        LinearLayout customValidity = popupView.findViewById(R.id.customValidity);
-        RecyclerView recyclerView = popupView.findViewById(R.id.recyclerView);
-
-        RadioAdapter validityAdapter = new RadioAdapter(
-                Arrays.asList(getResources().getStringArray(R.array.validity_options)),
-                (position, value) -> {
-                    String[] parts = value.split(" ");
-                    int amount = Integer.parseInt(parts[0]);
-                    String unit = parts[1].toLowerCase();
-
-                    Calendar calendar = Calendar.getInstance();
-
-                    validity[0] = calendar.getTime();
-
-                    if (unit.startsWith("month")) {
-                        calendar.add(Calendar.MONTH, amount);
-                    } else if (unit.startsWith("year")) {
-                        calendar.add(Calendar.YEAR, amount);
-                    }
-
-                    validity[1] = calendar.getTime();
-                }
-        );
-
-        recyclerView.setAdapter(validityAdapter);
-
-        View validityDialog = getLayoutInflater().inflate(R.layout.validity_dialog, null);
-        AlertDialog dialog = new AlertDialog.Builder(this)
-                .setView(validityDialog)
-                .create();
-
-        MaterialCardView startDateCard = validityDialog.findViewById(R.id.startDateCard),
-                startTimeCard = validityDialog.findViewById(R.id.startTimeCard),
-                expiryDateCard = validityDialog.findViewById(R.id.expiryDateCard),
-                expiryTimeCard = validityDialog.findViewById(R.id.expiryTimeCard);
-        TextView startDatePreview = validityDialog.findViewById(R.id.startDateSubtitle),
-                startTimePreview = validityDialog.findViewById(R.id.startTimerSubtitle),
-                expiryDatePreview = validityDialog.findViewById(R.id.expiryDateSubtitle),
-                expiryTimePreview = validityDialog.findViewById(R.id.expiryTimeSubtitle);
-
-        Calendar startDate = Calendar.getInstance();
-        startDate.set(Calendar.HOUR_OF_DAY, 0);
-        startDate.set(Calendar.MINUTE, 0);
-        startDate.set(Calendar.SECOND, 0);
-        startDate.set(Calendar.MILLISECOND, 0);
-        validity[0] = startDate.getTime();
-
-        Calendar expiryDate = Calendar.getInstance();
-        expiryDate.set(Calendar.HOUR_OF_DAY, 0);
-        expiryDate.set(Calendar.MINUTE, 0);
-        expiryDate.set(Calendar.SECOND, 0);
-        expiryDate.set(Calendar.MILLISECOND, 0);
-        validity[1] = expiryDate.getTime();
-
-        startDateCard.setOnClickListener(v -> {
-            MaterialDatePicker<Long> datePicker = MaterialDatePicker.Builder.datePicker()
-                    .setTitleText("Select start date")
-                    .setSelection(MaterialDatePicker.todayInUtcMilliseconds())
-                    .build();
-
-            datePicker.addOnPositiveButtonClickListener(selection -> {
-                Calendar selected = Calendar.getInstance();
-                selected.setTimeInMillis(selection);
-
-                startDate.set(Calendar.YEAR, selected.get(Calendar.YEAR));
-                startDate.set(Calendar.MONTH, selected.get(Calendar.MONTH));
-                startDate.set(Calendar.DAY_OF_MONTH, selected.get(Calendar.DAY_OF_MONTH));
-
-                validity[0] = startDate.getTime();
-                startDatePreview.setText(new SimpleDateFormat("MMM dd, yyyy", Locale.getDefault()).format(startDate.getTime()));
-            });
-
-            datePicker.show(getSupportFragmentManager(), "START_DATE");
-        });
-
-        startTimeCard.setOnClickListener(v -> {
-            MaterialTimePicker timePicker = new MaterialTimePicker.Builder()
-                    .setTimeFormat(TimeFormat.CLOCK_24H)
-                    .setHour(0)
-                    .setMinute(0)
-                    .setTitleText("Select start time")
-                    .build();
-
-            timePicker.addOnPositiveButtonClickListener(v1 -> {
-                startDate.set(Calendar.HOUR_OF_DAY, timePicker.getHour());
-                startDate.set(Calendar.MINUTE, timePicker.getMinute());
-                startDate.set(Calendar.SECOND, 0);
-                startDate.set(Calendar.MILLISECOND, 0);
-
-                validity[0] = startDate.getTime();
-                startTimePreview.setText(String.format(Locale.getDefault(), "%02d:%02d:%02d", startDate.get(Calendar.HOUR_OF_DAY), startDate.get(Calendar.MINUTE), startDate.get(Calendar.SECOND)));
-            });
-
-            timePicker.show(getSupportFragmentManager(), "START_TIME");
-        });
-
-        expiryDateCard.setOnClickListener(v -> {
-            MaterialDatePicker<Long> datePicker = MaterialDatePicker.Builder.datePicker()
-                    .setTitleText("Select expiry date")
-                    .setSelection(MaterialDatePicker.todayInUtcMilliseconds())
-                    .build();
-
-            datePicker.addOnPositiveButtonClickListener(selection -> {
-                Calendar selected = Calendar.getInstance();
-                selected.setTimeInMillis(selection);
-
-                expiryDate.set(Calendar.YEAR, selected.get(Calendar.YEAR));
-                expiryDate.set(Calendar.MONTH, selected.get(Calendar.MONTH));
-                expiryDate.set(Calendar.DAY_OF_MONTH, selected.get(Calendar.DAY_OF_MONTH));
-
-                validity[1] = expiryDate.getTime();
-                expiryDatePreview.setText(new SimpleDateFormat("MMM dd, yyyy", Locale.getDefault()).format(expiryDate.getTime()));
-            });
-
-            datePicker.show(getSupportFragmentManager(), "EXPIRY_DATE");
-        });
-
-        expiryTimeCard.setOnClickListener(v -> {
-            MaterialTimePicker timePicker = new MaterialTimePicker.Builder()
-                    .setTimeFormat(TimeFormat.CLOCK_24H)
-                    .setHour(0)
-                    .setMinute(0)
-                    .setTitleText("Select expiry time")
-                    .build();
-
-            timePicker.addOnPositiveButtonClickListener(v1 -> {
-                expiryDate.set(Calendar.HOUR_OF_DAY, timePicker.getHour());
-                expiryDate.set(Calendar.MINUTE, timePicker.getMinute());
-                expiryDate.set(Calendar.SECOND, 0);
-                expiryDate.set(Calendar.MILLISECOND, 0);
-
-                validity[1] = expiryDate.getTime();
-                expiryTimePreview.setText(String.format(Locale.getDefault(), "%02d:%02d:%02d", expiryDate.get(Calendar.HOUR_OF_DAY), expiryDate.get(Calendar.MINUTE), expiryDate.get(Calendar.SECOND)));
-            });
-
-            timePicker.show(getSupportFragmentManager(), "EXPIRY_TIME");
-        });
-        customValidity.setOnClickListener(v -> dialog.show());
-        Log.d("VALIDITY", "customValidity = " + customValidity);
-    }
-
-    private void showKeystoreTypeDropdown(CustomDropdownItem keystoreTypeDropdown) {
-        keystoreTypeDropdown.setOptions(getResources().getStringArray(R.array.keystore_types));
-        keystoreTypeDropdown.setDefaultOption(currentKeystoreType);
-        keystoreTypeDropdown.setOnDismissListener(() -> currentKeystoreType = keystoreTypeDropdown.getSelectedOption());
-    }
-    private void handleKeyAlgorithm(View view) {
-        MaterialCardView rsaCard = view.findViewById(R.id.rsaCard), ecCard = view.findViewById(R.id.ecCard);
-        rsaCard.setOnClickListener(v -> {
-            rsaCard.setStrokeWidth((int) (1 * getResources().getDisplayMetrics().density + 0.5f));
-            rsaCard.setCardBackgroundColor(MaterialColors.getColor(rsaCard, com.google.android.material.R.attr.colorPrimaryContainer));
-            currentKeyAlgorithm = "RSA";
-            ecCard.setStrokeWidth(0);
-            ecCard.setCardBackgroundColor(MaterialColors.getColor(ecCard, com.google.android.material.R.attr.colorSurfaceContainer));
-        });
-
-        ecCard.setOnClickListener(v -> {
-            ecCard.setStrokeWidth((int) (1 * getResources().getDisplayMetrics().density + 0.5f));
-            ecCard.setCardBackgroundColor(MaterialColors.getColor(ecCard, com.google.android.material.R.attr.colorPrimaryContainer));
-            currentKeyAlgorithm = "EC";
-            rsaCard.setStrokeWidth(0);
-            rsaCard.setCardBackgroundColor(MaterialColors.getColor(rsaCard, com.google.android.material.R.attr.colorSurfaceContainer));
-        });
-    }
-
-    private void showKeySize(View view) {
-        TextView keySizeTitle = view.findViewById(R.id.keySizeTitle), keySizeSubtitle = view.findViewById(R.id.keySizeSubtitle);
-        CustomDropdownItem keySizeDropdown = view.findViewById(R.id.keySizeDropdown);
-        String[] options;
-        String currentOption;
-
-        if ("RSA".equals(currentKeyAlgorithm)) {
-            options = getResources().getStringArray(R.array.rsa_key_sizes);
-            currentOption = currentKeySize;
-            keySizeTitle.setText(R.string.key_size);
-            keySizeSubtitle.setText(R.string.select_the_size_of_your_keystore);
-        } else {
-            options = getResources().getStringArray(R.array.ec_key_sizes);
-            currentOption = currentECCurve;
-            keySizeTitle.setText(R.string.ec_curve_title);
-            keySizeSubtitle.setText(R.string.ec_curve_subtitle);
-        }
-
-        keySizeDropdown.setOptions(options);
-        keySizeDropdown.setDefaultOption(currentOption);
-    }
-
-    private void showSignatureAlgorithm(View view) {
-        CustomDropdownItem signatureDropdown = view.findViewById(R.id.signatureAlgorithmDropdown);
-        String[] options;
-        String currentOption;
-
-        if ("RSA".equals(currentKeyAlgorithm)) {
-            options = getResources().getStringArray(R.array.rsa_signature_algorithms);
-            currentOption = currentRSASignatureAlgorithm;
-        } else {
-            options = getResources().getStringArray(R.array.ec_signature_algorithms);
-            currentOption = currentECSignatureAlgorithm;
-        }
-
-        signatureDropdown.setOptions(options);
-        signatureDropdown.setDefaultOption(currentOption);
-        signatureDropdown.setOnDismissListener(() -> {
-            if ("RSA".equals(currentKeyAlgorithm)) {
-                currentRSASignatureAlgorithm = signatureDropdown.getSelectedOption();
-            } else {
-                currentECSignatureAlgorithm = signatureDropdown.getSelectedOption();
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    adapter.reload(manager.getListItems());
+                    Toast.makeText(this, "Keystore created: " + item.fileName, Toast.LENGTH_SHORT).show();
+                    dialog.dismiss();
+                });
+            } catch (Exception e) {
+                Log.e("KEYSTORE", "Generate failed", e);
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    generateBtn.setEnabled(true);
+                    String msg = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
+                    Toast.makeText(this, "Failed: " + msg, Toast.LENGTH_LONG).show();
+                });
             }
         });
     }
-    private void showGenerateBottomSheet() {
-        BottomSheetDialog bottomSheetDialog = new BottomSheetDialog(this);
-        View bottomSheetView = LayoutInflater.from(this).inflate(R.layout.keystore_generator_bottom_sheet, null);
 
-        bottomSheetDialog.setContentView(bottomSheetView);
-        bottomSheetDialog.show();
+    private final ActivityResultLauncher<Intent> keystorePicker = registerForActivityResult(
+            new ActivityResultContracts.StartActivityForResult(),
+            result -> {
+                if (result.getResultCode() != RESULT_OK || result.getData() == null) return;
 
-        Date[] validity = {null, null};
+                selectedKeystoreUri = result.getData().getData();
+                selectedKeystoreName = getFileName(selectedKeystoreUri);
+                selectedKeystoreType = guessTypeFromName(selectedKeystoreName);
 
-        keystoreNameInput = bottomSheetView.findViewById(R.id.keystoreNameInput);
-        alias = bottomSheetView.findViewById(R.id.aliasInput);
-        password = bottomSheetView.findViewById(R.id.passwordInput);
-        confirmPassword = bottomSheetView.findViewById(R.id.repeatPasswordInput);
-        CustomDropdownItem keystoreTypeDropdown = bottomSheetView.findViewById(R.id.KeystoreTypeDropdown);
+                if (importSelectTextView != null)
+                    importSelectTextView.setText(selectedKeystoreName);
+                if (importFileNameView != null) importFileNameView.setVisibility(View.VISIBLE);
+                inspectNow();
+            }
+    );
 
-        showKeystoreTypeDropdown(keystoreTypeDropdown);
-        handleKeyAlgorithm(bottomSheetView);
-        showKeySize(bottomSheetView);
-        showSignatureAlgorithm(bottomSheetView);
+    private static String guessTypeFromName(String name) {
+        if (name == null) return null;
 
-        commonNameInput = bottomSheetView.findViewById(R.id.commonNameInput);
-        organizationInput = bottomSheetView.findViewById(R.id.organizationInput);
-        organizationalUnitInput = bottomSheetView.findViewById(R.id.organizationalUnitInput);
-        localityInput = bottomSheetView.findViewById(R.id.localityInput);
-        stateInput = bottomSheetView.findViewById(R.id.stateInput);
-        countryInput = bottomSheetView.findViewById(R.id.countryInput);
-
-        MaterialButton generateBtn = bottomSheetView.findViewById(R.id.btnGenerate);
-
-        generateBtn.setOnClickListener(v -> {
-            keystoreName = keystoreNameInput.getText().toString().trim();
-            aliasName = alias.getText().toString().trim();
-            pass = password.getText().toString().trim();
-            confirm = confirmPassword.getText().toString().trim();
-
-            String commonName = commonNameInput.getText().toString().trim();
-            String organization = organizationInput.getText().toString().trim();
-            String organizationalUnit = organizationalUnitInput.getText().toString().trim();
-            String locality = localityInput.getText().toString().trim();
-            String state = stateInput.getText().toString().trim();
-            String country = countryInput.getText().toString().trim();
-
-            if (!validateGenerateInput()) return;
-
-            generateKeystore(
-                    keystoreName,
-                    aliasName,
-                    pass,
-                    commonName,
-                    organization,
-                    organizationalUnit,
-                    locality,
-                    state,
-                    country,
-                    validity[0],
-                    validity[1]
-            );
-
-            bottomSheetDialog.dismiss();
-        });
+        String l = name.toLowerCase(Locale.ROOT);
+        if (l.endsWith(".jks")) return "JKS";
+        if (l.endsWith(".bks")) return "BKS";
+        if (l.endsWith(".uber") || l.endsWith(".ubr")) return "UBER";
+        if (l.endsWith(".bcfks")) return "BCFKS";
+        if (l.endsWith(".p12") || l.endsWith(".pfx")) return "PKCS12";
+        return null;
     }
-
-    private final ActivityResultLauncher<Intent> keystorePicker =
-            registerForActivityResult(
-                    new ActivityResultContracts.StartActivityForResult(),
-                    result -> {
-
-                        if (result.getResultCode() == RESULT_OK
-                                && result.getData() != null) {
-
-                            selectedKeystoreUri = result.getData().getData();
-
-                            selectedKeystoreName = getFileName(selectedKeystoreUri);
-
-                            String path = selectedKeystoreUri.getPath();
-
-                            if (path != null && path.endsWith(".jks")) {
-                                selectedKeystoreType = "JKS";
-                            } else {
-                                selectedKeystoreType = "PKCS12";
-                            }
-
-                            Toast.makeText(
-                                    this,
-                                    "Keystore selected",
-                                    Toast.LENGTH_SHORT
-                            ).show();
-                        }
-                    }
-            );
-
 
     private void openSAF() {
         Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT);
@@ -469,74 +270,70 @@ public class SigningActivity extends AppCompatActivity {
 
     private boolean validateImport() {
         if (selectedKeystoreUri == null) {
-            Toast.makeText(
-                    this,
-                    "Select keystore first",
-                    Toast.LENGTH_SHORT
-            ).show();
+            Toast.makeText(this, "Select keystore first", Toast.LENGTH_SHORT).show();
             return false;
         }
 
-
-        String password =
-                importPassword.getText()
-                        .toString();
-
-
-        if (password.isEmpty()) {
-            importPassword.setError(
-                    "Password required"
-            );
+        if (importPass == null || importPass.isEmpty()) {
+            importPassword.setError("Password required");
+            importPassword.requestFocus();
             return false;
         }
 
         return true;
     }
 
-    private void importKeystore() {
-        try {
-            KeystoreManager manager = new KeystoreManager(this);
-            KeystoreImporter importer = new KeystoreImporter(this);
-            KeystoreManager.Item item = importer.importKeystore(selectedKeystoreUri, selectedKeystoreName, importPass, selectedKeystoreType);
-            manager.save(item);
-            adapter.reload(manager.getAll());
+    private void startImport(BottomSheetDialog dialog, MaterialButton importBtn) {
+        final Uri uri = selectedKeystoreUri;
+        final String fileName = selectedKeystoreName;
+        final String storePass = importPass;
+        final String typeHint = selectedKeystoreType;
+        final Map<String, String> keyPasswords = collectKeyPasswords();
 
-        } catch (Exception e) {
-            throw new RuntimeException(e);
-        }
+        importBtn.setEnabled(false);
+
+        executor.execute(() -> {
+            try {
+                KeystoreManager manager = new KeystoreManager(this);
+                KeystoreManager.Item item = new KeystoreImporter(this).importKeystore(uri, fileName, storePass, keyPasswords, typeHint);
+                manager.save(item);
+                manager.setSelectedId(item.id);
+
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    adapter.reload(manager.getListItems());
+                    Toast.makeText(this, "Imported (" + item.type + ")", Toast.LENGTH_SHORT).show();
+                    dialog.dismiss();
+                });
+            } catch (Exception e) {
+                Log.e("KEYSTORE", "Import failed", e);
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed()) return;
+                    updateImportButton();
+                    String msg = e.getMessage() != null ? e.getMessage() : "Import failed";
+                    Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
+                });
+            }
+        });
     }
 
     private String getFileName(Uri uri) {
         String result = null;
 
         if ("content".equals(uri.getScheme())) {
-            try (android.database.Cursor cursor =
-                         getContentResolver().query(
-                                 uri,
-                                 null,
-                                 null,
-                                 null,
-                                 null
-                         )) {
-
+            try (android.database.Cursor cursor = getContentResolver().query(uri, null, null, null, null)) {
                 if (cursor != null && cursor.moveToFirst()) {
-                    int index = cursor.getColumnIndex(
-                            android.provider.OpenableColumns.DISPLAY_NAME
-                    );
-
-                    if (index >= 0) {
-                        result = cursor.getString(index);
-                    }
+                    int index = cursor.getColumnIndex(android.provider.OpenableColumns.DISPLAY_NAME);
+                    if (index >= 0) result = cursor.getString(index);
                 }
             }
         }
 
         if (result == null) {
             result = uri.getPath();
-            int cut = result.lastIndexOf('/');
-
-            if (cut != -1) {
-                result = result.substring(cut + 1);
+            if (result != null) {
+                int cut = result.lastIndexOf('/');
+                if (cut != -1) result = result.substring(cut + 1);
             }
         }
 
@@ -544,28 +341,196 @@ public class SigningActivity extends AppCompatActivity {
     }
 
     private void showImportBottomSheet() {
+        selectedKeystoreUri = null;
+        selectedKeystoreName = null;
+        selectedKeystoreType = null;
+        inspected = null;
+        ready.clear();
+        keyFields.clear();
+
         BottomSheetDialog bottomSheetDialog = new BottomSheetDialog(this);
         View bottomSheetView = LayoutInflater.from(this).inflate(R.layout.keystore_import_bottom_sheet, null);
         bottomSheetDialog.setContentView(bottomSheetView);
+        bottomSheetDialog.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
+        bottomSheetDialog.getBehavior().setSkipCollapsed(true);
         bottomSheetDialog.show();
 
-        importPassword = bottomSheetDialog.findViewById(R.id.password);
+        importPassword = bottomSheetDialog.findViewById(R.id.importPasswordInput);
+        importSelectTextView = bottomSheetDialog.findViewById(R.id.importSelectText);
+        importFileNameView = bottomSheetDialog.findViewById(R.id.importFileName);
+        importEntryBox = bottomSheetDialog.findViewById(R.id.importEntryBox);
+        importEntryList = bottomSheetDialog.findViewById(R.id.importEntryList);
+        importEntryCount = bottomSheetDialog.findViewById(R.id.importEntryCount);
+        errImportPassword = bottomSheetDialog.findViewById(R.id.errImportPassword);
+
         MaterialCardView importCard = bottomSheetDialog.findViewById(R.id.importKeystore);
         MaterialButton importBtn = bottomSheetDialog.findViewById(R.id.btnImport);
+        importBtnRef = importBtn;
+        importBtn.setEnabled(false);
+
+        bottomSheetDialog.setOnDismissListener(d -> {
+            inspectToken++;
+            importFileNameView = null;
+            importSelectTextView = null;
+            importEntryBox = null;
+            importEntryList = null;
+            importEntryCount = null;
+            errImportPassword = null;
+            importBtnRef = null;
+            inspected = null;
+        });
+
         importCard.setOnClickListener(v -> openSAF());
 
-        importBtn.setOnClickListener(v -> {
-            importPass = importPassword.getText().toString().trim();
-            if (!validateImport()) return;
-            importKeystore();
-            bottomSheetDialog.dismiss();
+        importPassword.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int a, int b, int c) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int a, int b, int c) {
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+                resetEntries();
+                importPassword.removeCallbacks(inspectRunnable);
+                importPassword.postDelayed(inspectRunnable, 600);
+            }
         });
+
+        importBtn.setOnClickListener(v -> {
+            importPass = importPassword.getText() == null ? "" : importPassword.getText().toString();
+            if (!validateImport()) return;
+            startImport(bottomSheetDialog, importBtn);
+        });
+    }
+
+    private void inspectNow() {
+        resetEntries();
+        if (errImportPassword != null) errImportPassword.setVisibility(View.GONE);
+        if (selectedKeystoreUri == null || importPassword == null) return;
+
+        final String storePass = importPassword.getText() == null ? "" : importPassword.getText().toString();
+        if (storePass.isEmpty()) return;
+
+        final int token = ++inspectToken;
+        final Uri uri = selectedKeystoreUri;
+        final String hint = selectedKeystoreType;
+
+        executor.execute(() -> {
+            try {
+                KeystoreImporter.Inspected ins = new KeystoreImporter(this).inspect(uri, storePass, hint);
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed() || token != inspectToken || importEntryList == null)
+                        return;
+                    showEntries(ins, storePass);
+                });
+            } catch (Exception e) {
+                runOnUiThread(() -> {
+                    if (isFinishing() || isDestroyed() || token != inspectToken || errImportPassword == null)
+                        return;
+                    errImportPassword.setText(e.getMessage());
+                    errImportPassword.setVisibility(View.VISIBLE);
+                });
+            }
+        });
+    }
+
+    private void showEntries(KeystoreImporter.Inspected ins, String storePass) {
+        inspected = ins;
+        ready.clear();
+        keyFields.clear();
+        importEntryList.removeAllViews();
+
+        LayoutInflater inf = LayoutInflater.from(this);
+
+        for (KeystoreImporter.EntryInfo e : ins.entries) {
+            View card = inf.inflate(R.layout.item_import_entry, importEntryList, false);
+            ((TextView) card.findViewById(R.id.entryAlias)).setText(e.alias);
+            ((TextView) card.findViewById(R.id.entryInfo)).setText(e.info);
+
+            TextInputEditText field = card.findViewById(R.id.entryKeyPass);
+            TextView err = card.findViewById(R.id.entryError);
+
+            card.findViewById(R.id.entryKeyPassBox).setVisibility(ins.separateKeyPass() ? View.VISIBLE : View.GONE);
+
+            boolean ok = ins.unlocks(e.alias, storePass);
+            ready.put(e.alias, ok);
+            keyFields.put(e.alias, field);
+            bindStatus(card, ok);
+
+            field.addTextChangedListener(new TextWatcher() {
+                @Override
+                public void beforeTextChanged(CharSequence s, int a, int b, int c) {
+                }
+
+                @Override
+                public void onTextChanged(CharSequence s, int a, int b, int c) {
+                }
+
+                @Override
+                public void afterTextChanged(Editable s) {
+                    String typed = s.toString();
+                    boolean now = ins.unlocks(e.alias, typed.isEmpty() ? storePass : typed);
+
+                    ready.put(e.alias, now);
+                    bindStatus(card, now);
+                    err.setText("Wrong key password");
+                    err.setVisibility(!now && !typed.isEmpty() ? View.VISIBLE : View.GONE);
+                    updateImportButton();
+                }
+            });
+
+            importEntryList.addView(card);
+        }
+
+        importEntryCount.setText(ins.entries.size() + " entries");
+        importEntryBox.setVisibility(View.VISIBLE);
+        updateImportButton();
+    }
+
+    private void bindStatus(View card, boolean isReady) {
+        ImageView icon = card.findViewById(R.id.entryStatusIcon);
+        TextView text = card.findViewById(R.id.entryStatusText);
+        int color = MaterialColors.getColor(card, isReady ? com.google.android.material.R.attr.colorPrimary : com.google.android.material.R.attr.colorError);
+
+        text.setText(isReady ? "Ready" : "Locked");
+        text.setTextColor(color);
+        icon.setVisibility(isReady ? View.GONE : View.VISIBLE);
+    }
+
+    private void updateImportButton() {
+        if (importBtnRef != null)
+            importBtnRef.setEnabled(inspected != null && ready.containsValue(true));
+    }
+
+    private void resetEntries() {
+        inspected = null;
+        ready.clear();
+        keyFields.clear();
+        if (importEntryList != null) importEntryList.removeAllViews();
+        if (importEntryBox != null) importEntryBox.setVisibility(View.GONE);
+        updateImportButton();
+    }
+
+    private Map<String, String> collectKeyPasswords() {
+        Map<String, String> out = new LinkedHashMap<>();
+
+        for (Map.Entry<String, TextInputEditText> en : keyFields.entrySet()) {
+            CharSequence t = en.getValue().getText();
+            out.put(en.getKey(), t == null ? "" : t.toString());
+        }
+
+        return out;
     }
 
     private void showSchemesBottomSheet() {
         BottomSheetDialog bottomSheetDialog = new BottomSheetDialog(this);
         View bottomSheetView = LayoutInflater.from(this).inflate(R.layout.sign_schemes_sheet, null);
         bottomSheetDialog.setContentView(bottomSheetView);
+        bottomSheetDialog.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
+        bottomSheetDialog.getBehavior().setSkipCollapsed(true);
         bottomSheetDialog.show();
 
         V1 = bottomSheetView.findViewById(R.id.checkV1);
@@ -573,13 +538,11 @@ public class SigningActivity extends AppCompatActivity {
         V3 = bottomSheetView.findViewById(R.id.checkV3);
         V4 = bottomSheetView.findViewById(R.id.checkV4);
         V3_1 = bottomSheetView.findViewById(R.id.checkV3_1);
+
         MaterialButton doneButton = bottomSheetView.findViewById(R.id.doneButton);
         restoreState();
-        MaterialCardView V1Card = bottomSheetView.findViewById(R.id.V1Card),
-                V2Card = bottomSheetView.findViewById(R.id.V2Card),
-                V3Card = bottomSheetView.findViewById(R.id.V3Card),
-                V4Card = bottomSheetView.findViewById(R.id.V4Card),
-                V3_1Card = bottomSheetView.findViewById(R.id.V3_1Card);
+
+        MaterialCardView V1Card = bottomSheetView.findViewById(R.id.V1Card), V2Card = bottomSheetView.findViewById(R.id.V2Card), V3Card = bottomSheetView.findViewById(R.id.V3Card), V4Card = bottomSheetView.findViewById(R.id.V4Card), V3_1Card = bottomSheetView.findViewById(R.id.V3_1Card);
 
         V1Card.setOnClickListener(v -> V1.performClick());
         V2Card.setOnClickListener(v -> V2.performClick());
@@ -587,26 +550,18 @@ public class SigningActivity extends AppCompatActivity {
         V4Card.setOnClickListener(v -> V4.performClick());
         V3_1Card.setOnClickListener(v -> V3_1.performClick());
 
-        V1.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            SigningManager.setV1Enabled(this, isChecked);
-            updatePlaceholder();
-        });
+        V1.setOnCheckedChangeListener((buttonView, isChecked) -> SigningManager.setV1Enabled(this, isChecked));
+        V2.setOnCheckedChangeListener((buttonView, isChecked) -> SigningManager.setV2Enabled(this, isChecked));
+        V3.setOnCheckedChangeListener((buttonView, isChecked) -> SigningManager.setV3Enabled(this, isChecked));
+        V4.setOnCheckedChangeListener((buttonView, isChecked) -> SigningManager.setV4Enabled(this, isChecked));
+        V3_1.setOnCheckedChangeListener((buttonView, isChecked) -> SigningManager.setV3_1Enabled(this, isChecked));
 
-        V2.setOnCheckedChangeListener((buttonView, isChecked) ->
-                SigningManager.setV2Enabled(this, isChecked));
-
-        V3.setOnCheckedChangeListener((buttonView, isChecked) ->
-                SigningManager.setV3Enabled(this, isChecked));
-
-        V4.setOnCheckedChangeListener((buttonView, isChecked) ->
-                SigningManager.setV4Enabled(this, isChecked));
-        V3_1.setOnCheckedChangeListener((buttonView, isChecked) ->
-                SigningManager.setV3_1Enabled(this, isChecked));
         doneButton.setOnClickListener(v -> {
             updatePlaceholder();
             bottomSheetDialog.dismiss();
         });
     }
+
     private void restoreState() {
         V1.setChecked(SigningManager.isV1Enabled(this));
         V2.setChecked(SigningManager.isV2Enabled(this));
@@ -626,6 +581,7 @@ public class SigningActivity extends AppCompatActivity {
 
         currentSchemes.setText(schemes.length() > 0 ? schemes.toString() : "None");
     }
+
     private void loadState() {
         signSwitch.setChecked(SigningManager.isSignEnabled(this));
     }
