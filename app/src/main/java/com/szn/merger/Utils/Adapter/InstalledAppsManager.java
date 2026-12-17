@@ -29,7 +29,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.szn.merger.R;
-import com.szn.merger.Utils.Utils;
+import com.szn.merger.Utils.Helpers.Utils;
 
 import java.io.File;
 import java.io.FileInputStream;

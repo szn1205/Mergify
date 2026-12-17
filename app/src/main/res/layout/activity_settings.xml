@@ -166,7 +166,7 @@
             <com.google.android.material.card.MaterialCardView
                 style="@style/Widget.Card.FlatMiddle"
                 android:layout_marginBottom="1dp">
-                <com.szn.merger.CustomSwitchItem
+                <com.szn.merger.Utils.CustomView.CustomSwitchItem
                     android:id="@+id/MaterialYou"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -179,7 +179,7 @@
                 style="@style/Widget.Card.RoundedBottom"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content">
-                <com.szn.merger.CustomSwitchItem
+                <com.szn.merger.Utils.CustomView.CustomSwitchItem
                     android:id="@+id/PureBlack"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

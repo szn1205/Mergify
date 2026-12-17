@@ -46,7 +46,7 @@
 
             <com.google.android.material.card.MaterialCardView
                 style="@style/Widget.Card.RoundedMiddle">
-                <com.szn.merger.CustomSwitchItem
+                <com.szn.merger.Utils.CustomView.CustomSwitchItem
                     android:id="@+id/AutoDetect"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -72,7 +72,7 @@
             <com.google.android.material.card.MaterialCardView
                 android:layout_marginTop="5dp"
                 style="@style/Widget.Card.RoundedMiddle">
-                <com.szn.merger.CustomSwitchItem
+                <com.szn.merger.Utils.CustomView.CustomSwitchItem
                     android:id="@+id/AutoConfig"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"

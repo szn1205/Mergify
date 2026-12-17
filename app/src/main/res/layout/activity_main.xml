@@ -398,7 +398,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="match_parent">
 
-                    <com.szn.merger.StableScrollView
+                    <com.szn.merger.Utils.CustomView.StableScrollView
                         android:id="@+id/scrollCard"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
@@ -447,7 +447,7 @@
 
                         </androidx.constraintlayout.widget.ConstraintLayout>
 
-                    </com.szn.merger.StableScrollView>
+                    </com.szn.merger.Utils.CustomView.StableScrollView>
 
                 </FrameLayout>
 

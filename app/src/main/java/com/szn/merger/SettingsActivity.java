@@ -15,11 +15,13 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.card.MaterialCardView;
-import com.szn.merger.Utils.AutoDevice.AutoDeviceActivity;
-import com.szn.merger.Utils.AutoInstall.AutoInstallActivity;
-import com.szn.merger.Utils.Processing.ProcessingActivity;
-import com.szn.merger.Utils.RadioAdapter;
-import com.szn.merger.Utils.Signing.SigningActivity;
+import com.szn.merger.Features.AutoDevice.AutoDeviceActivity;
+import com.szn.merger.Features.AutoInstall.AutoInstallActivity;
+import com.szn.merger.Utils.CustomView.CustomSwitchItem;
+import com.szn.merger.Features.Processing.ProcessingActivity;
+import com.szn.merger.Utils.Adapter.RadioAdapter;
+import com.szn.merger.Features.Signing.SigningActivity;
+import com.szn.merger.Utils.Helpers.ThemeManager;
 
 import java.util.Arrays;
 

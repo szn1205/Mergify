@@ -24,7 +24,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.szn.merger.R;
-import com.szn.merger.Utils.Utils;
+import com.szn.merger.Utils.Helpers.Utils;
 
 import java.util.ArrayList;
 import java.util.List;

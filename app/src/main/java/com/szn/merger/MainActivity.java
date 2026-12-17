@@ -35,10 +35,14 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.textfield.TextInputLayout;
-import com.szn.merger.Helper.ApkInfo;
+import com.szn.merger.Core.REAndroid.ApkInfo;
+import com.szn.merger.Core.MergeTaskManager;
+import com.szn.merger.Core.SAFHelper;
 import com.szn.merger.Utils.Adapter.APKDetailsAdapter;
 import com.szn.merger.Utils.Adapter.InstalledAppsManager;
-import com.szn.merger.Utils.Utils;
+import com.szn.merger.Utils.CustomView.StableScrollView;
+import com.szn.merger.Utils.Helpers.ThemeManager;
+import com.szn.merger.Utils.Helpers.Utils;
 
 import java.io.File;
 import java.io.IOException;

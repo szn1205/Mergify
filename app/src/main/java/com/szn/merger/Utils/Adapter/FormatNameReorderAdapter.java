@@ -13,7 +13,7 @@ import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.szn.merger.R;
-import com.szn.merger.Utils.Processing.ProcessingManager;
+import com.szn.merger.Features.Processing.ProcessingManager;
 
 import java.util.ArrayList;
 import java.util.Arrays;

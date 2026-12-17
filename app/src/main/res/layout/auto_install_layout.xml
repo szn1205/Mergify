@@ -47,7 +47,7 @@
             <com.google.android.material.card.MaterialCardView
                 style="@style/Widget.Card.RoundedMiddle">
 
-                <com.szn.merger.CustomSwitchItem
+                <com.szn.merger.Utils.CustomView.CustomSwitchItem
                     android:id="@+id/enableAutoInstall"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -75,7 +75,7 @@
                 android:layout_marginTop="5dp"
                 style="@style/Widget.Card.RoundedMiddle">
 
-                <com.szn.merger.CustomSwitchItem
+                <com.szn.merger.Utils.CustomView.CustomSwitchItem
                     android:id="@+id/uninstallApp"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -88,7 +88,7 @@
                 android:layout_marginTop="5dp"
                 style="@style/Widget.Card.RoundedMiddle">
 
-                <com.szn.merger.CustomSwitchItem
+                <com.szn.merger.Utils.CustomView.CustomSwitchItem
                     android:id="@+id/deleteAfter"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
