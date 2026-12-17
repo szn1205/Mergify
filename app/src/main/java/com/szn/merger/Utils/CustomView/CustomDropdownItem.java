@@ -81,14 +81,16 @@ public class CustomDropdownItem extends LinearLayout {
 
         if (attrs != null) {
             TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.CustomDropdownItem);
+
             String titleText = a.getString(R.styleable.CustomDropdownItem_title);
             String subtitleText = a.getString(R.styleable.CustomDropdownItem_subtitle);
             int iconResId = a.getResourceId(R.styleable.CustomDropdownItem_icon, 0);
 
             title.setText(titleText);
 
-            if (subtitleText == null || subtitleText.trim().isEmpty()) subtitle.setVisibility(GONE);
-            else {
+            if (subtitleText == null || subtitleText.trim().isEmpty()) {
+                subtitle.setVisibility(GONE);
+            } else {
                 subtitle.setText(subtitleText);
                 subtitle.setVisibility(VISIBLE);
             }
@@ -98,7 +100,6 @@ public class CustomDropdownItem extends LinearLayout {
                 makeEditable(title);
             a.recycle();
         }
-
         root.setOnClickListener(v -> {
             if (options == null || options.length == 0 || expanded) return;
             showPopupWindow();
@@ -122,8 +123,13 @@ public class CustomDropdownItem extends LinearLayout {
 
     private void setTitle(String text) {
         settingText = true;
-        ((TextView) findViewById(R.id.txt_title)).setText(text);
-        if (input != null) input.setText(text);
+        TextView sub = findViewById(R.id.txt_subtitle);
+        if (sub.getVisibility() == VISIBLE) {
+            sub.setText(text);
+        } else {
+            ((TextView) findViewById(R.id.txt_title)).setText(text);
+            if (input != null) input.setText(text);
+        }
         settingText = false;
     }
 
@@ -166,11 +172,8 @@ public class CustomDropdownItem extends LinearLayout {
 
         defaultOption = options[0];
 
-        TextView titleView = findViewById(R.id.txt_title);
-        String current = titleView.getText().toString();
-
         if (selectedOption == null || !containsOption(options, selectedOption))
-            selectedOption = containsOption(options, current) ? current : defaultOption;
+            selectedOption = defaultOption;
 
         selectedIndex = java.util.Arrays.asList(options).indexOf(selectedOption);
         setTitle(selectedOption);
