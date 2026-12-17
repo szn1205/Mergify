@@ -439,8 +439,13 @@ public class MergeTaskManager {
 
                     }, 300);
                 });
-            } catch (IOException e) {
-                throw new RuntimeException(e);
+            } catch (Exception e) {
+                stopTimer();
+                tempOutput.delete();
+                if (!Merger.stopped) {
+                    activity.runOnUiThread(() -> Utils.toast(activity,
+                            "Failed: " + (e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName())));
+                }
             }
         }).start();
     }
