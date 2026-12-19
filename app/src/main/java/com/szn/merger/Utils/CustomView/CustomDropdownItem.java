@@ -223,7 +223,7 @@ public class CustomDropdownItem extends LinearLayout {
     }
 
     private void showPopupWindow() {
-        int maxRowWidth = 0;
+        int maxTextWidth = 0;
         LinearLayout container = new LinearLayout(getContext());
         container.setOrientation(LinearLayout.VERTICAL);
         container.setPadding(0, dpToPx(8), 0, dpToPx(8));
@@ -256,9 +256,9 @@ public class CustomDropdownItem extends LinearLayout {
             wrapper.addView(divider, dividerParams);
 
             View customRow = LayoutInflater.from(getContext()).inflate(R.layout.item_dropdown_custom, wrapper, false);
-            ((TextView) customRow.findViewById(R.id.customText)).setText(customLabel);
-            customRow.measure(View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
-            maxRowWidth = Math.max(maxRowWidth, customRow.getMeasuredWidth());
+            TextView customText = customRow.findViewById(R.id.customText);
+            customText.setText(customLabel);
+            maxTextWidth = Math.max(maxTextWidth, (int) Math.ceil(customText.getPaint().measureText(customLabel)));
             customRow.setOnClickListener(v -> {
                 dismissPopupWindow();
                 customAction.run();
@@ -278,16 +278,15 @@ public class CustomDropdownItem extends LinearLayout {
 
             optionText.setText(option);
             check.setVisibility(VISIBLE);
-            row.measure(View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
-            maxRowWidth = Math.max(maxRowWidth, row.getMeasuredWidth());
+            maxTextWidth = Math.max(maxTextWidth, (int) Math.ceil(optionText.getPaint().measureText(option)));
 
             if (index == selectedIndex) lastChecked = row;
-            else check.setVisibility(GONE);
+            else check.setVisibility(INVISIBLE);
 
             row.setOnClickListener(v -> {
                 if (lastChecked != v) {
                     if (lastChecked != null)
-                        lastChecked.findViewById(R.id.check).setVisibility(GONE);
+                        lastChecked.findViewById(R.id.check).setVisibility(INVISIBLE);
                     v.findViewById(R.id.check).setVisibility(VISIBLE);
                     lastChecked = v;
                     selectedIndex = index;
@@ -300,9 +299,10 @@ public class CustomDropdownItem extends LinearLayout {
             container.addView(row);
         }
 
-        int minWidth = dpToPx(160);
+        int chrome = dpToPx(16) + dpToPx(16) + dpToPx(24) + dpToPx(12);
+        int minWidth = dpToPx(112);
         int maxWidth = Math.min(dpToPx(280), getResources().getDisplayMetrics().widthPixels - dpToPx(32));
-        int popupWidth = Math.max(minWidth, Math.min(maxRowWidth, maxWidth));
+        int popupWidth = Math.max(minWidth, Math.min(maxTextWidth + chrome, maxWidth));
         int margin = dpToPx(4);
         int contentHeight = dpToPx(56) * options.length + dpToPx(16);
         if (customLabel != null && customAction != null) contentHeight += dpToPx(57);
