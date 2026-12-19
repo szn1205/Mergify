@@ -1,6 +1,7 @@
 package com.szn.merger.Features.Processing;
 
 import android.content.Intent;
+import android.content.UriPermission;
 import android.net.Uri;
 import android.os.Bundle;
 import android.text.Editable;
@@ -14,6 +15,7 @@ import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.documentfile.provider.DocumentFile;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -22,17 +24,20 @@ import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.color.MaterialColors;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
-import com.szn.merger.Utils.CustomView.CustomSwitchItem;
 import com.szn.merger.R;
-import com.szn.merger.Utils.Helpers.ThemeManager;
 import com.szn.merger.Utils.Adapter.FormatNameReorderAdapter;
 import com.szn.merger.Utils.Adapter.RadioAdapter;
+import com.szn.merger.Utils.CustomView.CustomSwitchItem;
+import com.szn.merger.Utils.Helpers.ThemeManager;
 
+import java.io.File;
 import java.util.Arrays;
 
 public class ProcessingActivity extends AppCompatActivity {
+
     MaterialToolbar toolbar;
     MaterialCardView outputDir, prefixSuffix, compressionLevel;
     CustomSwitchItem extractNativeLibs;
@@ -40,26 +45,19 @@ public class ProcessingActivity extends AppCompatActivity {
     FormatNameReorderAdapter formatNameReorderAdapter;
     private Uri folderUri;
     private TextInputEditText pathInput;
-    private final ActivityResultLauncher<Intent> folderPicker =
-            registerForActivityResult(
-                    new ActivityResultContracts.StartActivityForResult(),
-                    result -> {
-                        if (result.getResultCode() == RESULT_OK
-                                && result.getData() != null) {
 
-                            Uri uri = result.getData().getData();
+    private final ActivityResultLauncher<Intent> folderPicker = registerForActivityResult(new ActivityResultContracts.StartActivityForResult(), result -> {
+        if (result.getResultCode() == RESULT_OK && result.getData() != null) {
+            Uri uri = result.getData().getData();
+            if (uri != null) {
+                int takeFlags = result.getData().getFlags() & (Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
+                getContentResolver().takePersistableUriPermission(uri, takeFlags);
+                folderUri = uri;
+                pathInput.setText(uri.toString());
+            }
+        }
+    });
 
-                            if (uri != null) {
-                                int takeFlags = result.getData().getFlags()
-                                        & (Intent.FLAG_GRANT_READ_URI_PERMISSION
-                                        | Intent.FLAG_GRANT_WRITE_URI_PERMISSION);
-
-                                getContentResolver().takePersistableUriPermission(uri, takeFlags);
-
-                                folderUri = uri;
-                                pathInput.setText(uri.toString());
-                            }                        }
-                    });
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         ThemeManager.applyTheme(this);
@@ -70,6 +68,7 @@ public class ProcessingActivity extends AppCompatActivity {
         loadState();
         setupListener();
     }
+
     private void initViews() {
         toolbar = findViewById(R.id.toolbar);
         extractNativeLibs = findViewById(R.id.extract_native_libs);
@@ -85,7 +84,7 @@ public class ProcessingActivity extends AppCompatActivity {
         toolbar.setNavigationOnClickListener(v -> getOnBackPressedDispatcher().onBackPressed());
         extractNativeLibs.setOnCheckedChangeListener((buttonView, isChecked) -> ProcessingManager.setExtractNativeLibs(this, isChecked));
         outputDir.setOnClickListener(v -> showPathDirDialog());
-        prefixSuffix.setOnClickListener( v-> showFormatNameBottomSheet());
+        prefixSuffix.setOnClickListener(v -> showFormatNameBottomSheet());
         compressionLevel.setOnClickListener(v -> showCompressionLevelDialog());
     }
 
@@ -98,41 +97,36 @@ public class ProcessingActivity extends AppCompatActivity {
             currentPath.setText(ProcessingManager.getDirPath(this));
         }
 
-        currentFormatName.setText(
-                getString(R.string.preview_format) + ": "
-                        + ProcessingManager.getFormatName(this)
-        );
-
-        currentCompressionLevel.setText(
-                String.valueOf(ProcessingManager.getCompressionLevel(this))
-        );
+        currentFormatName.setText(getString(R.string.preview_format) + ": " + ProcessingManager.getFormatName(this));
+        currentCompressionLevel.setText(String.valueOf(ProcessingManager.getCompressionLevel(this)));
     }
 
     private void showCompressionLevelDialog() {
-        View view = this.getLayoutInflater().inflate(R.layout.compression_level_dialog, null);
+        View view = getLayoutInflater().inflate(R.layout.compression_level_dialog, null);
         RecyclerView recyclerView = view.findViewById(R.id.recyclerView);
         MaterialButton cancel = view.findViewById(R.id.buttonCancel);
         MaterialButton confirm = view.findViewById(R.id.buttonConfirm);
 
-        AlertDialog dialog = new AlertDialog.Builder(this)
-                .setView(view)
-                .create();
+        AlertDialog dialog = new AlertDialog.Builder(this).setView(view).create();
 
-        dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
         recyclerView.setLayoutManager(new LinearLayoutManager(this));
-        RadioAdapter adapter = new RadioAdapter(Arrays.asList(getResources().getStringArray(R.array.compression_levels)), (position, value) -> {
 
+        RadioAdapter adapter = new RadioAdapter(Arrays.asList(getResources().getStringArray(R.array.compression_levels)), (position, value) -> {
         });
         recyclerView.setAdapter(adapter);
         adapter.setSelectedValue(String.valueOf(ProcessingManager.getCompressionLevel(this)));
+
         dialog.show();
 
-        cancel.setOnClickListener( v -> dialog.dismiss());
-        confirm.setOnClickListener( v-> {
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
+        }
+
+        cancel.setOnClickListener(v -> dialog.dismiss());
+
+        confirm.setOnClickListener(v -> {
             String selectedValue = adapter.getSelectedValue();
-            int compressionLevel = Integer.parseInt(
-                    selectedValue.replaceAll("\\D+", "") //NON-NLS
-            );
+            int compressionLevel = Integer.parseInt(selectedValue.replaceAll("\\D+", ""));
             ProcessingManager.saveCompressionLevel(this, compressionLevel);
             currentCompressionLevel.setText(String.valueOf(compressionLevel));
             dialog.dismiss();
@@ -145,71 +139,36 @@ public class ProcessingActivity extends AppCompatActivity {
             button.setAlpha(0f);
             button.setScaleX(0.8f);
             button.setScaleY(0.8f);
-
-            button.animate()
-                    .alpha(1f)
-                    .scaleX(1f)
-                    .scaleY(1f)
-                    .setDuration(150)
-                    .start();
+            button.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(150).start();
         } else {
-            button.animate()
-                    .alpha(0f)
-                    .scaleX(0.8f)
-                    .scaleY(0.8f)
-                    .setDuration(150)
-                    .withEndAction(() -> button.setVisibility(View.GONE))
-                    .start();
+            button.animate().alpha(0f).scaleX(0.8f).scaleY(0.8f).setDuration(150).withEndAction(() -> button.setVisibility(View.GONE)).start();
         }
     }
+
     private void showPathDirDialog() {
         View view = getLayoutInflater().inflate(R.layout.output_path_dialog, null);
 
         TextInputEditText input = view.findViewById(R.id.input);
         TextInputLayout inputLayout = view.findViewById(R.id.inputLayout);
-        pathInput = input;
-//        ImageButton btnClear = view.findViewById(R.id.btnClear);
-        //ImageButton btnFolder = view.findViewById(R.id.btnFolder);
-
-
-//        btnFolder.setOnClickListener(v -> {;
-//            Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
-//
-//            intent.addFlags(
-//                    Intent.FLAG_GRANT_READ_URI_PERMISSION
-//                            | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-//                            | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION
-//            );
-//
-//            folderPicker.launch(intent);
-//        });
-
-        //btnClear.setOnClickListener(v -> input.setText(""));
+        MaterialCardView inputCard = view.findViewById(R.id.inputCard);
         MaterialButton btnConfirm = view.findViewById(R.id.buttonConfirm);
         MaterialButton btnCancel = view.findViewById(R.id.buttonCancel);
-        CustomSwitchItem saveToOriginalPath = view.findViewById(R.id.saveToOriginalPath);
+        TextView helperText = view.findViewById(R.id.pathHelper);
+        pathInput = input;
+
+        int normalColor = MaterialColors.getColor(inputCard, com.google.android.material.R.attr.colorSurfaceContainer);
+        int errorColor = MaterialColors.getColor(inputCard, com.google.android.material.R.attr.colorErrorContainer);
+
         if (ProcessingManager.isSaveToOriginalPathEnabled(this)) {
             input.setText("");
         } else if (ProcessingManager.isUsingUriDir(this)) {
             input.setText(ProcessingManager.getDirUri(this));
         } else {
             input.setText(ProcessingManager.getDirPath(this));
-        };
-        final boolean[] saveOriginal = {
-                ProcessingManager.isSaveToOriginalPathEnabled(this)
-        };
+        }
 
-        saveToOriginalPath.setChecked(saveOriginal[0]);
+        showPathError(helperText, inputCard, validatePath(input.getText().toString().trim()), normalColor, errorColor);
 
-        saveToOriginalPath.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            saveOriginal[0] = isChecked;
-
-            ProcessingManager.setSaveToOriginalPath(this, isChecked);
-
-            if (isChecked) {
-                input.setText("");
-            }
-        });
         input.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
@@ -217,38 +176,29 @@ public class ProcessingActivity extends AppCompatActivity {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-
-                if (s.length() > 0) {
-                    saveToOriginalPath.setChecked(false);
-                } else {
-                    saveToOriginalPath.setChecked(true);
-                }
-
                 updateEndIcon(inputLayout, input);
 
                 if (folderUri != null && !s.toString().equals(folderUri.toString())) {
                     folderUri = null;
                 }
+
+                showPathError(helperText, inputCard, validatePath(s.toString().trim()), normalColor, errorColor);
             }
 
             @Override
             public void afterTextChanged(Editable s) {
             }
         });
+
         updateEndIcon(inputLayout, input);
 
-        AlertDialog dialog = new AlertDialog.Builder(this)
-                .setView(view)
-                .create();
+        AlertDialog dialog = new AlertDialog.Builder(this).setView(view).create();
 
         dialog.show();
 
         if (dialog.getWindow() != null) {
             dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
-            dialog.getWindow().setLayout(
-                    (int) (getResources().getDisplayMetrics().widthPixels * 0.92f),
-                    WindowManager.LayoutParams.WRAP_CONTENT
-            );
+            dialog.getWindow().setLayout((int) (getResources().getDisplayMetrics().widthPixels * 0.92f), WindowManager.LayoutParams.WRAP_CONTENT);
         }
 
         btnCancel.setOnClickListener(v -> dialog.dismiss());
@@ -256,10 +206,23 @@ public class ProcessingActivity extends AppCompatActivity {
         btnConfirm.setOnClickListener(v -> {
             String path = input.getText().toString().trim();
 
-            if (path.isEmpty()) return;
+            if (path.isEmpty()) {
+                ProcessingManager.setSaveToOriginalPath(this, true);
+                currentPath.setText(R.string.save_to_original_path_preview);
+                dialog.dismiss();
+                return;
+            }
 
-            if (folderUri != null) {
-                ProcessingManager.saveDirUri(this, folderUri.toString());
+            String error = validatePath(path);
+            if (error != null) {
+                showPathError(helperText, inputCard, error, normalColor, errorColor);
+                return;
+            }
+
+            ProcessingManager.setSaveToOriginalPath(this, false);
+
+            if (path.startsWith("content://")) {
+                ProcessingManager.saveDirUri(this, path);
                 ProcessingManager.setUsingUriDir(this, true);
             } else {
                 ProcessingManager.saveDirPath(this, path);
@@ -268,57 +231,82 @@ public class ProcessingActivity extends AppCompatActivity {
 
             currentPath.setText(path);
             dialog.dismiss();
-        });;
+        });
     }
 
-    private void updateEndIcon(
-            TextInputLayout inputLayout,
-            TextInputEditText input
-    ) {
+    private void showPathError(TextView helperText, MaterialCardView card, String error, int normalColor, int errorColor) {
+        boolean invalid = error != null;
+        helperText.setText(invalid ? error : "Leave empty to use the original path automatically.");
+        helperText.setTextColor(MaterialColors.getColor(helperText, invalid ? com.google.android.material.R.attr.colorError : com.google.android.material.R.attr.colorOnSurfaceVariant));
+        card.setCardBackgroundColor(invalid ? errorColor : normalColor);
+    }
+
+    private String validatePath(String path) {
+        if (path.isEmpty()) return null;
+
+        if (path.startsWith("content://")) {
+            Uri uri = Uri.parse(path);
+
+            boolean hasPermission = false;
+            for (UriPermission p : getContentResolver().getPersistedUriPermissions()) {
+                if (p.getUri().equals(uri) && p.isWritePermission()) {
+                    hasPermission = true;
+                    break;
+                }
+            }
+            if (!hasPermission) return "Access revoked, pick again";
+
+            DocumentFile doc = DocumentFile.fromTreeUri(this, uri);
+            if (doc == null || !doc.exists()) return "Folder not found";
+            if (!doc.isDirectory()) return "Not a folder";
+            if (!doc.canWrite()) return "No write access";
+            return null;
+        }
+
+        if (!path.startsWith("/")) return "Path must start with /";
+
+        File dir = new File(path);
+        if (!dir.exists()) return "Folder not found";
+        if (!dir.isDirectory()) return "Not a folder";
+        if (!dir.canWrite()) return "No write access";
+        return null;
+    }
+
+    private void updateEndIcon(TextInputLayout inputLayout, TextInputEditText input) {
         if (input.length() > 0) {
-
-            inputLayout.setEndIconMode(TextInputLayout.END_ICON_CLEAR_TEXT);
-
+            inputLayout.setEndIconDrawable(com.google.android.material.R.drawable.mtrl_ic_cancel);
+            inputLayout.setEndIconOnClickListener(v -> input.setText(""));
         } else {
-
-            inputLayout.setEndIconMode(TextInputLayout.END_ICON_CUSTOM);
             inputLayout.setEndIconDrawable(R.drawable.ic_folder);
-
             inputLayout.setEndIconOnClickListener(v -> {
                 Intent intent = new Intent(Intent.ACTION_OPEN_DOCUMENT_TREE);
-
-                intent.addFlags(
-                        Intent.FLAG_GRANT_READ_URI_PERMISSION
-                                | Intent.FLAG_GRANT_WRITE_URI_PERMISSION
-                                | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION
-                );
-
-                    folderPicker.launch(intent);
+                intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION | Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_PERSISTABLE_URI_PERMISSION);
+                folderPicker.launch(intent);
             });
         }
     }
 
     private void showFormatNameBottomSheet() {
-        View view = this.getLayoutInflater().inflate(R.layout.format_name_dialog, null);
+        View view = getLayoutInflater().inflate(R.layout.format_name_dialog, null);
 
         TextInputEditText prefix = view.findViewById(R.id.inputPrefix);
         TextInputEditText suffix = view.findViewById(R.id.inputSuffix);
 
-        CustomSwitchItem keepOriginalName = view.findViewById(R.id.keepFileOriginalName),
-                packageName = view.findViewById(R.id.packageName),
-                versionName = view.findViewById(R.id.versionName),
-                versionCode = view.findViewById(R.id.versionCode),
-                ABI = view.findViewById(R.id.ABI),
-                DPI = view.findViewById(R.id.DPI),
-                LANGUAGE = view.findViewById(R.id.LANGUAGE),
-                signingStatus = view.findViewById(R.id.signingStatus),
-                signingSchemes = view.findViewById(R.id.signingSchemes),
-                timestamp = view.findViewById(R.id.timestamp),
-                sdkVersions = view.findViewById(R.id.sdkVersions);
+        CustomSwitchItem keepOriginalName = view.findViewById(R.id.keepFileOriginalName);
+        CustomSwitchItem packageName = view.findViewById(R.id.packageName);
+        CustomSwitchItem versionName = view.findViewById(R.id.versionName);
+        CustomSwitchItem versionCode = view.findViewById(R.id.versionCode);
+        CustomSwitchItem ABI = view.findViewById(R.id.ABI);
+        CustomSwitchItem DPI = view.findViewById(R.id.DPI);
+        CustomSwitchItem LANGUAGE = view.findViewById(R.id.LANGUAGE);
+        CustomSwitchItem signingStatus = view.findViewById(R.id.signingStatus);
+        CustomSwitchItem signingSchemes = view.findViewById(R.id.signingSchemes);
+        CustomSwitchItem timestamp = view.findViewById(R.id.timestamp);
+        CustomSwitchItem sdkVersions = view.findViewById(R.id.sdkVersions);
 
         TextView previewText = view.findViewById(R.id.preview);
-        ImageButton reset = view.findViewById(R.id.resetOrder),
-                close = view.findViewById(R.id.buttonClose);
+        ImageButton reset = view.findViewById(R.id.resetOrder);
+        ImageButton close = view.findViewById(R.id.buttonClose);
 
         RecyclerView recyclerView = view.findViewById(R.id.reorderList);
         formatNameReorderAdapter = new FormatNameReorderAdapter(this);
@@ -334,9 +322,7 @@ public class ProcessingActivity extends AppCompatActivity {
             previewText.setText(format);
         };
 
-        formatNameReorderAdapter.setOnOrderChangedListener(() -> {
-            saveAndRefresh.run();
-        });
+        formatNameReorderAdapter.setOnOrderChangedListener(() -> saveAndRefresh.run());
 
         keepOriginalName.setChecked(ProcessingManager.isKeepOriginalNameEnabled(this));
         packageName.setChecked(ProcessingManager.isAppendPackageNameEnabled(this));
@@ -352,7 +338,6 @@ public class ProcessingActivity extends AppCompatActivity {
 
         prefix.setText(ProcessingManager.getPrefix(this));
         suffix.setText(ProcessingManager.getSuffix(this));
-
         previewText.setText(refreshFormatPreview());
 
         keepOriginalName.setOnCheckedChangeListener((buttonView, isChecked) -> {
@@ -472,33 +457,32 @@ public class ProcessingActivity extends AppCompatActivity {
         BottomSheetDialog dialog = new BottomSheetDialog(this);
         dialog.setContentView(view);
         dialog.show();
+
         close.setOnClickListener(v -> dialog.dismiss());
-        View bottomSheet = dialog.findViewById(
-                com.google.android.material.R.id.design_bottom_sheet
-        );
+
+        View bottomSheet = dialog.findViewById(com.google.android.material.R.id.design_bottom_sheet);
 
         if (bottomSheet != null) {
-            BottomSheetBehavior<View> behavior =
-                    BottomSheetBehavior.from(bottomSheet);
-
+            BottomSheetBehavior<View> behavior = BottomSheetBehavior.from(bottomSheet);
             behavior.setState(BottomSheetBehavior.STATE_EXPANDED);
             behavior.setSkipCollapsed(true);
         }
     }
+
     void updateState(CustomSwitchItem keepOriginalName) {
-        boolean isAnyFeatureEnabled =
-                ProcessingManager.isAppendPackageNameEnabled(this)
-                        || ProcessingManager.isAppendVersionNameEnabled(this)
-                        || ProcessingManager.isAppendVersionCodeEnabled(this)
-                        || ProcessingManager.isAppendABIEnabled(this)
-                        || ProcessingManager.isAppendDPIEnabled(this)
-                        || ProcessingManager.isAppendLanguageEnabled(this)
-                        || ProcessingManager.isAppendSigningStatusEnabled(this)
-                        || ProcessingManager.isAppendSigningSchemesEnabled(this)
-                        || ProcessingManager.isAppendTimestampEnabled(this)
-                        || ProcessingManager.isAppendSDKVersionsEnabled(this);
+        boolean isAnyFeatureEnabled = ProcessingManager.isAppendPackageNameEnabled(this)
+                || ProcessingManager.isAppendVersionNameEnabled(this)
+                || ProcessingManager.isAppendVersionCodeEnabled(this)
+                || ProcessingManager.isAppendABIEnabled(this)
+                || ProcessingManager.isAppendDPIEnabled(this)
+                || ProcessingManager.isAppendLanguageEnabled(this)
+                || ProcessingManager.isAppendSigningStatusEnabled(this)
+                || ProcessingManager.isAppendSigningSchemesEnabled(this)
+                || ProcessingManager.isAppendTimestampEnabled(this)
+                || ProcessingManager.isAppendSDKVersionsEnabled(this);
 
         keepOriginalName.setEnabled(isAnyFeatureEnabled);
+
         if (!isAnyFeatureEnabled) {
             ProcessingManager.setKeepOriginalName(this, true);
             keepOriginalName.setChecked(true);
@@ -506,53 +490,41 @@ public class ProcessingActivity extends AppCompatActivity {
     }
 
     String refreshFormatPreview() {
-        String defaultPreview[] = {"MyApp", ".apk"};
+        String[] defaultPreview = {"MyApp", ".apk"};
         StringBuilder preview = new StringBuilder();
 
         preview.append(!ProcessingManager.getPrefix(this).isEmpty() ? ProcessingManager.getPrefix(this) + "_" : "");
-
         preview.append(ProcessingManager.isKeepOriginalNameEnabled(this) ? defaultPreview[0] : "");
 
         for (FormatNameReorderAdapter.Item item : formatNameReorderAdapter.getItems()) {
-
             switch (item.title) {
-
                 case "Package Name":
                     preview.append(getString(R.string.preview_package_name));
                     break;
-
                 case "Version Name":
                     preview.append(getString(R.string.preview_version_name));
                     break;
-
                 case "Version Code":
                     preview.append(getString(R.string.preview_version_code));
                     break;
-
                 case "ABI":
                     preview.append(getString(R.string.preview_abi));
                     break;
-
                 case "DPI":
                     preview.append(getString(R.string.preview_dpi));
                     break;
-
                 case "Language":
                     preview.append(getString(R.string.preview_language));
                     break;
-
                 case "Signing Status":
                     preview.append(getString(R.string.preview_signing_status));
                     break;
-
                 case "Signing Schemes":
                     preview.append(getString(R.string.preview_signing_schemes));
                     break;
-
                 case "Timestamp":
                     preview.append(getString(R.string.preview_timestamp));
                     break;
-
                 case "SDK Versions":
                     preview.append(getString(R.string.preview_sdk_versions));
                     break;
@@ -560,7 +532,6 @@ public class ProcessingActivity extends AppCompatActivity {
         }
 
         preview.append(!ProcessingManager.getSuffix(this).isEmpty() ? "_" + ProcessingManager.getSuffix(this) : "");
-
         preview.append(defaultPreview[1]);
 
         return preview.toString();
