@@ -668,6 +668,12 @@ public final class KeystoreEntryEditor {
 
         View dialogView = activity.getLayoutInflater().inflate(R.layout.validity_dialog, null);
         AlertDialog dialog = new AlertDialog.Builder(activity).setView(dialogView).create();
+        if (dialog.getWindow() != null) {
+            dialog.getWindow().setBackgroundDrawable(
+                    new android.graphics.drawable.InsetDrawable(
+                            new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT),
+                            (int) (24 * activity.getResources().getDisplayMetrics().density)));
+        }
 
         MaterialCardView startDateCard = dialogView.findViewById(R.id.startDateCard);
         MaterialCardView startTimeCard = dialogView.findViewById(R.id.startTimeCard);
