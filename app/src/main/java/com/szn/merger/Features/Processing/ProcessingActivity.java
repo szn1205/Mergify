@@ -29,19 +29,19 @@ import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.szn.merger.R;
 import com.szn.merger.Utils.Adapter.FormatNameReorderAdapter;
-import com.szn.merger.Utils.Adapter.RadioAdapter;
+import com.szn.merger.Utils.CustomView.CustomDropdownItem;
 import com.szn.merger.Utils.CustomView.CustomSwitchItem;
 import com.szn.merger.Utils.Helpers.ThemeManager;
 
 import java.io.File;
-import java.util.Arrays;
 
 public class ProcessingActivity extends AppCompatActivity {
 
     MaterialToolbar toolbar;
-    MaterialCardView outputDir, prefixSuffix, compressionLevel;
+    MaterialCardView outputDir, prefixSuffix;
+    CustomDropdownItem compressionLevel;
     CustomSwitchItem extractNativeLibs;
-    TextView currentPath, currentFormatName, currentCompressionLevel;
+    TextView currentPath, currentFormatName;
     FormatNameReorderAdapter formatNameReorderAdapter;
     private Uri folderUri;
     private TextInputEditText pathInput;
@@ -74,10 +74,10 @@ public class ProcessingActivity extends AppCompatActivity {
         extractNativeLibs = findViewById(R.id.extract_native_libs);
         outputDir = findViewById(R.id.card_output_directory);
         prefixSuffix = findViewById(R.id.card_file_name_prefix_suffix);
-        compressionLevel = findViewById(R.id.card_compression_level);
+        compressionLevel = findViewById(R.id.compression_level_dropdown);
         currentPath = findViewById(R.id.current_output_directory);
         currentFormatName = findViewById(R.id.current_file_name_prefix_suffix);
-        currentCompressionLevel = findViewById(R.id.current_compression_level);
+
     }
 
     private void setupListener() {
@@ -85,7 +85,7 @@ public class ProcessingActivity extends AppCompatActivity {
         extractNativeLibs.setOnCheckedChangeListener((buttonView, isChecked) -> ProcessingManager.setExtractNativeLibs(this, isChecked));
         outputDir.setOnClickListener(v -> showPathDirDialog());
         prefixSuffix.setOnClickListener(v -> showFormatNameBottomSheet());
-        compressionLevel.setOnClickListener(v -> showCompressionLevelDialog());
+        compressionLevel.setOnDismissListener(() -> ProcessingManager.saveCompressionLevel(this, Integer.parseInt(compressionLevel.getSelectedOption())));
     }
 
     private void loadState() {
@@ -98,51 +98,8 @@ public class ProcessingActivity extends AppCompatActivity {
         }
 
         currentFormatName.setText(ProcessingManager.getFormatName(this));
-        currentCompressionLevel.setText(String.valueOf(ProcessingManager.getCompressionLevel(this)));
-    }
-
-    private void showCompressionLevelDialog() {
-        View view = getLayoutInflater().inflate(R.layout.compression_level_dialog, null);
-        RecyclerView recyclerView = view.findViewById(R.id.recyclerView);
-        MaterialButton cancel = view.findViewById(R.id.buttonCancel);
-        MaterialButton confirm = view.findViewById(R.id.buttonConfirm);
-
-        AlertDialog dialog = new AlertDialog.Builder(this).setView(view).create();
-
-        recyclerView.setLayoutManager(new LinearLayoutManager(this));
-
-        RadioAdapter adapter = new RadioAdapter(Arrays.asList(getResources().getStringArray(R.array.compression_levels)), (position, value) -> {
-        });
-        recyclerView.setAdapter(adapter);
-        adapter.setSelectedValue(String.valueOf(ProcessingManager.getCompressionLevel(this)));
-
-        dialog.show();
-
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
-        }
-
-        cancel.setOnClickListener(v -> dialog.dismiss());
-
-        confirm.setOnClickListener(v -> {
-            String selectedValue = adapter.getSelectedValue();
-            int compressionLevel = Integer.parseInt(selectedValue.replaceAll("\\D+", ""));
-            ProcessingManager.saveCompressionLevel(this, compressionLevel);
-            currentCompressionLevel.setText(String.valueOf(compressionLevel));
-            dialog.dismiss();
-        });
-    }
-
-    private void animateClearButton(ImageButton button, boolean show) {
-        if (show) {
-            button.setVisibility(View.VISIBLE);
-            button.setAlpha(0f);
-            button.setScaleX(0.8f);
-            button.setScaleY(0.8f);
-            button.animate().alpha(1f).scaleX(1f).scaleY(1f).setDuration(150).start();
-        } else {
-            button.animate().alpha(0f).scaleX(0.8f).scaleY(0.8f).setDuration(150).withEndAction(() -> button.setVisibility(View.GONE)).start();
-        }
+        compressionLevel.setOptions("1", "2", "3", "4", "5", "6", "7", "8", "9");
+        compressionLevel.setDefaultOption(String.valueOf(ProcessingManager.getCompressionLevel(this)));
     }
 
     private void showPathDirDialog() {

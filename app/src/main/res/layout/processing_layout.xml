@@ -171,53 +171,15 @@
                 android:layout_height="wrap_content"
                 style="@style/Widget.Card.RoundedBottom">
 
-                <LinearLayout
+                <com.szn.merger.Utils.CustomView.CustomDropdownItem
+                    android:id="@+id/compression_level_dropdown"
                     android:layout_width="match_parent"
-                    android:layout_height="match_parent"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal"
-                    android:padding="16dp">
-
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        app:tint="?attr/colorOnSurface"
-                        android:src="@drawable/ic_compress" />
-
-                    <LinearLayout
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:layout_marginStart="16dp"
-                        android:orientation="vertical">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/compression_level"
-                            android:textStyle="bold"
-                            android:textSize="16sp" />
-
-                        <TextView
-                            android:id="@+id/current_compression_level"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="@string/compression_level_default"
-                            android:textSize="12sp" />
-
-                    </LinearLayout>
-
-                    <ImageView
-                        android:layout_width="20dp"
-                        android:layout_height="20dp"
-                        android:src="@drawable/ic_back"
-                        android:rotation="180"
-                        app:tint="?attr/colorOnSurfaceVariant" />
-
-                </LinearLayout>
-
+                    android:layout_height="wrap_content"
+                    android:paddingVertical="4dp"
+                    app:icon="@drawable/ic_compress"
+                    app:title="@string/compression_level"
+                    app:subtitle="@string/compression_level_default"/>
             </com.google.android.material.card.MaterialCardView>
-
 
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
