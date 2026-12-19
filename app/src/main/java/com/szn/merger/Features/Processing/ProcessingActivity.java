@@ -38,7 +38,7 @@ import java.io.File;
 public class ProcessingActivity extends AppCompatActivity {
 
     MaterialToolbar toolbar;
-    MaterialCardView outputDir, prefixSuffix;
+    MaterialCardView outputDir, prefixSuffix, compressionCard;
     CustomDropdownItem compressionLevel;
     CustomSwitchItem extractNativeLibs;
     TextView currentPath, currentFormatName;
@@ -70,6 +70,7 @@ public class ProcessingActivity extends AppCompatActivity {
     }
 
     private void initViews() {
+        compressionCard = findViewById(R.id.card_compression_level);
         toolbar = findViewById(R.id.toolbar);
         extractNativeLibs = findViewById(R.id.extract_native_libs);
         outputDir = findViewById(R.id.card_output_directory);
@@ -77,7 +78,6 @@ public class ProcessingActivity extends AppCompatActivity {
         compressionLevel = findViewById(R.id.compression_level_dropdown);
         currentPath = findViewById(R.id.current_output_directory);
         currentFormatName = findViewById(R.id.current_file_name_prefix_suffix);
-
     }
 
     private void setupListener() {
@@ -85,6 +85,8 @@ public class ProcessingActivity extends AppCompatActivity {
         extractNativeLibs.setOnCheckedChangeListener((buttonView, isChecked) -> ProcessingManager.setExtractNativeLibs(this, isChecked));
         outputDir.setOnClickListener(v -> showPathDirDialog());
         prefixSuffix.setOnClickListener(v -> showFormatNameBottomSheet());
+        compressionLevel.setInternalClickEnabled(false);
+        compressionCard.setOnClickListener(v -> compressionLevel.open());
         compressionLevel.setOnDismissListener(() -> ProcessingManager.saveCompressionLevel(this, Integer.parseInt(compressionLevel.getSelectedOption())));
     }
 

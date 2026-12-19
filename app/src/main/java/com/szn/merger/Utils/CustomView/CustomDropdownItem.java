@@ -26,6 +26,7 @@ import com.szn.merger.R;
 
 public class CustomDropdownItem extends LinearLayout {
     private ImageView icon;
+    private View rootView;
     private ImageView arrow;
     private LinearLayout textContainer;
     private boolean expanded;
@@ -72,7 +73,7 @@ public class CustomDropdownItem extends LinearLayout {
     private void init(Context context, AttributeSet attrs) {
         LayoutInflater.from(context).inflate(R.layout.dropdown_item, this, true);
 
-        View root = findViewById(R.id.root);
+        rootView = findViewById(R.id.root);
         icon = findViewById(R.id.img_icon);
         arrow = findViewById(R.id.img_arrow);
         textContainer = findViewById(R.id.text_container);
@@ -102,12 +103,22 @@ public class CustomDropdownItem extends LinearLayout {
                 makeEditable(title);
             a.recycle();
         }
-        root.setOnClickListener(v -> {
-            if (options == null || options.length == 0 || expanded) return;
-            showPopupWindow();
-        });
+        rootView.setOnClickListener(v -> open());
     }
 
+    public void open() {
+        if (options == null || options.length == 0 || expanded) return;
+        showPopupWindow();
+    }
+
+    public void setInternalClickEnabled(boolean enabled) {
+        rootView.setClickable(enabled);
+        rootView.setFocusable(enabled);
+        if (!enabled) {
+            rootView.setBackground(null);
+            rootView.setForeground(null);
+        }
+    }
     private void updateIcon(int iconResId) {
         LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) textContainer.getLayoutParams();
 
