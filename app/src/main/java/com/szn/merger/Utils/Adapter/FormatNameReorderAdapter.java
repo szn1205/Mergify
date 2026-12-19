@@ -4,16 +4,18 @@ import android.content.Context;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.CheckBox;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.ItemTouchHelper;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.szn.merger.R;
 import com.szn.merger.Features.Processing.ProcessingManager;
+import com.szn.merger.R;
 
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -21,6 +23,7 @@ import java.util.List;
 
 public class FormatNameReorderAdapter extends RecyclerView.Adapter<FormatNameReorderAdapter.ViewHolder> {
     public static final List<String> DEFAULT_FORMAT_ORDER = Arrays.asList(
+            "Original Name",
             "Package Name",
             "Version Name",
             "Version Code",
@@ -34,12 +37,16 @@ public class FormatNameReorderAdapter extends RecyclerView.Adapter<FormatNameReo
     );
     public static class Item {
 
-        public String title;
-        public int icon;
+        public final String key;
+        public final String title;
+        public final int icon;
+        public boolean enabled;
 
-        public Item(String title, int icon) {
+        public Item(String key, String title, int icon, boolean enabled) {
+            this.key = key;
             this.title = title;
             this.icon = icon;
+            this.enabled = enabled;
         }
     }
 
@@ -48,103 +55,16 @@ public class FormatNameReorderAdapter extends RecyclerView.Adapter<FormatNameReo
     private Runnable onOrderChanged;
     public FormatNameReorderAdapter(Context context) {
         this.context = context;
-        loadEnabledItems(context);
+        loadItems(context);
     }
 
     public void setOnOrderChangedListener(Runnable listener) {
         this.onOrderChanged = listener;
     }
     // live update check
-    public void checkEnabledItems() {
-
-        List<Item> enabledItems = new ArrayList<>();
-
-        if (ProcessingManager.isAppendPackageNameEnabled(context)) {
-            enabledItems.add(new Item(
-                    context.getString(R.string.package_name),
-                    R.drawable.ic_android
-            ));
-        }
-
-        if (ProcessingManager.isAppendVersionNameEnabled(context)) {
-            enabledItems.add(new Item(
-                    context.getString(R.string.version_name),
-                    R.drawable.ic_label
-            ));
-        }
-
-        if (ProcessingManager.isAppendVersionCodeEnabled(context)) {
-            enabledItems.add(new Item(
-                    context.getString(R.string.version_code),
-                    R.drawable.ic_number
-            ));
-        }
-
-        if (ProcessingManager.isAppendABIEnabled(context)) {
-            enabledItems.add(new Item(
-                    context.getString(R.string.abi),
-                    R.drawable.ic_memory
-            ));
-        }
-
-        if (ProcessingManager.isAppendDPIEnabled(context)) {
-            enabledItems.add(new Item(
-                    context.getString(R.string.dpi),
-                    R.drawable.ic_display
-            ));
-        }
-
-        if (ProcessingManager.isAppendLanguageEnabled(context)) {
-            enabledItems.add(new Item(
-                    context.getString(R.string.language),
-                    R.drawable.ic_language
-            ));
-        }
-
-        if (ProcessingManager.isAppendSigningStatusEnabled(context)) {
-            enabledItems.add(new Item(
-                    context.getString(R.string.signing_status),
-                    R.drawable.ic_verified
-            ));
-        }
-
-        if (ProcessingManager.isAppendSigningSchemesEnabled(context)) {
-            enabledItems.add(new Item(
-                    context.getString(R.string.signing_schemes),
-                    R.drawable.ic_security
-            ));
-        }
-
-        if (ProcessingManager.isAppendTimestampEnabled(context)) {
-            enabledItems.add(new Item(
-                    context.getString(R.string.timestamp),
-                    R.drawable.ic_schedule
-            ));
-        }
-
-        if (ProcessingManager.isAppendSDKVersionsEnabled(context)) {
-            enabledItems.add(new Item(
-                    context.getString(R.string.sdk_versions),
-                    R.drawable.ic_layers
-            ));
-        }
-
-        // Remove disabled items
-        items.removeIf(item -> !containsTitle(enabledItems, item.title));
-
-        // Add newly enabled items
-        for (Item item : enabledItems) {
-            if (!containsTitle(items, item.title)) {
-                items.add(item);
-            }
-        }
-
-        notifyDataSetChanged();
-    }
-
-    private boolean containsTitle(List<Item> list, String title) {
+    private boolean containsKey(List<Item> list, String key) {
         for (Item item : list) {
-            if (item.title.equals(title)) {
+            if (item.key.equals(key)) {
                 return true;
             }
         }
@@ -153,97 +73,105 @@ public class FormatNameReorderAdapter extends RecyclerView.Adapter<FormatNameReo
     }
 
     // init list
-    private void loadEnabledItems(Context context) {
+    private void loadItems(Context context) {
+        List<Item> all = new ArrayList<>();
 
-        List<Item> allItems = new ArrayList<>();
+        all.add(new Item("Original Name", context.getString(R.string.keep_file_original_name), R.drawable.ic_desc, ProcessingManager.isKeepOriginalNameEnabled(context)));
+        all.add(new Item("Package Name", context.getString(R.string.package_name), R.drawable.ic_android, ProcessingManager.isAppendPackageNameEnabled(context)));
+        all.add(new Item("Version Name", context.getString(R.string.version_name), R.drawable.ic_label, ProcessingManager.isAppendVersionNameEnabled(context)));
+        all.add(new Item("Version Code", context.getString(R.string.version_code), R.drawable.ic_number, ProcessingManager.isAppendVersionCodeEnabled(context)));
+        all.add(new Item("ABI", context.getString(R.string.abi), R.drawable.ic_memory, ProcessingManager.isAppendABIEnabled(context)));
+        all.add(new Item("DPI", context.getString(R.string.dpi), R.drawable.ic_display, ProcessingManager.isAppendDPIEnabled(context)));
+        all.add(new Item("Language", context.getString(R.string.language), R.drawable.ic_language, ProcessingManager.isAppendLanguageEnabled(context)));
+        all.add(new Item("Signing Status", context.getString(R.string.signing_status), R.drawable.ic_verified, ProcessingManager.isAppendSigningStatusEnabled(context)));
+        all.add(new Item("Signing Schemes", context.getString(R.string.signing_schemes), R.drawable.ic_security, ProcessingManager.isAppendSigningSchemesEnabled(context)));
+        all.add(new Item("Timestamp", context.getString(R.string.timestamp), R.drawable.ic_schedule, ProcessingManager.isAppendTimestampEnabled(context)));
+        all.add(new Item("SDK Versions", context.getString(R.string.sdk_versions), R.drawable.ic_layers, ProcessingManager.isAppendSDKVersionsEnabled(context)));
 
-        if (ProcessingManager.isAppendPackageNameEnabled(context)) {
-            allItems.add(new Item(
-                    context.getString(R.string.package_name),
-                    R.drawable.ic_android
-            ));
-        }
+        items.clear();
 
-        if (ProcessingManager.isAppendVersionNameEnabled(context)) {
-            allItems.add(new Item(
-                    context.getString(R.string.version_name),
-                    R.drawable.ic_label
-            ));
-        }
-
-        if (ProcessingManager.isAppendVersionCodeEnabled(context)) {
-            allItems.add(new Item(
-                    context.getString(R.string.version_code),
-                    R.drawable.ic_number
-            ));
-        }
-
-        if (ProcessingManager.isAppendABIEnabled(context)) {
-            allItems.add(new Item(
-                    context.getString(R.string.abi),
-                    R.drawable.ic_memory
-            ));
-        }
-
-        if (ProcessingManager.isAppendDPIEnabled(context)) {
-            allItems.add(new Item(
-                    context.getString(R.string.dpi),
-                    R.drawable.ic_display
-            ));
-        }
-
-        if (ProcessingManager.isAppendLanguageEnabled(context)) {
-            allItems.add(new Item(
-                    context.getString(R.string.language),
-                    R.drawable.ic_language
-            ));
-        }
-
-        if (ProcessingManager.isAppendSigningStatusEnabled(context)) {
-            allItems.add(new Item(
-                    context.getString(R.string.signing_status),
-                    R.drawable.ic_verified
-            ));
-        }
-
-        if (ProcessingManager.isAppendSigningSchemesEnabled(context)) {
-            allItems.add(new Item(
-                    context.getString(R.string.signing_schemes),
-                    R.drawable.ic_security
-            ));
-        }
-
-        if (ProcessingManager.isAppendTimestampEnabled(context)) {
-            allItems.add(new Item(
-                    context.getString(R.string.timestamp),
-                    R.drawable.ic_schedule
-            ));
-        }
-
-        if (ProcessingManager.isAppendSDKVersionsEnabled(context)) {
-            allItems.add(new Item(
-                    context.getString(R.string.sdk_versions),
-                    R.drawable.ic_layers
-            ));
-        }
-
-        List<String> order = ProcessingManager.getFormatOrder(context);
-
-        // Build items based on the saved order
-        for (String title : order) {
-            for (Item item : allItems) {
-                if (item.title.equals(title)) {
+        for (String key : ProcessingManager.getFormatOrder(context)) {
+            for (Item item : all) {
+                if (item.key.equals(key)) {
                     items.add(item);
                     break;
                 }
             }
         }
 
-        // Add items that are not present in the saved order
-        for (Item item : allItems) {
-            if (!containsTitle(items, item.title)) {
-                items.add(item);
+        for (Item item : all) {
+            if (!containsKey(items, item.key)) {
+                if (item.key.equals("Original Name")) {
+                    items.add(0, item);
+                } else {
+                    items.add(item);
+                }
             }
+        }
+    }
+
+    private int countEnabled() {
+        int count = 0;
+        for (Item item : items) {
+            if (item.enabled) count++;
+        }
+        return count;
+    }
+
+    private void toggle(int position) {
+        Item item = items.get(position);
+
+        if (item.enabled && countEnabled() <= 1) {
+            Toast.makeText(context, "At least 1 option must be selected", Toast.LENGTH_SHORT).show();
+            return;
+        }
+
+        item.enabled = !item.enabled;
+        persistEnabled(item);
+        notifyItemChanged(position);
+
+        if (onOrderChanged != null) {
+            onOrderChanged.run();
+        }
+    }
+
+    private void persistEnabled(Item item) {
+        boolean v = item.enabled;
+
+        switch (item.key) {
+            case "Original Name":
+                ProcessingManager.setKeepOriginalName(context, v);
+                break;
+            case "Package Name":
+                ProcessingManager.setAppendPackageName(context, v);
+                break;
+            case "Version Name":
+                ProcessingManager.setAppendVersionName(context, v);
+                break;
+            case "Version Code":
+                ProcessingManager.setAppendVersioncode(context, v);
+                break;
+            case "ABI":
+                ProcessingManager.setAppendABI(context, v);
+                break;
+            case "DPI":
+                ProcessingManager.setAppendDPI(context, v);
+                break;
+            case "Language":
+                ProcessingManager.setAppendLanguage(context, v);
+                break;
+            case "Signing Status":
+                ProcessingManager.setAppendSigningStatus(context, v);
+                break;
+            case "Signing Schemes":
+                ProcessingManager.setAppendSigningSchemes(context, v);
+                break;
+            case "Timestamp":
+                ProcessingManager.setAppendTimestamp(context, v);
+                break;
+            case "SDK Versions":
+                ProcessingManager.setAppendSDKVersions(context, v);
+                break;
         }
     }
 
@@ -252,7 +180,7 @@ public class FormatNameReorderAdapter extends RecyclerView.Adapter<FormatNameReo
 
         for (String title : DEFAULT_FORMAT_ORDER) {
             for (Item item : items) {
-                if (item.title.equals(title)) {
+                if (item.key.equals(title)) {
                     defaultItems.add(item);
                     break;
                 }
@@ -273,7 +201,7 @@ public class FormatNameReorderAdapter extends RecyclerView.Adapter<FormatNameReo
         List<String> order = new ArrayList<>();
 
         for (Item item : items) {
-            order.add(item.title);
+            order.add(item.key);
         }
 
         ProcessingManager.setFormatOrder(context, order);
@@ -300,6 +228,17 @@ public class FormatNameReorderAdapter extends RecyclerView.Adapter<FormatNameReo
 
         holder.title.setText(item.title);
         holder.icon.setImageResource(item.icon);
+
+        holder.checkbox.setChecked(item.enabled);
+        holder.title.setAlpha(item.enabled ? 1f : 0.5f);
+        holder.icon.setAlpha(item.enabled ? 1f : 0.5f);
+
+        holder.itemView.setOnClickListener(v -> {
+            int pos = holder.getAdapterPosition();
+            if (pos != RecyclerView.NO_POSITION) {
+                toggle(pos);
+            }
+        });
 
         holder.dragHandle.setOnTouchListener((v, event) -> {
             if (event.getAction() == android.view.MotionEvent.ACTION_DOWN) {
@@ -383,6 +322,7 @@ public class FormatNameReorderAdapter extends RecyclerView.Adapter<FormatNameReo
         ImageView icon;
         TextView title;
         ImageButton dragHandle;
+        CheckBox checkbox;
 
         ViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -390,6 +330,7 @@ public class FormatNameReorderAdapter extends RecyclerView.Adapter<FormatNameReo
             icon = itemView.findViewById(R.id.icon);
             title = itemView.findViewById(R.id.title);
             dragHandle = itemView.findViewById(R.id.dragHandle);
+            checkbox = itemView.findViewById(R.id.checkbox);
         }
     }
 }
