@@ -1,13 +1,15 @@
 package com.szn.merger.Features.Processing;
 
 import android.content.Context;
+import android.text.TextUtils;
 
 import com.szn.merger.Core.REAndroid.Merger;
-import com.szn.merger.Utils.Helpers.PrefsManager;
 import com.szn.merger.R;
 import com.szn.merger.Utils.Adapter.FormatNameReorderAdapter;
+import com.szn.merger.Utils.Helpers.PrefsManager;
 
 import java.text.SimpleDateFormat;
+import java.util.ArrayList;
 import java.util.Date;
 import java.util.List;
 import java.util.Locale;
@@ -215,7 +217,7 @@ public class ProcessingManager {
         return isAppendLanguageEnabled(context) ? "_" + Merger.LANGUAGE : "";
     }
     public static String getSigningStatus(Context context) {
-        return isAppendSigningStatusEnabled(context) ? "_" + (Merger.signed ? R.string.signed : R.string.not_signed) : "";
+        return isAppendSigningStatusEnabled(context) ? "_" + context.getString(Merger.signed ? R.string.signed : R.string.not_signed) : "";
     }
     public static String getSigningSchemes(Context context) {
         return isAppendSigningSchemesEnabled(context) ? "_" + Merger.signingSchemes : "";
@@ -229,61 +231,68 @@ public class ProcessingManager {
     }
 
     public static String getFinalOutputName(Context context, String basename) {
-        StringBuilder result = new StringBuilder();
+        List<String> order = new ArrayList<>(getFormatOrder(context));
 
-        result.append(getPrefix(context))
-                .append("_");
-
-        if (isKeepOriginalNameEnabled(context)) result.append(basename);
-
-
-        result.append("_").append(getSuffix(context));
-
-        for (String item : getFormatOrder(context)) {
-            switch (item) {
-                case "Package Name":
-                    result.append(getPackageName(context));
-                    break;
-
-                case "Version Name":
-                    result.append(getVersionName(context));
-                    break;
-
-                case "Version Code":
-                    result.append(getVersionCode(context));
-                    break;
-
-                case "ABI":
-                    result.append(getABI(context));
-                    break;
-
-                case "DPI":
-                    result.append(getDPI(context));
-                    break;
-
-                case "Language":
-                    result.append(getLanguage(context));
-                    break;
-
-                case "Signing Status":
-                    result.append(getSigningStatus(context));
-                    break;
-
-                case "Signing Schemes":
-                    result.append(getSigningSchemes(context));
-                    break;
-
-                case "Timestamp":
-                    result.append(getTimestamp(context));
-                    break;
-
-                case "SDK Versions":
-                    result.append(getSDKVersions(context));
-                    break;
-            }
+        if (!order.contains("Original Name")) {
+            order.add(0, "Original Name");
         }
 
-        return result.append(".apk").toString();
+        List<String> parts = new ArrayList<>();
+
+        String prefix = getPrefix(context);
+        if (!prefix.isEmpty()) parts.add(prefix);
+
+        for (String item : order) {
+            String part;
+
+            switch (item) {
+                case "Original Name":
+                    part = isKeepOriginalNameEnabled(context) ? basename : "";
+                    break;
+                case "Package Name":
+                    part = getPackageName(context);
+                    break;
+                case "Version Name":
+                    part = getVersionName(context);
+                    break;
+                case "Version Code":
+                    part = getVersionCode(context);
+                    break;
+                case "ABI":
+                    part = getABI(context);
+                    break;
+                case "DPI":
+                    part = getDPI(context);
+                    break;
+                case "Language":
+                    part = getLanguage(context);
+                    break;
+                case "Signing Status":
+                    part = getSigningStatus(context);
+                    break;
+                case "Signing Schemes":
+                    part = getSigningSchemes(context);
+                    break;
+                case "Timestamp":
+                    part = getTimestamp(context);
+                    break;
+                case "SDK Versions":
+                    part = getSDKVersions(context);
+                    break;
+                default:
+                    continue;
+            }
+
+            if (part.startsWith("_")) part = part.substring(1);
+            if (!part.isEmpty()) parts.add(part);
+        }
+
+        String suffix = getSuffix(context);
+        if (!suffix.isEmpty()) parts.add(suffix);
+
+        if (parts.isEmpty()) parts.add(basename);
+
+        return TextUtils.join("_", parts) + ".apk";
     }
 
 }

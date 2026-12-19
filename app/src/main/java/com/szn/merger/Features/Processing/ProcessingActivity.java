@@ -97,7 +97,7 @@ public class ProcessingActivity extends AppCompatActivity {
             currentPath.setText(ProcessingManager.getDirPath(this));
         }
 
-        currentFormatName.setText(getString(R.string.preview_format) + ": " + ProcessingManager.getFormatName(this));
+        currentFormatName.setText(ProcessingManager.getFormatName(this));
         currentCompressionLevel.setText(String.valueOf(ProcessingManager.getCompressionLevel(this)));
     }
 
@@ -287,22 +287,10 @@ public class ProcessingActivity extends AppCompatActivity {
     }
 
     private void showFormatNameBottomSheet() {
-        View view = getLayoutInflater().inflate(R.layout.format_name_dialog, null);
+        View view = getLayoutInflater().inflate(R.layout.format_name_sheet, null);
 
         TextInputEditText prefix = view.findViewById(R.id.inputPrefix);
         TextInputEditText suffix = view.findViewById(R.id.inputSuffix);
-
-        CustomSwitchItem keepOriginalName = view.findViewById(R.id.keepFileOriginalName);
-        CustomSwitchItem packageName = view.findViewById(R.id.packageName);
-        CustomSwitchItem versionName = view.findViewById(R.id.versionName);
-        CustomSwitchItem versionCode = view.findViewById(R.id.versionCode);
-        CustomSwitchItem ABI = view.findViewById(R.id.ABI);
-        CustomSwitchItem DPI = view.findViewById(R.id.DPI);
-        CustomSwitchItem LANGUAGE = view.findViewById(R.id.LANGUAGE);
-        CustomSwitchItem signingStatus = view.findViewById(R.id.signingStatus);
-        CustomSwitchItem signingSchemes = view.findViewById(R.id.signingSchemes);
-        CustomSwitchItem timestamp = view.findViewById(R.id.timestamp);
-        CustomSwitchItem sdkVersions = view.findViewById(R.id.sdkVersions);
 
         TextView previewText = view.findViewById(R.id.preview);
         ImageButton reset = view.findViewById(R.id.resetOrder);
@@ -318,104 +306,15 @@ public class ProcessingActivity extends AppCompatActivity {
         Runnable saveAndRefresh = () -> {
             String format = refreshFormatPreview();
             ProcessingManager.saveFormatName(this, format);
-            currentFormatName.setText(getString(R.string.preview_format) + ": " + format);
+            currentFormatName.setText(format);
             previewText.setText(format);
         };
 
         formatNameReorderAdapter.setOnOrderChangedListener(() -> saveAndRefresh.run());
 
-        keepOriginalName.setChecked(ProcessingManager.isKeepOriginalNameEnabled(this));
-        packageName.setChecked(ProcessingManager.isAppendPackageNameEnabled(this));
-        versionName.setChecked(ProcessingManager.isAppendVersionNameEnabled(this));
-        versionCode.setChecked(ProcessingManager.isAppendVersionCodeEnabled(this));
-        ABI.setChecked(ProcessingManager.isAppendABIEnabled(this));
-        DPI.setChecked(ProcessingManager.isAppendDPIEnabled(this));
-        LANGUAGE.setChecked(ProcessingManager.isAppendLanguageEnabled(this));
-        signingStatus.setChecked(ProcessingManager.isAppendSigningStatusEnabled(this));
-        signingSchemes.setChecked(ProcessingManager.isAppendSigningSchemesEnabled(this));
-        timestamp.setChecked(ProcessingManager.isAppendTimestampEnabled(this));
-        sdkVersions.setChecked(ProcessingManager.isAppendSDKVersionsEnabled(this));
-
         prefix.setText(ProcessingManager.getPrefix(this));
         suffix.setText(ProcessingManager.getSuffix(this));
         previewText.setText(refreshFormatPreview());
-
-        keepOriginalName.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            ProcessingManager.setKeepOriginalName(this, isChecked);
-            updateState(keepOriginalName);
-            formatNameReorderAdapter.checkEnabledItems();
-            saveAndRefresh.run();
-        });
-
-        packageName.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            ProcessingManager.setAppendPackageName(this, isChecked);
-            updateState(keepOriginalName);
-            formatNameReorderAdapter.checkEnabledItems();
-            saveAndRefresh.run();
-        });
-
-        versionName.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            ProcessingManager.setAppendVersionName(this, isChecked);
-            updateState(keepOriginalName);
-            formatNameReorderAdapter.checkEnabledItems();
-            saveAndRefresh.run();
-        });
-
-        versionCode.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            ProcessingManager.setAppendVersioncode(this, isChecked);
-            updateState(keepOriginalName);
-            formatNameReorderAdapter.checkEnabledItems();
-            saveAndRefresh.run();
-        });
-
-        ABI.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            ProcessingManager.setAppendABI(this, isChecked);
-            updateState(keepOriginalName);
-            formatNameReorderAdapter.checkEnabledItems();
-            saveAndRefresh.run();
-        });
-
-        DPI.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            ProcessingManager.setAppendDPI(this, isChecked);
-            updateState(keepOriginalName);
-            formatNameReorderAdapter.checkEnabledItems();
-            saveAndRefresh.run();
-        });
-
-        LANGUAGE.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            ProcessingManager.setAppendLanguage(this, isChecked);
-            updateState(keepOriginalName);
-            formatNameReorderAdapter.checkEnabledItems();
-            saveAndRefresh.run();
-        });
-
-        signingStatus.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            ProcessingManager.setAppendSigningStatus(this, isChecked);
-            updateState(keepOriginalName);
-            formatNameReorderAdapter.checkEnabledItems();
-            saveAndRefresh.run();
-        });
-
-        signingSchemes.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            ProcessingManager.setAppendSigningSchemes(this, isChecked);
-            updateState(keepOriginalName);
-            formatNameReorderAdapter.checkEnabledItems();
-            saveAndRefresh.run();
-        });
-
-        timestamp.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            ProcessingManager.setAppendTimestamp(this, isChecked);
-            updateState(keepOriginalName);
-            formatNameReorderAdapter.checkEnabledItems();
-            saveAndRefresh.run();
-        });
-
-        sdkVersions.setOnCheckedChangeListener((buttonView, isChecked) -> {
-            ProcessingManager.setAppendSDKVersions(this, isChecked);
-            updateState(keepOriginalName);
-            formatNameReorderAdapter.checkEnabledItems();
-            saveAndRefresh.run();
-        });
 
         prefix.addTextChangedListener(new TextWatcher() {
             @Override
@@ -469,71 +368,76 @@ public class ProcessingActivity extends AppCompatActivity {
         }
     }
 
-    void updateState(CustomSwitchItem keepOriginalName) {
-        boolean isAnyFeatureEnabled = ProcessingManager.isAppendPackageNameEnabled(this)
-                || ProcessingManager.isAppendVersionNameEnabled(this)
-                || ProcessingManager.isAppendVersionCodeEnabled(this)
-                || ProcessingManager.isAppendABIEnabled(this)
-                || ProcessingManager.isAppendDPIEnabled(this)
-                || ProcessingManager.isAppendLanguageEnabled(this)
-                || ProcessingManager.isAppendSigningStatusEnabled(this)
-                || ProcessingManager.isAppendSigningSchemesEnabled(this)
-                || ProcessingManager.isAppendTimestampEnabled(this)
-                || ProcessingManager.isAppendSDKVersionsEnabled(this);
-
-        keepOriginalName.setEnabled(isAnyFeatureEnabled);
-
-        if (!isAnyFeatureEnabled) {
-            ProcessingManager.setKeepOriginalName(this, true);
-            keepOriginalName.setChecked(true);
-        }
-    }
-
     String refreshFormatPreview() {
-        String[] defaultPreview = {"MyApp", ".apk"};
+        String defaultName = "MyApp";
+        String extension = ".apk";
         StringBuilder preview = new StringBuilder();
 
-        preview.append(!ProcessingManager.getPrefix(this).isEmpty() ? ProcessingManager.getPrefix(this) + "_" : "");
-        preview.append(ProcessingManager.isKeepOriginalNameEnabled(this) ? defaultPreview[0] : "");
+        String prefix = ProcessingManager.getPrefix(this);
+        String suffix = ProcessingManager.getSuffix(this);
 
-        for (FormatNameReorderAdapter.Item item : formatNameReorderAdapter.getItems()) {
-            switch (item.title) {
-                case "Package Name":
-                    preview.append(getString(R.string.preview_package_name));
-                    break;
-                case "Version Name":
-                    preview.append(getString(R.string.preview_version_name));
-                    break;
-                case "Version Code":
-                    preview.append(getString(R.string.preview_version_code));
-                    break;
-                case "ABI":
-                    preview.append(getString(R.string.preview_abi));
-                    break;
-                case "DPI":
-                    preview.append(getString(R.string.preview_dpi));
-                    break;
-                case "Language":
-                    preview.append(getString(R.string.preview_language));
-                    break;
-                case "Signing Status":
-                    preview.append(getString(R.string.preview_signing_status));
-                    break;
-                case "Signing Schemes":
-                    preview.append(getString(R.string.preview_signing_schemes));
-                    break;
-                case "Timestamp":
-                    preview.append(getString(R.string.preview_timestamp));
-                    break;
-                case "SDK Versions":
-                    preview.append(getString(R.string.preview_sdk_versions));
-                    break;
-            }
+        if (!prefix.isEmpty()) {
+            preview.append(prefix).append("_");
         }
 
-        preview.append(!ProcessingManager.getSuffix(this).isEmpty() ? "_" + ProcessingManager.getSuffix(this) : "");
-        preview.append(defaultPreview[1]);
+        for (FormatNameReorderAdapter.Item item : formatNameReorderAdapter.getItems()) {
+            if (!item.enabled) continue;
+
+            String part;
+            switch (item.key) {
+                case "Original Name":
+                    part = defaultName;
+                    break;
+                case "Package Name":
+                    part = getString(R.string.preview_package_name);
+                    break;
+                case "Version Name":
+                    part = getString(R.string.preview_version_name);
+                    break;
+                case "Version Code":
+                    part = getString(R.string.preview_version_code);
+                    break;
+                case "ABI":
+                    part = getString(R.string.preview_abi);
+                    break;
+                case "DPI":
+                    part = getString(R.string.preview_dpi);
+                    break;
+                case "Language":
+                    part = getString(R.string.preview_language);
+                    break;
+                case "Signing Status":
+                    part = getString(R.string.preview_signing_status);
+                    break;
+                case "Signing Schemes":
+                    part = getString(R.string.preview_signing_schemes);
+                    break;
+                case "Timestamp":
+                    part = getString(R.string.preview_timestamp);
+                    break;
+                case "SDK Versions":
+                    part = getString(R.string.preview_sdk_versions);
+                    break;
+                default:
+                    continue;
+            }
+
+            appendPart(preview, part);
+        }
+
+        if (!suffix.isEmpty()) {
+            preview.append("_").append(suffix);
+        }
+
+        preview.append(extension);
 
         return preview.toString();
+    }
+
+    private void appendPart(StringBuilder sb, String part) {
+        if (sb.length() > 0 && sb.charAt(sb.length() - 1) != '_' && !part.startsWith("_")) {
+            sb.append("_");
+        }
+        sb.append(part);
     }
 }
