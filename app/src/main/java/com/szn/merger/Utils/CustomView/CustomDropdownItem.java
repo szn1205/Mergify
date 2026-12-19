@@ -315,8 +315,14 @@ public class CustomDropdownItem extends LinearLayout {
 
         int spaceBelow = frame.bottom - (loc[1] + getHeight()) - margin;
         int spaceAbove = loc[1] - frame.top - margin;
-        boolean openUp = spaceBelow < contentHeight && spaceAbove > spaceBelow;
-        int popupHeight = Math.min(contentHeight, openUp ? spaceAbove : spaceBelow);
+        boolean fitsBelow = contentHeight <= spaceBelow;
+        boolean fitsAbove = contentHeight <= spaceAbove;
+        boolean center = !fitsBelow && !fitsAbove;
+        boolean openUp = !fitsBelow && fitsAbove;
+        int screenMargin = dpToPx(16);
+        int popupHeight = center
+                ? Math.min(contentHeight, frame.height() - screenMargin * 2)
+                : contentHeight;
 
         card.getLayoutParams().width = popupWidth;
         card.getLayoutParams().height = popupHeight;
@@ -335,8 +341,15 @@ public class CustomDropdownItem extends LinearLayout {
         expanded = true;
         arrow.animate().rotation(180f).setDuration(250).setInterpolator(new FastOutSlowInInterpolator()).start();
 
-        int yOffset = openUp ? -(getHeight() + popupHeight + margin) : margin;
-        popupWindow.showAsDropDown(this, 0, yOffset, Gravity.END);
+        if (center) {
+            popupWindow.setAnimationStyle(android.R.style.Animation_Dialog);
+            int x = Math.max(screenMargin, loc[0] + getWidth() - popupWidth);
+            int y = frame.top + (frame.height() - popupHeight) / 2;
+            popupWindow.showAtLocation(this, Gravity.TOP | Gravity.START, x, y);
+        } else {
+            int yOffset = openUp ? -(getHeight() + popupHeight + margin) : margin;
+            popupWindow.showAsDropDown(this, 0, yOffset, Gravity.END);
+        }
     }
 
     public void dismissPopupWindow() {
