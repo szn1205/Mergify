@@ -4,6 +4,7 @@ import android.content.Context;
 import android.content.res.TypedArray;
 import android.graphics.Color;
 import android.graphics.Rect;
+import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.util.AttributeSet;
 import android.view.Gravity;
@@ -93,6 +94,7 @@ public class CustomDropdownItem extends LinearLayout {
             } else {
                 subtitle.setText(subtitleText);
                 subtitle.setVisibility(VISIBLE);
+                title.setTypeface(title.getTypeface(), Typeface.BOLD);
             }
 
             updateIcon(iconResId);
