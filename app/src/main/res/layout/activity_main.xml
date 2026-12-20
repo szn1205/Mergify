@@ -1,6 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:app="http://schemas.android.com/apk/res-auto"
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
@@ -13,8 +12,8 @@
         android:fillViewport="true"
         android:clipToPadding="false"
         android:clipChildren="false"
-        android:paddingTop="80dp"
-        android:paddingBottom="180dp"
+        android:paddingTop="64dp"
+        android:paddingBottom="112dp"
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
@@ -37,26 +36,25 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/settingsButton"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
                 android:clickable="true"
                 android:focusable="true"
-                android:foreground="?attr/selectableItemBackground"
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                app:cardCornerRadius="20dp"
-                app:cardElevation="4dp"
-                app:cardBackgroundColor="?attr/colorSurface"
+                android:foreground="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="Settings"
+                app:cardCornerRadius="22dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="?attr/colorSurfaceVariant"
                 app:strokeWidth="0dp"
                 app:layout_constraintEnd_toEndOf="@id/inputCard"
                 app:layout_constraintTop_toTopOf="@id/title"
                 app:layout_constraintBottom_toBottomOf="@id/title">
 
-                <ImageButton
-                    android:layout_width="match_parent"
-                    android:layout_height="match_parent"
+                <ImageView
+                    android:layout_width="22dp"
+                    android:layout_height="22dp"
+                    android:layout_gravity="center"
                     android:src="@drawable/ic_setting"
-                    android:background="@null"
-                    android:clickable="false"
-                    android:focusable="false"
                     android:importantForAccessibility="no"
                     app:tint="?attr/colorOnSurface" />
 
@@ -64,10 +62,14 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/inputCard"
+                style="@style/Widget.Material3.CardView.Filled"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_margin="16dp"
-                style="@style/Widget.Card.RoundedTop"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="20dp"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:cardBackgroundColor="?attr/colorSurfaceVariant"
                 app:strokeWidth="0dp"
                 app:layout_constraintTop_toBottomOf="@id/title"
                 app:layout_constraintStart_toStartOf="parent"
@@ -76,145 +78,118 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center_vertical">
+                    android:orientation="vertical">
 
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/textInputLayout"
-                        style="@style/Widget.Merger.TextInput"
-                        android:layout_width="0dp"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:hint="@string/paste_path"
-                        app:endIconMode="clear_text"
-                        app:boxStrokeWidth="0dp"
-                        app:boxStrokeWidthFocused="0dp">
+                        android:orientation="horizontal"
+                        android:gravity="center_vertical">
 
-                        <com.google.android.material.textfield.TextInputEditText
-                            android:id="@+id/editFilePath"
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/textInputLayout"
+                            style="@style/Widget.Merger.TextInput"
+                            android:layout_width="0dp"
+                            android:layout_height="wrap_content"
+                            android:layout_weight="1"
+                            app:hintEnabled="false"
+                            app:endIconMode="clear_text"
+                            app:boxStrokeWidth="0dp"
+                            app:boxStrokeWidthFocused="0dp">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/editFilePath"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:hint="@string/paste_path"
+                                android:inputType="textUri"
+                                android:imeOptions="actionDone"
+                                android:maxLines="1"
+                                android:textSize="14sp" />
+
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <ImageButton
+                            android:id="@+id/btnFilePicker"
+                            android:layout_width="48dp"
+                            android:layout_height="48dp"
+                            android:layout_marginEnd="6dp"
+                            android:background="?attr/selectableItemBackgroundBorderless"
+                            android:contentDescription="@string/browse"
+                            android:padding="12dp"
+                            android:src="@drawable/ic_folder"
+                            app:tint="?attr/colorPrimary" />
+
+                    </LinearLayout>
+
+                    <LinearLayout
+                        android:id="@+id/inputInfoRow"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:visibility="gone"
+                        tools:visibility="visible">
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="3dp"
+                            android:background="?android:attr/colorBackground" />
+
+                        <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:inputType="textUri"
-                            android:textSize="14sp" />
+                            android:gravity="center_vertical"
+                            android:minHeight="30dp"
+                            android:orientation="horizontal"
+                            android:paddingHorizontal="16dp"
+                            android:paddingVertical="14dp">
 
-                    </com.google.android.material.textfield.TextInputLayout>
+                            <FrameLayout
+                                android:layout_width="22dp"
+                                android:layout_height="22dp">
 
-                    <ImageButton
-                        android:id="@+id/btnPaste"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:padding="8dp"
-                        android:src="@drawable/ic_paste"
-                        app:tint="?attr/colorPrimary" />
+                                <ImageView
+                                    android:id="@+id/inputInfoIcon"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:src="@drawable/ic_cancel"
+                                    app:tint="?attr/colorError" />
 
-                    <ImageButton
-                        android:id="@+id/btnFilePicker"
-                        android:layout_width="40dp"
-                        android:layout_height="40dp"
-                        android:layout_marginEnd="8dp"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:padding="8dp"
-                        android:src="@drawable/ic_folder"
-                        app:tint="?attr/colorPrimary" />
+                                <com.google.android.material.progressindicator.CircularProgressIndicator
+                                    android:id="@+id/inputInfoSpinner"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="match_parent"
+                                    android:indeterminate="true"
+                                    android:visibility="gone"
+                                    app:indicatorSize="20dp"
+                                    app:trackThickness="2dp" />
 
-                </LinearLayout>
+                            </FrameLayout>
 
-            </com.google.android.material.card.MaterialCardView>
+                            <TextView
+                                android:id="@+id/inputInfoTitle"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:layout_weight="1"
+                                android:ellipsize="end"
+                                android:maxLines="1"
+                                android:text="@string/path_invalid"
+                                android:textColor="?attr/colorError" />
 
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/infoCard"
-                android:visibility="visible"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                style="@style/Widget.Card.RoundedBottom"
-                android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="2dp"
-                app:layout_constraintTop_toBottomOf="@id/inputCard"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent">
+                            <TextView
+                                android:id="@+id/inputInfoMeta"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="10dp"
+                                android:alpha="0.7"
+                                android:maxLines="1"
+                                android:text="@string/splits_found"
+                                android:textSize="13sp" />
 
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:minHeight="30dp"
-                    android:gravity="center_vertical"
-                    android:padding="16dp">
+                        </LinearLayout>
 
-                    <ImageView
-                        android:id="@+id/imageValid"
-                        android:layout_width="24dp"
-                        android:visibility="gone"
-                        android:layout_height="24dp"
-                        android:src="@drawable/ic_check"
-                        app:tint="?attr/colorOnSurface"/>
-
-                    <ImageView
-                        android:id="@+id/imageInvalid"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/ic_cancel"
-                        app:tint="?attr/colorOnSurface"/>
-
-                    <TextView
-                        android:id="@+id/textValid"
-                        android:visibility="gone"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/path_valid"
-                        android:layout_marginStart="10dp" />
-
-                    <TextView
-                        android:id="@+id/textInvalid"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="@string/path_invalid"
-                        android:layout_marginStart="10dp" />
-
-                    <TextView
-                        android:id="@+id/splitsFound"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/splits_found"
-                        android:layout_marginStart="10dp" />
-
-                </LinearLayout>
-
-            </com.google.android.material.card.MaterialCardView>
-
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/btnConvert"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:layout_marginHorizontal="16dp"
-                app:cardCornerRadius="16dp"
-                style="@style/Widget.Material3.CardView.Elevated"
-                app:cardBackgroundColor="?attr/colorPrimary"
-                app:layout_constraintTop_toBottomOf="@id/infoCard">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:orientation="horizontal"
-                    android:gravity="center"
-                    android:padding="16dp">
-
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/ic_merge"
-                        app:tint="?attr/colorSurface" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:textStyle="bold"
-                        android:text="@string/merge_button"
-                        android:textColor="?attr/colorSurface" />
+                    </LinearLayout>
 
                 </LinearLayout>
 
@@ -228,7 +203,7 @@
                 android:layout_marginVertical="8dp"
                 android:gravity="center"
                 android:orientation="horizontal"
-                app:layout_constraintTop_toBottomOf="@id/btnConvert">
+                app:layout_constraintTop_toBottomOf="@id/inputCard">
 
                 <View
                     android:layout_width="0dp"
@@ -239,10 +214,10 @@
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="@string/or"
-                    android:paddingHorizontal="5dp"
-                    android:textSize="12sp"
                     android:alpha="0.5"
+                    android:paddingHorizontal="8dp"
+                    android:text="@string/or"
+                    android:textSize="12sp"
                     android:textStyle="bold" />
 
                 <View
@@ -255,29 +230,34 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/btnExtract"
-                style="@style/Widget.Material3.CardView.Outlined"
+                style="@style/Widget.Material3.CardView.Filled"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
                 android:layout_marginTop="8dp"
-                app:cardCornerRadius="16dp"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="?attr/colorSurfaceVariant"
+                app:cardCornerRadius="20dp"
+                app:cardElevation="0dp"
+                app:strokeWidth="0dp"
                 app:layout_constraintTop_toBottomOf="@id/orDivider">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="56dp"
-                    android:padding="10dp">
+                    android:paddingHorizontal="16dp">
 
                     <LinearLayout
                         android:id="@+id/content"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
+                        android:gravity="center_vertical"
                         android:orientation="horizontal"
-                        android:gravity="center"
+                        app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintBottom_toBottomOf="parent">
+                        app:layout_constraintTop_toTopOf="parent">
 
                         <ImageView
                             android:layout_width="24dp"
@@ -288,47 +268,87 @@
                         <TextView
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
-                            android:layout_marginStart="8dp"
+                            android:layout_marginStart="12dp"
                             android:text="@string/extract_from_apps_installed"
-                            android:textSize="14sp"
-                            android:textStyle="bold" />
+                            android:textSize="14sp" />
 
                     </LinearLayout>
 
-                    <ImageButton
+                    <ImageView
                         android:id="@+id/btnFile"
                         android:layout_width="16dp"
                         android:layout_height="16dp"
-                        android:layout_marginEnd="8dp"
-                        android:background="?attr/selectableItemBackgroundBorderless"
-                        android:padding="10dp"
-                        android:src="@drawable/ic_back"
+                        android:importantForAccessibility="no"
                         android:rotation="180"
-                        android:contentDescription="@null"
-                        app:tint="?attr/colorOnSurfaceVariant"
+                        android:src="@drawable/ic_back"
+                        app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintBottom_toBottomOf="parent" />
+                        app:tint="?attr/colorOnSurfaceVariant" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
             </com.google.android.material.card.MaterialCardView>
 
             <com.google.android.material.card.MaterialCardView
-                android:id="@+id/logHeader"
+                android:id="@+id/btnConvert"
+                style="@style/Widget.Material3.CardView.Elevated"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
-                android:layout_marginTop="35dp"
+                android:layout_marginTop="20dp"
+                android:alpha="0.4"
+                android:clickable="true"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                app:cardBackgroundColor="?attr/colorPrimary"
+                app:cardCornerRadius="16dp"
+                app:cardElevation="0dp"
+                app:layout_constraintTop_toBottomOf="@id/btnExtract">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:minHeight="56dp"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="16dp">
+
+                    <ImageView
+                        android:id="@+id/btnConvertIcon"
+                        android:layout_width="24dp"
+                        android:layout_height="24dp"
+                        android:src="@drawable/ic_merge"
+                        app:tint="?attr/colorOnPrimary" />
+
+                    <TextView
+                        android:id="@+id/btnConvertText"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:text="@string/merge_button"
+                        android:textColor="?attr/colorOnPrimary"
+                        android:textStyle="bold" />
+
+                </LinearLayout>
+
+            </com.google.android.material.card.MaterialCardView>
+
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/logHeader"
                 style="@style/Widget.Card.RoundedTop"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="16dp"
+                android:layout_marginTop="28dp"
                 app:cardBackgroundColor="?attr/colorSurfaceVariant"
                 app:strokeWidth="0dp"
-                app:layout_constraintTop_toBottomOf="@id/btnExtract">
+                app:layout_constraintTop_toBottomOf="@id/btnConvert">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minHeight="60dp">
+                    android:minHeight="56dp">
 
                     <TextView
                         android:id="@+id/dotRed"
@@ -338,9 +358,9 @@
                         android:text="●"
                         android:textColor="#FF5F57"
                         android:textSize="10sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintBottom_toBottomOf="parent" />
+                        app:layout_constraintTop_toTopOf="parent" />
 
                     <TextView
                         android:id="@+id/dotYellow"
@@ -350,9 +370,9 @@
                         android:text="●"
                         android:textColor="#FEBC2E"
                         android:textSize="10sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toEndOf="@id/dotRed"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintBottom_toBottomOf="parent" />
+                        app:layout_constraintTop_toTopOf="parent" />
 
                     <TextView
                         android:id="@+id/dotGreen"
@@ -362,22 +382,23 @@
                         android:text="●"
                         android:textColor="#28C840"
                         android:textSize="10sp"
+                        app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toEndOf="@id/dotYellow"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintBottom_toBottomOf="parent" />
+                        app:layout_constraintTop_toTopOf="parent" />
 
                     <ImageButton
                         android:id="@+id/btnClearLog"
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_margin="16dp"
-                        app:tint="?attr/colorOnSurface"
+                        android:layout_width="40dp"
+                        android:layout_height="40dp"
+                        android:layout_marginEnd="8dp"
                         android:background="?attr/selectableItemBackgroundBorderless"
                         android:contentDescription="@string/clear_logs"
+                        android:padding="8dp"
                         android:src="@drawable/ic_delete"
+                        app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintEnd_toEndOf="parent"
                         app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintBottom_toBottomOf="parent" />
+                        app:tint="?attr/colorOnSurface" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -385,11 +406,11 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/logCard"
+                style="@style/Widget.Card.FlatMiddle"
                 android:layout_width="match_parent"
-                android:layout_height="250dp"
+                android:layout_height="260dp"
                 android:layout_marginHorizontal="16dp"
                 android:layout_marginTop="2dp"
-                style="@style/Widget.Card.FlatMiddle"
                 app:cardBackgroundColor="?attr/colorSurfaceVariant"
                 app:strokeWidth="0dp"
                 app:layout_constraintTop_toBottomOf="@id/logHeader">
@@ -402,10 +423,10 @@
                         android:id="@+id/scrollCard"
                         android:layout_width="match_parent"
                         android:layout_height="match_parent"
-                        android:fillViewport="false"
                         android:background="@android:color/transparent"
-                        android:scrollbars="none"
-                        android:scrollbarStyle="insideOverlay">
+                        android:fillViewport="true"
+                        android:scrollbarStyle="insideOverlay"
+                        android:scrollbars="none">
 
                         <androidx.constraintlayout.widget.ConstraintLayout
                             android:layout_width="match_parent"
@@ -417,33 +438,35 @@
                                 android:layout_height="wrap_content"
                                 android:orientation="vertical"
                                 android:padding="20dp"
-                                app:layout_constraintTop_toTopOf="parent"
+                                app:layout_constraintEnd_toEndOf="parent"
                                 app:layout_constraintStart_toStartOf="parent"
-                                app:layout_constraintEnd_toEndOf="parent" />
+                                app:layout_constraintTop_toTopOf="parent" />
 
                             <ImageView
                                 android:id="@+id/emptyIcon"
-                                android:layout_width="60dp"
-                                android:layout_height="60dp"
-                                android:layout_marginTop="80dp"
-                                android:alpha="0.5"
+                                android:layout_width="56dp"
+                                android:layout_height="56dp"
+                                android:alpha="0.4"
+                                android:importantForAccessibility="no"
                                 android:src="@drawable/ic_terminal"
-                                app:tint="?attr/colorOnSurface"
-                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintBottom_toTopOf="@id/emptyText"
                                 app:layout_constraintEnd_toEndOf="parent"
+                                app:layout_constraintStart_toStartOf="parent"
                                 app:layout_constraintTop_toTopOf="parent"
-                                app:layout_constraintBottom_toTopOf="@id/emptyText" />
+                                app:layout_constraintVertical_chainStyle="packed"
+                                app:tint="?attr/colorOnSurface" />
 
                             <TextView
                                 android:id="@+id/emptyText"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="@string/logs_will_appear_here"
+                                android:layout_marginTop="12dp"
                                 android:alpha="0.5"
-                                app:layout_constraintStart_toStartOf="parent"
+                                android:text="@string/logs_will_appear_here"
+                                app:layout_constraintBottom_toBottomOf="parent"
                                 app:layout_constraintEnd_toEndOf="parent"
-                                app:layout_constraintTop_toBottomOf="@id/emptyIcon"
-                                app:layout_constraintBottom_toBottomOf="parent" />
+                                app:layout_constraintStart_toStartOf="parent"
+                                app:layout_constraintTop_toBottomOf="@id/emptyIcon" />
 
                         </androidx.constraintlayout.widget.ConstraintLayout>
 
@@ -455,223 +478,267 @@
 
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/loadingCard"
-                android:visibility="visible"
+                style="@style/Widget.Card.RoundedBottom"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_marginHorizontal="16dp"
                 android:layout_marginTop="2dp"
-                style="@style/Widget.Card.RoundedBottom"
-                app:layout_constraintTop_toBottomOf="@id/logCard"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
+                android:visibility="visible"
                 app:cardBackgroundColor="?attr/colorSurfaceVariant"
-                app:strokeWidth="0dp">
+                app:strokeWidth="0dp"
+                app:layout_constraintEnd_toEndOf="parent"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/logCard">
 
                 <androidx.constraintlayout.widget.ConstraintLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:minHeight="60dp"
                     android:padding="16dp">
-
-                    <com.google.android.material.progressindicator.LinearProgressIndicator
-                        android:id="@+id/loadingBar"
-                        app:trackStopIndicatorSize="0dp"
-                        android:layout_width="0dp"
-                        android:layout_height="6dp"
-                        android:indeterminate="false"
-                        android:progress="0"
-                        app:trackThickness="6dp"
-                        app:trackCornerRadius="30dp"
-                        app:trackColor="?attr/colorSecondaryVariant"
-                        app:layout_constraintTop_toTopOf="parent"
-                        app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintEnd_toEndOf="parent" />
 
                     <TextView
                         android:id="@+id/loadingPercent"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
                         android:text="@string/loading_percent"
-                        android:textSize="12sp"
+                        android:textSize="13sp"
+                        android:textStyle="bold"
                         app:layout_constraintStart_toStartOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/loadingBar" />
+                        app:layout_constraintTop_toTopOf="parent" />
 
-                    <TextView
-                        android:id="@+id/loadingTime"
+                    <LinearLayout
+                        android:id="@+id/timeContainer"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:text="@string/loading_time"
-                        android:textSize="12sp"
+                        android:alpha="0.7"
+                        android:gravity="center_vertical"
+                        android:orientation="horizontal"
+                        app:layout_constraintBottom_toBottomOf="@id/loadingPercent"
                         app:layout_constraintEnd_toEndOf="parent"
-                        app:layout_constraintTop_toBottomOf="@id/loadingBar" />
+                        app:layout_constraintTop_toTopOf="@id/loadingPercent">
+
+                        <ImageView
+                            android:layout_width="14dp"
+                            android:layout_height="14dp"
+                            android:layout_marginEnd="4dp"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_time"
+                            app:tint="?attr/colorOnSurface" />
+
+                        <TextView
+                            android:id="@+id/loadingTime"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/loading_time"
+                            android:textSize="12sp" />
+
+                    </LinearLayout>
+
+                    <com.google.android.material.progressindicator.LinearProgressIndicator
+                        android:id="@+id/loadingBar"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="12dp"
+                        android:indeterminate="false"
+                        android:progress="0"
+                        app:trackColor="?attr/colorSecondaryVariant"
+                        app:trackCornerRadius="30dp"
+                        app:trackStopIndicatorSize="0dp"
+                        app:trackThickness="8dp"
+                        app:layout_constraintEnd_toEndOf="parent"
+                        app:layout_constraintStart_toStartOf="parent"
+                        app:layout_constraintTop_toBottomOf="@id/loadingPercent" />
 
                 </androidx.constraintlayout.widget.ConstraintLayout>
+
             </com.google.android.material.card.MaterialCardView>
+
         </androidx.constraintlayout.widget.ConstraintLayout>
     </androidx.core.widget.NestedScrollView>
 
     <com.google.android.material.card.MaterialCardView
         android:id="@+id/bottomBar"
-        android:visibility="gone"
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_marginHorizontal="16dp"
         android:layout_marginBottom="16dp"
-        android:layout_marginTop="30dp"
-        app:cardCornerRadius="30dp"
+        android:visibility="gone"
+        app:cardBackgroundColor="?attr/colorSurfaceVariant"
+        app:cardCornerRadius="24dp"
+        app:cardElevation="4dp"
         app:strokeWidth="0dp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/loadingCard"
         app:layout_constraintBottom_toBottomOf="parent"
-        tools:ignore="NotSibling">
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        tools:visibility="visible">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:orientation="horizontal">
+            android:orientation="vertical"
+            android:padding="4dp">
 
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/browseBtn"
-                android:layout_width="0dp"
+            <LinearLayout
+                android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:padding="16dp"
-                android:foreground="?attr/selectableItemBackground"
-                app:cardCornerRadius="30dp"
-                app:strokeWidth="0dp">
+                android:orientation="horizontal">
 
-                <LinearLayout
-                    android:layout_width="match_parent"
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/browseBtn"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:gravity="center"
-                    android:padding="12dp">
+                    android:layout_margin="1dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    app:cardBackgroundColor="@android:color/transparent"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
 
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/ic_open_archive"
-                        app:tint="?attr/colorOnSurface" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:textSize="14sp"
-                        android:text="@string/browse"
-                        android:textColor="?attr/colorOnSurface" />
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingVertical="8dp">
 
-                </LinearLayout>
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:src="@drawable/ic_open_archive"
+                            app:tint="?attr/colorOnSurfaceVariant" />
 
-            </com.google.android.material.card.MaterialCardView>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:text="@string/browse"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textSize="11sp" />
 
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/shareBtn"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:padding="16dp"
-                android:foreground="?attr/selectableItemBackground"
-                app:cardCornerRadius="30dp"
-                app:strokeWidth="0dp">
+                    </LinearLayout>
 
-                <LinearLayout
-                    android:layout_width="match_parent"
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/shareBtn"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:gravity="center"
-                    android:padding="12dp">
+                    android:layout_margin="1dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    app:cardBackgroundColor="@android:color/transparent"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
 
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/ic_share"
-                        app:tint="?attr/colorOnSurface" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:textSize="14sp"
-                        android:text="@string/share"
-                        android:textColor="?attr/colorOnSurface" />
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingVertical="8dp">
 
-                </LinearLayout>
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:src="@drawable/ic_share"
+                            app:tint="?attr/colorOnSurfaceVariant" />
 
-            </com.google.android.material.card.MaterialCardView>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:text="@string/share"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textSize="11sp" />
 
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/detailsBtn"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:padding="16dp"
-                android:foreground="?attr/selectableItemBackground"
-                app:cardCornerRadius="30dp"
-                app:strokeWidth="0dp">
+                    </LinearLayout>
 
-                <LinearLayout
-                    android:layout_width="match_parent"
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/detailsBtn"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:gravity="center"
-                    android:padding="12dp">
+                    android:layout_margin="1dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    app:cardBackgroundColor="@android:color/transparent"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
 
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/ic_info"
-                        app:tint="?attr/colorOnSurface" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:textSize="14sp"
-                        android:text="@string/details"
-                        android:textColor="?attr/colorOnSurface" />
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingVertical="8dp">
 
-                </LinearLayout>
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:src="@drawable/ic_info"
+                            app:tint="?attr/colorOnSurfaceVariant" />
 
-            </com.google.android.material.card.MaterialCardView>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:text="@string/details"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textSize="11sp" />
 
-            <com.google.android.material.card.MaterialCardView
-                android:id="@+id/logBtn"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:padding="16dp"
-                android:foreground="?attr/selectableItemBackground"
-                app:cardCornerRadius="30dp"
-                app:strokeWidth="0dp">
+                    </LinearLayout>
 
-                <LinearLayout
-                    android:layout_width="match_parent"
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/logBtn"
+                    android:layout_width="0dp"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:gravity="center"
-                    android:padding="12dp">
+                    android:layout_margin="1dp"
+                    android:layout_weight="1"
+                    android:clickable="true"
+                    android:focusable="true"
+                    android:foreground="?attr/selectableItemBackground"
+                    app:cardBackgroundColor="@android:color/transparent"
+                    app:cardCornerRadius="20dp"
+                    app:cardElevation="0dp"
+                    app:strokeWidth="0dp">
 
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:src="@drawable/ic_paste"
-                        app:tint="?attr/colorOnSurface" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
+                    <LinearLayout
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="8dp"
-                        android:textSize="14sp"
-                        android:text="@string/copy_log"
-                        android:textColor="?attr/colorOnSurface" />
+                        android:gravity="center"
+                        android:orientation="vertical"
+                        android:paddingVertical="8dp">
 
-                </LinearLayout>
+                        <ImageView
+                            android:layout_width="22dp"
+                            android:layout_height="22dp"
+                            android:src="@drawable/ic_copy"
+                            app:tint="?attr/colorOnSurfaceVariant" />
 
-            </com.google.android.material.card.MaterialCardView>
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="3dp"
+                            android:text="@string/copy_log"
+                            android:textColor="?attr/colorOnSurface"
+                            android:textSize="11sp" />
+
+                    </LinearLayout>
+
+                </com.google.android.material.card.MaterialCardView>
+
+            </LinearLayout>
 
         </LinearLayout>
 
