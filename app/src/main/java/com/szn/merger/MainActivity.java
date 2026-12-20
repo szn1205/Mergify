@@ -43,6 +43,7 @@ import com.szn.merger.Core.REAndroid.ApkInfo;
 import com.szn.merger.Core.SAFHelper;
 import com.szn.merger.Utils.Adapter.APKDetailsAdapter;
 import com.szn.merger.Utils.Adapter.InstalledAppsManager;
+import com.szn.merger.Utils.CustomView.SearchBarView;
 import com.szn.merger.Utils.CustomView.StableScrollView;
 import com.szn.merger.Utils.Helpers.ThemeManager;
 import com.szn.merger.Utils.Helpers.Utils;
@@ -245,20 +246,11 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
                 .setView(view)
                 .create();
 
-        MaterialButton cancel =
-                view.findViewById(R.id.btnCancelDialog);
-
-        MaterialButton confirm =
-                view.findViewById(R.id.btnExtractConfirm);
-
-        RecyclerView skeletonListView =
-                view.findViewById(R.id.appsSkeletonListView);
-
-        RecyclerView appListView =
-                view.findViewById(R.id.appsListView);
-
-        EditText searchInput =
-                view.findViewById(R.id.search_app);
+        MaterialButton cancel = view.findViewById(R.id.btnCancelDialog);
+        MaterialButton confirm = view.findViewById(R.id.btnExtractConfirm);
+        RecyclerView skeletonListView = view.findViewById(R.id.appsSkeletonListView);
+        RecyclerView appListView = view.findViewById(R.id.appsListView);
+        SearchBarView searchBar = view.findViewById(R.id.searchBar);
 
         InstalledAppsManager manager =
                 new InstalledAppsManager(
@@ -295,51 +287,49 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
                         }
                 );
 
-        List<ApplicationInfo> apps =
-                InstalledAppsManager.getInstalledApps(this);
+        List<ApplicationInfo> apps = InstalledAppsManager.getInstalledApps(this);
 
-        skeletonListView.setLayoutManager(
-                new LinearLayoutManager(this)
-        );
+        searchBar.setHint("Search " + apps.size() + (apps.size() == 1 ? " app" : " apps"));
 
-        appListView.setLayoutManager(
-                new LinearLayoutManager(this)
-        );
+        skeletonListView.setLayoutManager(new LinearLayoutManager(this));
+        appListView.setLayoutManager(new LinearLayoutManager(this));
 
         dialog.show();
 
         Window window = dialog.getWindow();
-        window.setLayout(
-                (int) (getResources().getDisplayMetrics().widthPixels * 0.92f),
-                WindowManager.LayoutParams.WRAP_CONTENT
-        );
         if (window != null) {
-            window.setBackgroundDrawableResource(
-                    android.R.color.transparent
+            window.setLayout(
+                    (int) (getResources().getDisplayMetrics().widthPixels * 0.92f),
+                    WindowManager.LayoutParams.WRAP_CONTENT
             );
+            window.setBackgroundDrawableResource(android.R.color.transparent);
         }
 
         manager.showInstalledApps(
                 skeletonListView,
                 appListView,
                 apps,
-                app -> Utils.animateButtonState(
-                        confirm,
-                        app != null
-                ),
+                app -> Utils.animateButtonState(confirm, app != null),
                 adapter -> {
 
                     Utils.animateTextChange(
-                            searchInput,
+                            searchBar.getEditText(),
                             appListView,
                             300,
                             adapter::filter
                     );
 
-                    confirm.setOnClickListener(v -> {
+                    searchBar.setSortOptions(
+                            new String[]{"Name (A–Z)", "Name (Z–A)", "Size (largest)",
+                                    "Size (smallest)", "Most splits", "Recently updated"},
+                            0,
+                            index -> {
+                                adapter.sort(index);
+                                appListView.scrollToPosition(0);
+                            });
 
-                        ApplicationInfo selectedApp =
-                                adapter.getSelectedApp();
+                    confirm.setOnClickListener(v -> {
+                        ApplicationInfo selectedApp = adapter.getSelectedApp();
 
                         if (selectedApp == null) {
                             return;
@@ -353,9 +343,7 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
                 }
         );
 
-        cancel.setOnClickListener(
-                v -> dialog.dismiss()
-        );
+        cancel.setOnClickListener(v -> dialog.dismiss());
     }
     private void loadDetailsData() {
         ApkInfo.init(this);

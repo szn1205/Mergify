@@ -14,6 +14,9 @@ import android.graphics.drawable.Drawable;
 import android.os.Build;
 import android.os.Handler;
 import android.os.Looper;
+import android.text.SpannableStringBuilder;
+import android.text.Spanned;
+import android.text.style.ForegroundColorSpan;
 import android.util.TypedValue;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -36,6 +39,8 @@ import java.io.FileInputStream;
 import java.io.FileOutputStream;
 import java.io.InputStream;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
@@ -65,6 +70,8 @@ public class InstalledAppsManager {
     private final Map<String, Long> totalSizeCache = new HashMap<>();
     private final Map<String, String> versionNameCache = new HashMap<>();
     private final Map<String, Long> versionCodeCache = new HashMap<>();
+    private final Map<String, Long> installTimeCache = new HashMap<>();
+    private final Map<String, Long> updateTimeCache = new HashMap<>();
 
     public InstalledAppsManager(Context context, OnAppExtractionListener listener) {
         this.context = context.getApplicationContext();
@@ -143,10 +150,37 @@ public class InstalledAppsManager {
                 versionCodeCache.put(packageName, 0L);
             }
         }
-
+        if (!installTimeCache.containsKey(packageName)) loadTimes(packageName);
         getTotalSize(app);
     }
 
+    private void loadTimes(String packageName) {
+        long install = 0, update = 0;
+        try {
+            PackageInfo info = packageManager.getPackageInfo(packageName, 0);
+            install = info.firstInstallTime;
+            update = info.lastUpdateTime;
+        } catch (Exception ignored) {
+        }
+        installTimeCache.put(packageName, install);
+        updateTimeCache.put(packageName, update);
+    }
+
+    public long getInstallTime(ApplicationInfo app) {
+        if (!installTimeCache.containsKey(app.packageName)) loadTimes(app.packageName);
+        return installTimeCache.get(app.packageName);
+    }
+
+    public long getUpdateTime(ApplicationInfo app) {
+        if (!updateTimeCache.containsKey(app.packageName)) loadTimes(app.packageName);
+        return updateTimeCache.get(app.packageName);
+    }
+
+    public static String formatDate(long millis) {
+        if (millis <= 0) return "N/A";
+        return java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM)
+                .format(new java.util.Date(millis));
+    }
     public String getAppLabel(ApplicationInfo app) {
         String packageName = app.packageName;
         String cached = labelCache.get(packageName);
@@ -444,11 +478,15 @@ public class InstalledAppsManager {
             }
         });
     }
+
     public static class InstalledAppsAdapter extends RecyclerView.Adapter<InstalledAppsAdapter.ViewHolder> {
 
         public interface OnAppClickListener {
             void onAppClick(ApplicationInfo app);
         }
+
+        public static final int SORT_NAME_ASC = 0, SORT_NAME_DESC = 1, SORT_SIZE_DESC = 2,
+                SORT_SIZE_ASC = 3, SORT_SPLITS_DESC = 4, SORT_UPDATED_DESC = 5;
 
         private final Context context;
         private final List<ApplicationInfo> apps;
@@ -457,10 +495,12 @@ public class InstalledAppsManager {
         private final List<ApplicationInfo> originalApps;
         private final int surfaceColor;
         private final int surfaceVariantColor;
+        private final int onSurfaceColor;
         private RecyclerView recyclerView;
 
         private int expandedPosition = RecyclerView.NO_POSITION;
         private int selectedPosition = RecyclerView.NO_POSITION;
+        private String currentQuery = "";
 
         public InstalledAppsAdapter(
                 Context context,
@@ -476,34 +516,69 @@ public class InstalledAppsManager {
 
             TypedValue surface = new TypedValue();
             TypedValue surfaceVariant = new TypedValue();
+            TypedValue onSurface = new TypedValue();
 
             context.getTheme().resolveAttribute(
-                    com.google.android.material.R.attr.colorSurface,
-                    surface,
-                    true
-            );
-
+                    com.google.android.material.R.attr.colorSurface, surface, true);
             context.getTheme().resolveAttribute(
-                    com.google.android.material.R.attr.colorSurfaceVariant,
-                    surfaceVariant,
-                    true
-            );
+                    com.google.android.material.R.attr.colorSurfaceVariant, surfaceVariant, true);
+            context.getTheme().resolveAttribute(
+                    com.google.android.material.R.attr.colorOnSurface, onSurface, true);
 
             this.surfaceColor = surface.data;
             this.surfaceVariantColor = surfaceVariant.data;
+            this.onSurfaceColor = onSurface.data;
+
+            applySort(SORT_NAME_ASC);
+        }
+
+        private void applySort(int mode) {
+            Comparator<ApplicationInfo> c;
+            switch (mode) {
+                case SORT_NAME_DESC:
+                    c = (a, b) -> manager.getAppLabel(b).compareToIgnoreCase(manager.getAppLabel(a));
+                    break;
+                case SORT_SIZE_DESC:
+                    c = (a, b) -> Long.compare(manager.getTotalSize(b), manager.getTotalSize(a));
+                    break;
+                case SORT_SIZE_ASC:
+                    c = (a, b) -> Long.compare(manager.getTotalSize(a), manager.getTotalSize(b));
+                    break;
+                case SORT_SPLITS_DESC:
+                    c = (a, b) -> Integer.compare(manager.getSplitCount(b), manager.getSplitCount(a));
+                    break;
+                case SORT_UPDATED_DESC:
+                    c = (a, b) -> Long.compare(manager.getUpdateTime(b), manager.getUpdateTime(a));
+                    break;
+                default:
+                    c = (a, b) -> manager.getAppLabel(a).compareToIgnoreCase(manager.getAppLabel(b));
+            }
+            Collections.sort(originalApps, c);
+            apps.clear();
+            apps.addAll(originalApps);
+        }
+
+        public void sort(int mode) {
+            applySort(mode);
+            filter(currentQuery);
+        }
+
+        private CharSequence row(String label, String value) {
+            SpannableStringBuilder sb = new SpannableStringBuilder(label + ": ");
+            int start = sb.length();
+            sb.append(value);
+            sb.setSpan(new ForegroundColorSpan(onSurfaceColor), start, sb.length(),
+                    Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+            return sb;
         }
 
         public ApplicationInfo getSelectedApp() {
-            if (selectedPosition == RecyclerView.NO_POSITION) {
-                return null;
-            }
-
             if (selectedPosition < 0 || selectedPosition >= apps.size()) {
                 return null;
             }
-
             return apps.get(selectedPosition);
         }
+
         @NonNull
         @Override
         public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
@@ -515,11 +590,13 @@ public class InstalledAppsManager {
         @Override
         public void onBindViewHolder(@NonNull ViewHolder holder, @SuppressLint("RecyclerView") int position) {
             ApplicationInfo app = apps.get(position);
+            int splitCount = manager.getSplitCount(app);
 
             holder.appName.setText(manager.getAppLabel(app));
             holder.appIcon.setImageDrawable(manager.getAppIcon(app));
             holder.appSize.setText(manager.getFormattedSize(app));
-            holder.appSplits.setText(manager.getSplitCount(app) + " " + context.getString(R.string.splits));
+            holder.appSplits.setText(splitCount + " " + context.getString(R.string.splits));
+            holder.appSplits.setOnClickListener(v -> holder.itemView.performClick());
 
             boolean expanded = position == expandedPosition;
             boolean selected = position == selectedPosition;
@@ -532,30 +609,25 @@ public class InstalledAppsManager {
             holder.expandContent.setVisibility(expanded ? View.VISIBLE : View.GONE);
 
             if (expanded) {
-                holder.infoPackage.setText(context.getString(R.string.info_package, manager.getPackageName(app)));
-                holder.infoVersion.setText(context.getString(R.string.info_version, manager.getVersionName(app)));
-                holder.infoVersionCode.setText(context.getString(R.string.info_version_code, manager.getVersionCode(app)));
-                holder.infoMinSdk.setText(context.getString(R.string.info_min_sdk, manager.getMinSdk(app)));
-                holder.infoTargetSdk.setText(context.getString(R.string.info_target_sdk, manager.getTargetSdk(app)));
-                holder.infoBaseSize.setText(context.getString(R.string.info_base_apk, manager.getFormattedBaseSize(app)));
-                holder.infoTotalSize.setText(context.getString(R.string.info_total_size, manager.getFormattedSize(app)));
+                holder.infoPackage.setText(row("Package", manager.getPackageName(app)));
+                holder.infoVersion.setText(row("Version", manager.getVersionName(app)));
+                holder.infoVersionCode.setText(row("Build", String.valueOf(manager.getVersionCode(app))));
+                holder.infoMinSdk.setText(row("Min SDK", String.valueOf(manager.getMinSdk(app))));
+                holder.infoTargetSdk.setText(row("Target SDK", String.valueOf(manager.getTargetSdk(app))));
+                holder.infoInstalled.setText(row("Installed", InstalledAppsManager.formatDate(manager.getInstallTime(app))));
+                holder.infoUpdated.setText(row("Updated", InstalledAppsManager.formatDate(manager.getUpdateTime(app))));
+                holder.splitHeader.setText("SPLITS · " + splitCount);
 
                 holder.splitList.removeAllViews();
-
-                if (app.splitSourceDirs != null && app.splitSourceDirs.length > 0) {
-                    for (String splitPath : app.splitSourceDirs) {
-                        File splitFile = new File(splitPath);
-                        TextView splitView = new TextView(context);
-
-                        splitView.setText(context.getString(R.string.info_split, splitFile.getName(), InstalledAppsManager.formatSize(splitFile.length())));
-                        splitView.setTextColor(context.getColor(com.google.android.material.R.color.material_on_surface_emphasis_medium));
-                        splitView.setTextSize(12);
-
-                        LinearLayout.LayoutParams params = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT);
-                        params.topMargin = 5;
-                        splitView.setLayoutParams(params);
-
-                        holder.splitList.addView(splitView);
+                if (app.splitSourceDirs != null) {
+                    LayoutInflater inflater = LayoutInflater.from(context);
+                    for (int i = 0; i < app.splitSourceDirs.length; i++) {
+                        File f = new File(app.splitSourceDirs[i]);
+                        View rowView = inflater.inflate(R.layout.item_split_row, holder.splitList, false);
+                        ((TextView) rowView.findViewById(R.id.splitIndex)).setText((i + 1) + ".");
+                        ((TextView) rowView.findViewById(R.id.splitText))
+                                .setText(f.getName() + " • " + InstalledAppsManager.formatSize(f.length()));
+                        holder.splitList.addView(rowView);
                     }
                 }
             }
@@ -598,26 +670,13 @@ public class InstalledAppsManager {
                 }
 
                 recyclerView.postDelayed(() -> {
-                    if (expandedPosition != position) {
-                        return;
-                    }
+                    if (expandedPosition != position) return;
 
-                    int[] appNameLocation = new int[2];
-                    int[] recyclerLocation = new int[2];
-
-                    holder.appName.getLocationOnScreen(appNameLocation);
-                    recyclerView.getLocationOnScreen(recyclerLocation);
-
-                    int recyclerTop = recyclerLocation[1];
-                    int appNameTop = appNameLocation[1];
-
-                    int distance = (appNameTop - recyclerTop) - 20;
-
-                    if (distance != 0) {
-                        recyclerView.smoothScrollBy(0, distance);
-                    }
+                    int extra = (int) (20 * recyclerView.getResources().getDisplayMetrics().density);
+                    int distance = holder.itemView.getTop() - recyclerView.getVerticalFadingEdgeLength() + extra;
+                    if (distance != 0) recyclerView.smoothScrollBy(0, distance);
                 }, 300);
-            });;
+            });
         }
 
         @Override
@@ -627,6 +686,7 @@ public class InstalledAppsManager {
 
         public void filter(String query) {
             apps.clear();
+            currentQuery = query == null ? "" : query;
 
             if (query == null || query.trim().isEmpty()) {
                 apps.addAll(originalApps);
@@ -666,8 +726,9 @@ public class InstalledAppsManager {
             TextView infoVersionCode;
             TextView infoMinSdk;
             TextView infoTargetSdk;
-            TextView infoBaseSize;
-            TextView infoTotalSize;
+            TextView infoInstalled;
+            TextView infoUpdated;
+            TextView splitHeader;
             LinearLayout splitList;
 
             ViewHolder(@NonNull View itemView) {
@@ -684,11 +745,11 @@ public class InstalledAppsManager {
                 infoVersionCode = itemView.findViewById(R.id.infoVersionCode);
                 infoMinSdk = itemView.findViewById(R.id.infoMinSdk);
                 infoTargetSdk = itemView.findViewById(R.id.infoTargetSdk);
-                infoBaseSize = itemView.findViewById(R.id.infoBaseSize);
-                infoTotalSize = itemView.findViewById(R.id.infoTotalSize);
+                infoInstalled = itemView.findViewById(R.id.infoInstalled);
+                infoUpdated = itemView.findViewById(R.id.infoUpdated);
+                splitHeader = itemView.findViewById(R.id.splitHeader);
                 splitList = itemView.findViewById(R.id.splitList);
             }
-
         }
     }
 
