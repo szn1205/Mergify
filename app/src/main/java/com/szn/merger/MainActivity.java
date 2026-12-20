@@ -13,15 +13,18 @@ import android.os.Looper;
 import android.text.Editable;
 import android.text.TextUtils;
 import android.text.TextWatcher;
+import android.transition.ChangeBounds;
+import android.transition.TransitionManager;
 import android.view.View;
+import android.view.ViewGroup;
 import android.view.Window;
 import android.view.WindowManager;
+import android.view.animation.PathInterpolator;
 import android.widget.EditText;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
@@ -35,8 +38,8 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.textfield.TextInputLayout;
-import com.szn.merger.Core.REAndroid.ApkInfo;
 import com.szn.merger.Core.MergeTaskManager;
+import com.szn.merger.Core.REAndroid.ApkInfo;
 import com.szn.merger.Core.SAFHelper;
 import com.szn.merger.Utils.Adapter.APKDetailsAdapter;
 import com.szn.merger.Utils.Adapter.InstalledAppsManager;
@@ -54,9 +57,19 @@ import java.util.zip.ZipFile;
 public class MainActivity extends AppCompatActivity implements SAFHelper.OnFilePickedListener, MergeTaskManager.OnMergeCompletedListener {
 
     private ImageButton btnPaste, btnPicker, btnDelete;
-    private TextView textValid, textInvalid, splitsFound, emptyText, loadingPercent, loadingTime;
     private LinearLayout logContainer;
-    private ImageView imageValid, imageInvalid, emptyIcon;
+    private TextView inputInfoTitle, inputInfoMeta, emptyText, loadingPercent, loadingTime;
+    private ImageView inputInfoIcon, emptyIcon;
+    private View inputInfoRow;
+    private View inputInfoSpinner;
+    private boolean programmaticText = false;
+    private boolean mergeRunning = false;
+    private ValueAnimator scrollAnimator;
+    private static final int INPUT_EMPTY = 0, INPUT_INVALID = 1, INPUT_VALID = 2, INPUT_EXTRACTING = 3;
+    private int inputState = INPUT_EMPTY;
+    private int pathCheckToken = 0;
+    private android.graphics.drawable.Drawable pendingAppIcon;
+    private String pendingAppVersion = "";
     private MaterialCardView btnMerge, btnExtract, bottomBar, inputCard, logCard, btnSettings, logBottom, shareBottom, detailsBottom, browseBottom;
     private EditText editFilePath;
     private TextInputLayout textInputLayout;
@@ -85,14 +98,23 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
         initViews();
         setupListeners();
 
-        Utils.animateTextChange(editFilePath, inputCard, 500, text -> {
-            if (getCurrentFocus() == editFilePath) {
+        Utils.animateTextChange(editFilePath, null, 500, text -> {
+            if (getCurrentFocus() == editFilePath
+                    && selectedInputFile != null
+                    && !text.equals(selectedInputFile.getName().toLowerCase().trim())) {
                 selectedInputFile = null;
             }
         });
 
         safHelper = new SAFHelper(this, this);
         mergeTaskManager = new MergeTaskManager(this, logContainer, scrollCard, loadingBar, this, loadingPercent, loadingTime);
+        mergeTaskManager.setOnLogsStartListener(this::scrollToLogs);
+        MergeTaskManager.setStateListener(running -> {
+            mergeRunning = running;
+            refreshMergeLook();
+            btnDelete.setImageResource(running ? R.drawable.ic_stop : R.drawable.ic_delete);
+            btnDelete.setContentDescription(running ? "Stop" : "Clear logs");
+        });
     }
 
     private void initViews() {
@@ -113,17 +135,16 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
         bottomBar = findViewById(R.id.bottomBar);
         btnDelete = findViewById(R.id.btnClearLog);
         logContainer = findViewById(R.id.logContainer);
-        splitsFound = findViewById(R.id.splitsFound);
-        textValid = findViewById(R.id.textValid);
-        textInvalid = findViewById(R.id.textInvalid);
-        imageValid = findViewById(R.id.imageValid);
-        imageInvalid = findViewById(R.id.imageInvalid);
+        inputInfoRow = findViewById(R.id.inputInfoRow);
+        inputInfoIcon = findViewById(R.id.inputInfoIcon);
+        inputInfoSpinner = findViewById(R.id.inputInfoSpinner);
+        inputInfoTitle = findViewById(R.id.inputInfoTitle);
+        inputInfoMeta = findViewById(R.id.inputInfoMeta);
         btnSettings = findViewById(R.id.settingsButton);
         btnExtract = findViewById(R.id.btnExtract);
         btnMerge = findViewById(R.id.btnConvert);
         editFilePath = findViewById(R.id.editFilePath);
         btnPicker = findViewById(R.id.btnFilePicker);
-        btnPaste = findViewById(R.id.btnPaste);
     }
 
     private void setupListeners() {
@@ -133,11 +154,6 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
         logBottom.setOnClickListener(v -> copyAllLogs());
         btnSettings.setOnClickListener(v -> startActivity(new Intent(this, SettingsActivity.class)));
         btnPicker.setOnClickListener(v -> safHelper.launchPicker());
-        btnPaste.setOnClickListener(v -> {
-            String copied = Utils.getUserCopyClipBoard(this);
-            editFilePath.setText(copied);
-            textInputLayout.setHint("");
-        });
         editFilePath.setOnFocusChangeListener((v, hasFocus) -> {
             if (hasFocus) {
                 textInputLayout.setHint("");
@@ -152,6 +168,7 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
+                if (programmaticText) return;
                 setPathInfo();
             }
 
@@ -161,35 +178,61 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
             }
         });
         btnDelete.setOnClickListener(v -> {
-            MergeTaskManager.stopMerge();
+            if (mergeRunning) {
+                MergeTaskManager.stopMerge();
+                mergeTaskManager.resetUi();
+                return;
+            }
+
             logContainer.removeAllViews();
-            loadingTime.setText("0s");
-            loadingBar.setProgressCompat(0, true);
-            loadingPercent.setText("0%");
+            mergeTaskManager.resetUi();
             emptyIcon.setVisibility(View.VISIBLE);
             emptyText.setVisibility(View.VISIBLE);
         });
 
         btnMerge.setOnClickListener(v -> {
-            mergeTaskManager.startMergeFlow(selectedInputFile, editFilePath);
+            if (mergeRunning) return;
+
+            if (inputState == INPUT_EXTRACTING) {
+                Utils.toast(this, "Extracting, please wait...");
+                return;
+            }
+            if (inputState == INPUT_EMPTY) {
+                Utils.toast(this, "Path field is empty!");
+                return;
+            }
+            if (inputState == INPUT_INVALID) {
+                Utils.toast(this, "Path invalid");
+                return;
+            }
+
             emptyIcon.setVisibility(View.GONE);
             emptyText.setVisibility(View.GONE);
-            scrollView.post(() -> {
-                int startY = scrollView.getScrollY();
-                int targetY = logCard.getTop() - (scrollView.getHeight() - logCard.getHeight()) / 2;
-
-                ValueAnimator animator = ValueAnimator.ofInt(startY, targetY);
-                animator.setDuration(500);
-
-                animator.addUpdateListener(animation ->
-                        scrollView.scrollTo(0, (int) animation.getAnimatedValue())
-                );
-
-                animator.start();
-            });
-        });
+            mergeTaskManager.startMergeFlow(selectedInputFile, editFilePath);
+        });;
 
         btnExtract.setOnClickListener(v -> showInstalledAppsDialog());
+    }
+
+    private void setInputState(int state) {
+        inputState = state;
+        refreshMergeLook();
+    }
+
+    private void refreshMergeLook() {
+        float target = (inputState == INPUT_VALID && !mergeRunning) ? 1f : 0.4f;
+        btnMerge.animate().alpha(target).setDuration(200).start();
+    }
+    private void scrollToLogs() {
+        scrollView.post(() -> {
+            int startY = scrollView.getScrollY();
+            int targetY = logCard.getTop() - (scrollView.getHeight() - logCard.getHeight()) / 2;
+            if (scrollAnimator != null) scrollAnimator.cancel();
+            scrollAnimator = ValueAnimator.ofInt(startY, targetY);
+            scrollAnimator.setDuration(500);
+            scrollAnimator.addUpdateListener(a -> scrollView.scrollTo(0, (int) a.getAnimatedValue()));
+            scrollAnimator.start();
+        });
     }
 
     private void showInstalledAppsDialog() {
@@ -224,40 +267,29 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
 
                             @Override
                             public void onAppExtractionStart(String message) {
+                                runOnUiThread(() -> {
+                                    selectedInputFile = null;
+                                    setInputState(INPUT_EXTRACTING);
+                                    showInfo(true, null, false, false, message, "0/0");
+                                });
+                            }
+
+                            @Override
+                            public void onAppExtractionProgress(int done, int total) {
+                                runOnUiThread(() -> MainActivity.this.onAppExtractionProgress(done, total));
+                            }
+
+                            @Override
+                            public void onAppExtractionSuccess(File file, String fileName, int splitCount) {
                                 runOnUiThread(() ->
-                                        Toast.makeText(
-                                                MainActivity.this,
-                                                message,
-                                                Toast.LENGTH_SHORT
-                                        ).show()
+                                        MainActivity.this.onAppExtractionSuccess(file, fileName, splitCount)
                                 );
                             }
 
                             @Override
-                            public void onAppExtractionSuccess(
-                                    File file,
-                                    String fileName,
-                                    int splitCount
-                            ) {
+                            public void onAppExtractionFailed(String errorMsg) {
                                 runOnUiThread(() ->
-                                        Toast.makeText(
-                                                MainActivity.this,
-                                                "Extracted " + fileName,
-                                                Toast.LENGTH_SHORT
-                                        ).show()
-                                );
-                            }
-
-                            @Override
-                            public void onAppExtractionFailed(
-                                    String errorMsg
-                            ) {
-                                runOnUiThread(() ->
-                                        Toast.makeText(
-                                                MainActivity.this,
-                                                "Extraction failed: " + errorMsg,
-                                                Toast.LENGTH_LONG
-                                        ).show()
+                                        MainActivity.this.onAppExtractionFailed(errorMsg)
                                 );
                             }
                         }
@@ -313,6 +345,8 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
                             return;
                         }
 
+                        pendingAppIcon = manager.getAppIcon(selectedApp);
+                        pendingAppVersion = manager.getVersionName(selectedApp);
                         manager.extract(selectedApp);
                         dialog.dismiss();
                     });
@@ -473,6 +507,60 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
         dialog.show();
     }
 
+    private void setPathText(String text) {
+        programmaticText = true;
+        editFilePath.setText(text);
+        programmaticText = false;
+    }
+
+    private void hideInfo() {
+        animateInputLayout();
+        inputInfoRow.setVisibility(View.GONE);
+    }
+
+    /**
+     * icon == null dan spinner == false -> icon disembunyikan
+     */
+    private void showInfo(boolean spinner, android.graphics.drawable.Drawable icon,
+                          boolean tintIcon, boolean error, String title, String meta) {
+        if (inputInfoRow.getVisibility() != View.VISIBLE) {
+            animateInputLayout();
+            inputInfoRow.setAlpha(0f);
+            inputInfoRow.setVisibility(View.VISIBLE);
+            inputInfoRow.animate().alpha(1f).setDuration(200).start();
+        } else {
+            inputInfoRow.setVisibility(View.VISIBLE);
+        }
+
+        int colorError = com.google.android.material.color.MaterialColors.getColor(
+                inputInfoRow, com.google.android.material.R.attr.colorError);
+        int colorPrimary = com.google.android.material.color.MaterialColors.getColor(
+                inputInfoRow, com.google.android.material.R.attr.colorPrimary);
+        int colorText = com.google.android.material.color.MaterialColors.getColor(
+                inputInfoRow, com.google.android.material.R.attr.colorOnSurface);
+
+        inputInfoSpinner.setVisibility(spinner ? View.VISIBLE : View.GONE);
+        inputInfoIcon.setVisibility(spinner ? View.GONE : View.VISIBLE);
+        inputInfoIcon.setImageDrawable(icon);
+        inputInfoIcon.setImageTintList(tintIcon
+                ? android.content.res.ColorStateList.valueOf(error ? colorError : colorPrimary)
+                : null);
+
+        inputInfoTitle.setText(title);
+        inputInfoTitle.setTextColor(error ? colorError : colorText);
+
+        if (meta == null || meta.isEmpty()) {
+            inputInfoMeta.setVisibility(View.GONE);
+        } else {
+            inputInfoMeta.setVisibility(View.VISIBLE);
+            inputInfoMeta.setText(meta);
+        }
+    }
+
+    private String metaOf(int splits, long bytes) {
+        return splits + " splits · " + InstalledAppsManager.formatSize(bytes);
+    }
+
     private void shareApk() {
         if (MergeTaskManager.finalOutput == null || !MergeTaskManager.finalOutput.exists()) return;
 
@@ -516,30 +604,34 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
     }
 
     private void setPathInfo() {
-        String path = editFilePath.getText().toString().trim();
+        final String path = editFilePath.getText().toString().trim();
+        final int token = ++pathCheckToken;
 
         if (path.isEmpty()) {
-            textValid.setVisibility(View.GONE);
-            imageValid.setVisibility(View.GONE);
+            setInputState(INPUT_EMPTY);
+            hideInfo();
             return;
         }
 
-        File directory = new File(path);
-        boolean exist = directory.isFile();
+        new Thread(() -> {
+            File f = new File(path);
+            boolean ok = f.isFile();
+            int splits = ok ? getSplitCount(path) : 0;
+            long size = ok ? f.length() : 0;
 
-        splitsFound.setText(getString(R.string.splits_found, getSplitCount(path)));
-
-        if (exist) {
-            textValid.setVisibility(View.VISIBLE);
-            imageValid.setVisibility(View.VISIBLE);
-            textInvalid.setVisibility(View.GONE);
-            imageInvalid.setVisibility(View.GONE);
-        } else {
-            textValid.setVisibility(View.GONE);
-            imageValid.setVisibility(View.GONE);
-            textInvalid.setVisibility(View.VISIBLE);
-            imageInvalid.setVisibility(View.VISIBLE);
-        }
+            runOnUiThread(() -> {
+                if (token != pathCheckToken || isFinishing()) return;
+                if (ok) {
+                    setInputState(INPUT_VALID);
+                    showInfo(false, androidx.core.content.ContextCompat.getDrawable(this, R.drawable.ic_check),
+                            true, false, "Path valid", metaOf(splits, size));
+                } else {
+                    setInputState(INPUT_INVALID);
+                    showInfo(false, androidx.core.content.ContextCompat.getDrawable(this, R.drawable.ic_cancel),
+                            true, true, "Path invalid", null);
+                }
+            });
+        }).start();
     }
 
     private String getAllLogs() {
@@ -602,62 +694,65 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
 
     @Override
     public void onFilePicked(File file, String fileName, int splitsCount) {
+        pathCheckToken++;
         selectedInputFile = file;
-        editFilePath.setText(fileName);
+        setPathText(fileName);
+        setInputState(INPUT_VALID);
 
-        splitsFound.setText(getString(R.string.splits_found, splitsCount));
-        textValid.setVisibility(View.VISIBLE);
-        imageValid.setVisibility(View.VISIBLE);
-        textInvalid.setVisibility(View.GONE);
-        imageInvalid.setVisibility(View.GONE);
+        showInfo(false, androidx.core.content.ContextCompat.getDrawable(this, R.drawable.ic_check),
+                true, false, fileName, metaOf(splitsCount, file.length()));
 
         Utils.toast(this, getString(R.string.selected_file, fileName));
     }
+    public void onAppExtractionProgress(int done, int total) {
+        inputInfoMeta.setVisibility(View.VISIBLE);
+        inputInfoMeta.setText(done + "/" + total);
+    }
 
-    public void onAppExtractionSuccess(
-            File file,
-            String fileName,
-            int splitCount
-    ) {
+    public void onAppExtractionSuccess(File file, String fileName, int splitCount) {
+        pathCheckToken++;
         selectedInputFile = file;
-        editFilePath.setText(fileName);
+        setPathText(fileName);
+        setInputState(INPUT_VALID);
 
-        splitsFound.setVisibility(View.VISIBLE);
-        splitsFound.setText(
-                getString(
-                        R.string.splits_found,
-                        splitCount
-                )
-        );
-
-        textValid.setVisibility(View.VISIBLE);
-        imageValid.setVisibility(View.VISIBLE);
-
-        textInvalid.setVisibility(View.GONE);
-        imageInvalid.setVisibility(View.GONE);
-
-        Utils.toast(
-                this,
-                getString(
-                        R.string.successfully_extracted,
-                        fileName
-                )
-        );
+        String appName = fileName.endsWith(".apks")
+                ? fileName.substring(0, fileName.length() - 5) : fileName;
+        showInfo(false, pendingAppIcon, false, false, appName, metaOf(splitCount, file.length()));
     }
 
     public void onAppExtractionFailed(String errorMsg) {
+        pathCheckToken++;
+        selectedInputFile = null;
+        setPathText("");
+        setInputState(INPUT_EMPTY);
+        hideInfo();
 
-        editFilePath.setText("");
-
-        Utils.toast(
-                this,
-                getString(
-                        R.string.failed_to_extract,
-                        errorMsg
-                )
-        );
+        Utils.toast(this, getString(R.string.failed_to_extract, errorMsg));
     }
 
+    private void animateInputLayout() {
+        ViewGroup parent = (ViewGroup) inputCard.getParent();
+
+        ChangeBounds bounds = new ChangeBounds();
+        bounds.addTarget(R.id.inputCard);
+        bounds.addTarget(R.id.orDivider);
+        bounds.addTarget(R.id.btnExtract);
+        bounds.addTarget(R.id.btnConvert);
+        bounds.addTarget(R.id.logHeader);
+        bounds.addTarget(R.id.logCard);
+        bounds.addTarget(R.id.loadingCard);
+        bounds.excludeChildren(R.id.logCard, true);
+        bounds.setDuration(200);
+        bounds.setInterpolator(new PathInterpolator(0.4f, 0f, 0.2f, 1f));
+
+        TransitionManager.beginDelayedTransition(parent, bounds);
+    }
+
+    @Override
+    protected void onDestroy() {
+        MergeTaskManager.setStateListener(null);
+        super.onDestroy();
+    }
     @Override
     public void onError(String errorMsg) {
         Utils.toast(this, getString(R.string.failed_to_process_file, errorMsg));

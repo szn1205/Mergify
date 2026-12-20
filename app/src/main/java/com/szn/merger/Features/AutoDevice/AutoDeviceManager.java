@@ -212,6 +212,8 @@ public class AutoDeviceManager {
     }
 
     public static void prepare(Activity activity, List<String> allEntries) {
+        selectedSplits.clear();
+        missingSelectedSplits.clear();
         if (!isAutoDetectEnabled(activity)) {
             return;
         }
@@ -262,7 +264,8 @@ public class AutoDeviceManager {
             return true;
         }
 
-        if (!selectedSplits.isEmpty() && !selectedSplits.contains(name)) {
+        boolean baseEntry = BASE_FILTERS.stream().anyMatch(name::contains);
+        if (!baseEntry && !selectedSplits.isEmpty() && !selectedSplits.contains(name)) {
             return false;
         }
 

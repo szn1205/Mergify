@@ -26,6 +26,7 @@ import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.button.MaterialButton;
+import com.szn.merger.Core.MergeTaskManager;
 import com.szn.merger.R;
 import com.szn.merger.Utils.Adapter.CheckBoxAdapter;
 import com.szn.merger.Utils.CustomView.CustomDropdownItem;
@@ -37,6 +38,7 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
 public class AutoDeviceActivity extends AppCompatActivity {
     BottomSheetDialog bottomSheetDialog;
@@ -292,6 +294,8 @@ public class AutoDeviceActivity extends AppCompatActivity {
             }
         }
 
+        if (filteredSplits.isEmpty()) return;
+
         CountDownLatch latch = new CountDownLatch(1);
 
         activity.runOnUiThread(() -> {
@@ -311,6 +315,7 @@ public class AutoDeviceActivity extends AppCompatActivity {
             CheckBoxAdapter adapter = new CheckBoxAdapter(
                     filteredSplits,
                     (position, value, count) -> {
+                        selectAll.setText(count == total ? R.string.deselect_all : R.string.select_all);
                         selectedCount.setText(
                                 activity.getString(
                                         R.string.selected_count,
@@ -350,9 +355,10 @@ public class AutoDeviceActivity extends AppCompatActivity {
                 }
 
                 dialog.dismiss();
-                latch.countDown();
             });
 
+            dialog.setCancelable(false);
+            dialog.setOnDismissListener(d -> latch.countDown());
             dialog.show();
 
             if (dialog.getWindow() != null) {
@@ -370,16 +376,39 @@ public class AutoDeviceActivity extends AppCompatActivity {
             }
         });
 
+        awaitLatch(activity, latch);
+    }
+
+    private static void awaitLatch(Activity activity, CountDownLatch latch) {
         try {
-            latch.await();
+            while (!latch.await(300, TimeUnit.MILLISECONDS)) {
+                if (activity.isFinishing() || activity.isDestroyed()) {
+                    MergeTaskManager.stopMerge();
+                    return;
+                }
+            }
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
     }
-
     public static void showSplitsPicker(Activity activity, List<String> allEntries) {
         AutoDeviceManager.selectedSplits.clear();
         List<String> splits = listSplits(allEntries);
+        boolean hasSelectable = false;
+        for (String s : splits) {
+            boolean isBase = false;
+            for (String b : AutoDeviceManager.BASE_FILTERS) {
+                if (s.toLowerCase().contains(b)) {
+                    isBase = true;
+                    break;
+                }
+            }
+            if (!isBase) {
+                hasSelectable = true;
+                break;
+            }
+        }
+        if (!hasSelectable) return;
         CountDownLatch latch = new CountDownLatch(1);
 
         activity.runOnUiThread(() -> {
@@ -395,6 +424,7 @@ public class AutoDeviceActivity extends AppCompatActivity {
             int total = splits.size();
 
             CheckBoxAdapter adapter = new CheckBoxAdapter(splits, (position, value, selectedCount1) -> {
+                selectAll.setText(selectedCount1 == total ? R.string.deselect_all : R.string.select_all);
                 selectedCount.setText(activity.getString(R.string.selected_count, selectedCount1, total));
             });
 
@@ -404,7 +434,6 @@ public class AutoDeviceActivity extends AppCompatActivity {
 
             selectAll.setOnClickListener(view1 -> {
                 adapter.toggleSelectAll();
-                selectAll.setText(R.string.deselect_all);
             });
 
             recyclerView.setAdapter(adapter);
@@ -418,11 +447,14 @@ public class AutoDeviceActivity extends AppCompatActivity {
                     return;
                 }
                 selectedSplits.clear();
-                selectedSplits.addAll(items);
+                for (String item : items) {
+                    selectedSplits.add(AutoDeviceManager.normalize(item));
+                }
                 dialog.dismiss();
-                latch.countDown();
             });
 
+            dialog.setCancelable(false);
+            dialog.setOnDismissListener(d -> latch.countDown());
             dialog.show();
 
             if (dialog.getWindow() != null) {

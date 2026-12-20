@@ -51,6 +51,8 @@ public class InstalledAppsManager {
         void onAppExtractionSuccess(File file, String fileName, int splitCount);
 
         void onAppExtractionFailed(String errorMsg);
+
+        void onAppExtractionProgress(int done, int total);
     }
 
     private final Context context;
@@ -327,7 +329,7 @@ public class InstalledAppsManager {
         final String appLabel = getAppLabel(app);
 
         if (listener != null) {
-            mainHandler.post(() -> listener.onAppExtractionStart(context.getString(R.string.extracting_app, appLabel)));
+            mainHandler.post(() -> listener.onAppExtractionStart("Extracting " + appLabel + "…"));
         }
 
         new Thread(() -> {
@@ -342,17 +344,27 @@ public class InstalledAppsManager {
                 File outputFile = new File(context.getCacheDir(), outputFileName);
                 int splitCount = getSplitCount(app);
 
+                if (outputFile.exists()) outputFile.delete();
                 try (FileOutputStream fos = new FileOutputStream(outputFile);
-                     ZipOutputStream zos = new ZipOutputStream(fos)) {
+                     ZipOutputStream zos = new ZipOutputStream(new java.io.BufferedOutputStream(fos, 65536))) {
 
-                    byte[] buffer = new byte[8192];
+                    zos.setLevel(java.util.zip.Deflater.NO_COMPRESSION);
+                    byte[] buffer = new byte[65536];
 
+                    final int total = 1 + splitCount;
                     addApk(zos, new File(app.sourceDir), "base.apk", buffer);
+                    if (listener != null)
+                        mainHandler.post(() -> listener.onAppExtractionProgress(1, total));
+                    int doneCount = 1;
 
                     if (app.splitSourceDirs != null) {
                         for (String splitPath : app.splitSourceDirs) {
                             File splitFile = new File(splitPath);
                             addApk(zos, splitFile, splitFile.getName(), buffer);
+                            doneCount++;
+                            final int d = doneCount;
+                            if (listener != null)
+                                mainHandler.post(() -> listener.onAppExtractionProgress(d, total));
                         }
                     }
                 }
@@ -361,7 +373,7 @@ public class InstalledAppsManager {
                     mainHandler.post(() -> listener.onAppExtractionSuccess(outputFile, outputFileName, splitCount));
                 }
 
-            } catch (Exception e) {
+            } catch (Throwable e) {
                 e.printStackTrace();
 
                 String error = e.getMessage() != null
@@ -416,7 +428,7 @@ public class InstalledAppsManager {
         preloadApps(apps, () -> {
             InstalledAppsAdapter adapter =
                     new InstalledAppsAdapter(
-                            context,
+                            recyclerView.getContext(),
                             apps,
                             this,
                             clickListener

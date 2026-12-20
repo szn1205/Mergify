@@ -155,14 +155,11 @@
                                     android:src="@drawable/ic_cancel"
                                     app:tint="?attr/colorError" />
 
-                                <com.google.android.material.progressindicator.CircularProgressIndicator
+                                <com.szn.merger.Utils.CustomView.DotsSpinnerView
                                     android:id="@+id/inputInfoSpinner"
                                     android:layout_width="match_parent"
                                     android:layout_height="match_parent"
-                                    android:indeterminate="true"
-                                    android:visibility="gone"
-                                    app:indicatorSize="20dp"
-                                    app:trackThickness="2dp" />
+                                    android:visibility="gone" />
 
                             </FrameLayout>
 

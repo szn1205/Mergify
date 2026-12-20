@@ -9,12 +9,13 @@ import androidx.documentfile.provider.DocumentFile;
 
 import java.io.File;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.util.zip.ZipEntry;
 import java.util.zip.ZipFile;
 
 public class SAFHelper {
-
+    private static File lastPicked;
     public interface OnFilePickedListener {
         void onFilePicked(File file, String fileName, int splitsCount);
         void onError(String errorMsg);
@@ -28,7 +29,6 @@ public class SAFHelper {
         this.activity = activity;
         this.listener = listener;
 
-        // Initialize the launcher inside the constructor (safe because it is called during onCreate)
         this.filePickerLauncher = activity.registerForActivityResult(
                 new ActivityResultContracts.OpenDocument(), uri -> {
                     if (uri != null) {
@@ -43,29 +43,40 @@ public class SAFHelper {
     }
 
     public void handleUri(Uri uri) {
-        try {
-            DocumentFile documentFile = DocumentFile.fromSingleUri(activity, uri);
-            String fileName = (documentFile != null) ? documentFile.getName() : "temp_file.apks";
+        new Thread(() -> {
+            File tempFile = null;
+            try {
+                DocumentFile df = DocumentFile.fromSingleUri(activity, uri);
+                String name = (df != null && df.getName() != null) ? df.getName() : "temp_file.apks";
+                name = name.replaceAll("[\\\\/:*?\"<>|]", "_");
 
-            File tempFile = new File(activity.getCacheDir(), fileName);
-            try (InputStream is = activity.getContentResolver().openInputStream(uri);
-                 FileOutputStream fos = new FileOutputStream(tempFile)) {
-                byte[] buffer = new byte[8192];
-                int read;
-                while ((read = is.read(buffer)) != -1) {
-                    fos.write(buffer, 0, read);
+                if (lastPicked != null && lastPicked.exists()) lastPicked.delete();
+
+                tempFile = new File(activity.getCacheDir(), name);
+                try (InputStream is = activity.getContentResolver().openInputStream(uri);
+                     FileOutputStream fos = new FileOutputStream(tempFile)) {
+                    if (is == null) throw new IOException("Can't open file");
+                    byte[] buf = new byte[65536];
+                    int r;
+                    while ((r = is.read(buf)) != -1) fos.write(buf, 0, r);
                 }
-            }
-            int splitCount = getSplitCount(tempFile);
+                lastPicked = tempFile;
 
-            if (listener != null) {
-                listener.onFilePicked(tempFile, fileName, splitCount);
+                int count = getSplitCount(tempFile);
+                final File f = tempFile;
+                final String n = name;
+                activity.runOnUiThread(() -> {
+                    if (!activity.isFinishing() && listener != null)
+                        listener.onFilePicked(f, n, count);
+                });
+            } catch (Throwable e) {
+                if (tempFile != null) tempFile.delete();
+                final String m = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
+                activity.runOnUiThread(() -> {
+                    if (!activity.isFinishing() && listener != null) listener.onError(m);
+                });
             }
-        } catch (Exception e) {
-            if (listener != null) {
-                listener.onError(e.getMessage());
-            }
-        }
+        }).start();
     }
 
     private int getSplitCount(File apksFile) {

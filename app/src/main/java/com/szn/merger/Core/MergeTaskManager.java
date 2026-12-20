@@ -49,6 +49,41 @@ public class MergeTaskManager {
     private long startTime;
     private static Runnable timerRunnable;
     public static File finalOutput;
+    private static volatile boolean isRunning = false;
+    private static volatile int currentRun = 0;
+    private static volatile Merger currentMerger;
+    private static volatile Thread currentThread;
+    private Runnable onLogsStart;
+    private boolean logsStartFired;
+
+    public void setOnLogsStartListener(Runnable r) {
+        onLogsStart = r;
+    }
+    private static java.util.function.Consumer<Boolean> stateListener;
+
+    public static void setStateListener(java.util.function.Consumer<Boolean> l) {
+        stateListener = l;
+    }
+
+    private static void notifyState() {
+        final boolean running = isRunning;
+        timerHandler.post(() -> {
+            if (stateListener != null) stateListener.accept(running);
+        });
+    }
+
+    public static boolean isRunning() {
+        return isRunning;
+    }
+
+    public void resetUi() {
+        if (progressAnimator != null) progressAnimator.cancel();
+        if (bottomAnimator != null) bottomAnimator.cancel();
+        currentProgress = 0;
+        loadingBar.setProgressCompat(0, false);
+        loadingPercent.setText("0%");
+        loadingTime.setText("00:00");
+    }
 
     public MergeTaskManager(Activity activity, ViewGroup logContainer, StableScrollView scrollCard, LinearProgressIndicator loadingBar, OnMergeCompletedListener listener, TextView loadingPercent, TextView loadingTime) {
         this.activity = activity;
@@ -120,35 +155,11 @@ public class MergeTaskManager {
         View child = scrollCard.getChildAt(0);
         if (child == null) return;
 
-        int maxScroll = Math.max(
-                0,
-                child.getHeight() - scrollCard.getHeight()
-        );
+        int maxScroll = Math.max(0, child.getHeight() - scrollCard.getHeight());
+        if (scrollCard.getScrollY() == maxScroll) return;
 
-        int currentY = scrollCard.getScrollY();
-
-        if (currentY == maxScroll) return;
-
-        if (bottomAnimator != null) {
-            bottomAnimator.cancel();
-        }
-
-        bottomAnimator = ValueAnimator.ofInt(currentY, maxScroll);
-        bottomAnimator.setDuration(180);
-
-        bottomAnimator.addUpdateListener(animation -> {
-            if (!bottomLocked || userTouchingScroll) {
-                animation.cancel();
-                return;
-            }
-
-            scrollCard.scrollTo(
-                    0,
-                    (int) animation.getAnimatedValue()
-            );
-        });
-
-        bottomAnimator.start();
+        if (bottomAnimator != null) bottomAnimator.cancel();
+        scrollCard.scrollTo(0, maxScroll);
     }
 
     private void startTimer() {
@@ -210,6 +221,11 @@ public class MergeTaskManager {
         }
 
         int start = loadingBar.getProgress();
+        if (target <= start) {
+            currentProgress = target;
+            loadingPercent.setText(target + "%");
+            return;
+        }
 
         progressAnimator = ValueAnimator.ofInt(start, target);
         progressAnimator.setDuration((target - start) * 50L);
@@ -227,7 +243,14 @@ public class MergeTaskManager {
     }
 
     public void startMergeFlow(File selectedInputFile, EditText editFilePath) {
+        if (isRunning) {
+            Utils.toast(activity, "Merge is still in progress, please wait a moment.");
+            return;
+        }
         currentProgress = 0;
+        if (progressAnimator != null) progressAnimator.cancel();
+        loadingBar.setProgressCompat(0, false);
+        loadingPercent.setText("0%");
         Utils.hideKeyboard(activity);
 
         File inputFile;
@@ -251,14 +274,12 @@ public class MergeTaskManager {
         }
 
         File tempOutput;
-        // for uri
         if (ProcessingManager.isUsingUriDir(activity)) {
             tempOutput = new File(
                     activity.getCacheDir(),
-                    ".temp_merged.apk"
+                    ".temp_merged_" + System.nanoTime() + ".apk"
             );
         } else {
-            // for path
             String outputDir = ProcessingManager.isSaveToOriginalPathEnabled(activity)
                     ? inputFile.getParent()
                     : ProcessingManager.getDirPath(activity);
@@ -310,8 +331,16 @@ public class MergeTaskManager {
     }
 
     public static void stopMerge() {
-        Merger.stopMerge();
+        currentRun++;
+        isRunning = false;
+        Merger m = currentMerger;
+        if (m != null) m.cancel();
+        Thread t = currentThread;
+        if (t != null) t.interrupt();
+        currentMerger = null;
+        currentThread = null;
         stopTimer();
+        notifyState();
     }
 
     public interface OnMergeCompletedListener {
@@ -340,9 +369,13 @@ public class MergeTaskManager {
     }
 
     private void runMerge(File input, File tempOutput) {
+        final int myRun = ++currentRun;
+        logsStartFired = false;
+        isRunning = true;
+        notifyState();
         startTimer();
 
-        new Thread(() -> {
+        Thread worker = new Thread(() -> {
             try {
                 MergerOptions options = new MergerOptions();
                 options.inputFile = input;
@@ -350,6 +383,7 @@ public class MergeTaskManager {
                 options.extractNativeLibs = ProcessingManager.isExtractNativeLibs(activity);
 
                 activity.runOnUiThread(() -> {
+                    if (myRun != currentRun) return;
                     bottomLocked = true;
                     userTouchingScroll = false;
                     logContainer.removeAllViews();
@@ -357,29 +391,29 @@ public class MergeTaskManager {
                     scrollCard.scrollTo(0, 0);
                 });
 
-                Merger merger = new Merger(
-                        activity,
-                        options
-                ) {
+                Merger merger = new Merger(activity, options) {
                     @Override
                     protected void onLog(String msg) {
-                        if (Merger.stopped) return;
+                        if (myRun != currentRun) return;
                         activity.runOnUiThread(() -> {
-                            if (Merger.stopped) return;
+                            if (myRun != currentRun) return;
                             addLogView(msg);
                             updateProgress(msg);
+                            if (!logsStartFired && msg.trim().startsWith("Searching apk")) {
+                                logsStartFired = true;
+                                if (onLogsStart != null) onLogsStart.run();
+                            }
                         });
-
-                        try {
-                            Thread.sleep(200);
-                        } catch (InterruptedException ignored) {
-                        }
                     }
                 };
+
+                currentMerger = merger;
+                if (myRun != currentRun) merger.cancel();
 
                 merger.setEnableLog(true);
                 merger.runCommand();
 
+                if (myRun != currentRun) throw new IOException("Merge stopped");
                 stopTimer();
 
                 String inputFileName = input.getName();
@@ -389,65 +423,64 @@ public class MergeTaskManager {
                 String outputName = ProcessingManager.getFinalOutputName(activity, baseName);
 
                 if (ProcessingManager.isUsingUriDir(activity)) {
-
                     Uri treeUri = Uri.parse(ProcessingManager.getDirUri(activity));
-
-                    copyToUri(
-                            activity,
-                            tempOutput,
-                            treeUri,
-                            outputName
-                    );
-
+                    copyToUri(activity, tempOutput, treeUri, outputName);
                     finalOutput = tempOutput;
-
                 } else {
-
-                    File outputDir = new File(ProcessingManager.isSaveToOriginalPathEnabled(activity) ? input.getParent() : ProcessingManager.getDirPath(activity));
+                    File outputDir = new File(ProcessingManager.isSaveToOriginalPathEnabled(activity)
+                            ? input.getParent() : ProcessingManager.getDirPath(activity));
 
                     finalOutput = new File(outputDir, outputName);
 
                     if (finalOutput.exists() && !finalOutput.delete()) {
-                        throw new IOException(
-                                "Failed to delete existing output: " + finalOutput
-                        );
+                        throw new IOException("Failed to delete existing output: " + finalOutput);
                     }
 
                     if (!tempOutput.renameTo(finalOutput)) {
-                        throw new IOException(
-                                "Failed to rename merged APK to: "
-                                        + finalOutput.getAbsolutePath()
-                        );
+                        throw new IOException("Failed to rename merged APK to: "
+                                + finalOutput.getAbsolutePath());
                     }
                 }
+
+                if (myRun != currentRun) throw new IOException("Merge stopped");
 
                 merger.logSavedFile(finalOutput);
 
                 String packageName = Merger.packageName;
 
                 activity.runOnUiThread(() -> {
+                    if (myRun != currentRun) return;
                     scrollCard.postDelayed(() -> {
                         Utils.toast(activity, "Success: " + outputName);
 
-                        AutoInstallManager.setupCall(
-                                activity,
-                                finalOutput,
-                                packageName
-                        );
+                        AutoInstallManager.setupCall(activity, finalOutput, packageName);
 
                         if (listener != null)
                             listener.onMergeCompleted();
-
                     }, 300);
                 });
-            } catch (Exception e) {
-                stopTimer();
+            } catch (Throwable e) {
                 tempOutput.delete();
-                if (!Merger.stopped) {
-                    activity.runOnUiThread(() -> Utils.toast(activity,
-                            "Failed: " + (e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName())));
+                if (myRun == currentRun) {
+                    stopTimer();
+                    final String m = (e instanceof OutOfMemoryError)
+                            ? "Out of memory (file terlalu besar)"
+                            : (e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName());
+                    activity.runOnUiThread(() -> {
+                        if (myRun == currentRun) Utils.toast(activity, "Failed: " + m);
+                    });
+                }
+            } finally {
+                if (myRun == currentRun) {
+                    isRunning = false;
+                    currentMerger = null;
+                    currentThread = null;
+                    notifyState();
                 }
             }
-        }).start();
+        });
+
+        currentThread = worker;
+        worker.start();
     }
 }

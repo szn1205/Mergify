@@ -71,6 +71,12 @@ public class Merger extends CommandExecutor<MergerOptions> {
     private final Context mContext; //  CONTEXT
     private List<String> allEntries = new ArrayList<>();
     private static long outputSize;
+    private File extractedDir;
+    private volatile boolean cancelled;
+
+    public void cancel() {
+        cancelled = true;
+    }
 
     public Merger(Context context, MergerOptions options) {
         super(options, "[MERGE] ");
@@ -95,7 +101,7 @@ public class Merger extends CommandExecutor<MergerOptions> {
     }
 
     private void checkStopped() throws IOException {
-        if (stopped) {
+        if (cancelled) {
             throw new IOException("Merge stopped");
         }
     }
@@ -106,6 +112,18 @@ public class Merger extends CommandExecutor<MergerOptions> {
 
     @Override
     public void runCommand() throws IOException {
+        extractedDir = null;
+        try {
+            runMergeInternal();
+        } finally {
+            if (extractedDir != null && extractedDir.exists()) {
+                Util.deleteDir(extractedDir);
+            }
+            extractedDir = null;
+        }
+    }
+
+    private void runMergeInternal() throws IOException {
         stopped = false;
 
         checkStopped();
@@ -152,9 +170,7 @@ public class Merger extends CommandExecutor<MergerOptions> {
                 checkStopped();
 
                 logMessage(protect);
-                checkStopped();
-
-                return;
+                throw new IOException(protect);
             }
         }
 
@@ -424,6 +440,7 @@ public class Merger extends CommandExecutor<MergerOptions> {
     }
     private File extractFile(File file) throws IOException {
         File tmp = toTmpDir(file);
+        extractedDir = tmp;
         logMessage("Extracting to: " + tmp);
         if(tmp.exists()){
             logMessage("Delete: " + tmp);
