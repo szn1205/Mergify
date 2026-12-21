@@ -9,8 +9,10 @@ import android.content.pm.ApplicationInfo;
 import android.content.res.ColorStateList;
 import android.net.Uri;
 import android.os.Bundle;
+import android.os.Environment;
 import android.os.Handler;
 import android.os.Looper;
+import android.provider.DocumentsContract;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.transition.ChangeBounds;
@@ -45,6 +47,7 @@ import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.textfield.TextInputLayout;
 import com.szn.merger.Core.MergeTaskManager;
 import com.szn.merger.Core.SAFHelper;
+import com.szn.merger.Features.Processing.ProcessingManager;
 import com.szn.merger.Utils.Adapter.InstalledAppsManager;
 import com.szn.merger.Utils.CustomView.CustomInfoCard;
 import com.szn.merger.Utils.CustomView.SearchBarView;
@@ -572,30 +575,49 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
 
     private void browseApk() {
         File apk = MergeTaskManager.finalOutput;
-
         if (apk == null || !apk.exists()) {
+            Utils.toast(this, "Output file not found");
             return;
         }
 
         Uri uri = FileProvider.getUriForFile(this, getPackageName() + ".fileprovider", apk);
+        Intent chooser = Intent.createChooser(viewIntent(uri, "*/*"), getString(R.string.browse_with));
 
-        Intent intent = new Intent(Intent.ACTION_VIEW);
-        intent.setDataAndType(uri, "application/*");
+        boolean picker = ProcessingManager.isUsingUriDir(this);
+        Uri folder = null;
+        if (picker) {
+            Uri tree = Uri.parse(ProcessingManager.getDirUri(this));
+            folder = DocumentsContract.buildDocumentUriUsingTree(
+                    tree, DocumentsContract.getTreeDocumentId(tree));
+        } else {
+            String root = Environment.getExternalStorageDirectory().getAbsolutePath();
+            String dir = apk.getParentFile().getAbsolutePath();
+            if (dir.startsWith(root)) {
+                String relative = dir.substring(root.length());
+                if (relative.startsWith("/")) relative = relative.substring(1);
+                folder = DocumentsContract.buildDocumentUri(
+                        "com.android.externalstorage.documents", "primary:" + relative);
+            }
+        }
 
-        String[] allowedMimeTypes = {
-                "application/zip",
-                "application/x-rar-compressed",
-                "application/x-7z-compressed",
-                    "text/plain"
-        };
-
-        intent.putExtra(Intent.EXTRA_MIME_TYPES, allowedMimeTypes);
-        intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+        if (folder != null) {
+            Intent files = new Intent(Intent.ACTION_VIEW)
+                    .setDataAndType(folder, DocumentsContract.Document.MIME_TYPE_DIR);
+            if (picker) files.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            chooser.putExtra(Intent.EXTRA_INITIAL_INTENTS, new Intent[]{files});
+        }
 
         try {
-            startActivity(Intent.createChooser(intent, getString(R.string.browse_with)));
-        } catch (ActivityNotFoundException e) {
+            startActivity(chooser);
+        } catch (ActivityNotFoundException | SecurityException e) {
+            Utils.toast(this, "Failed: " + e.getClass().getSimpleName());
         }
+    }
+
+    private Intent viewIntent(Uri uri, String mime) {
+        return new Intent(Intent.ACTION_VIEW)
+                .setDataAndType(uri, mime)
+                .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
     }
 
     private void setPathInfo() {
@@ -639,9 +661,16 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
     }
 
     private void copyAllLogs() {
-        String logs = getAllLogs();
+        String logs = getAllLogs().trim();
+        if (logs.isEmpty()) {
+            Utils.toast(this, "No logs to copy");
+            return;
+        }
         ClipboardManager clipboardManager = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
         clipboardManager.setPrimaryClip(ClipData.newPlainText("logs", logs));
+        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.TIRAMISU) {
+            Utils.toast(this, "Logs copied");
+        }
     }
 
     public static int getSplitCount(String path) {

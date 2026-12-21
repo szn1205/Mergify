@@ -280,14 +280,22 @@ public class MergeTaskManager {
                     ".temp_merged_" + System.nanoTime() + ".apk"
             );
         } else {
-            String outputDir = ProcessingManager.isSaveToOriginalPathEnabled(activity)
-                    ? inputFile.getParent()
-                    : ProcessingManager.getDirPath(activity);
+            String outputDir = resolveOutputDir(inputFile);
 
             tempOutput = new File(outputDir, ".temp_merged.apk");
         }
 
         runMerge(inputFile, tempOutput);
+    }
+
+    private String resolveOutputDir(File input) {
+        String parent = input.getAbsoluteFile().getParent();
+        boolean internal = parent.startsWith(activity.getApplicationInfo().dataDir)
+                || parent.contains("/Android/data/" + activity.getPackageName());
+
+        return ProcessingManager.isSaveToOriginalPathEnabled(activity) && !internal
+                ? parent
+                : ProcessingManager.getDirPath(activity);
     }
 
     public static void copyToUri(
@@ -427,8 +435,7 @@ public class MergeTaskManager {
                     copyToUri(activity, tempOutput, treeUri, outputName);
                     finalOutput = tempOutput;
                 } else {
-                    File outputDir = new File(ProcessingManager.isSaveToOriginalPathEnabled(activity)
-                            ? input.getParent() : ProcessingManager.getDirPath(activity));
+                    File outputDir = new File(resolveOutputDir(input));
 
                     finalOutput = new File(outputDir, outputName);
 
