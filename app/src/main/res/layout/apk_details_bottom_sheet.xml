@@ -1,87 +1,733 @@
 <?xml version="1.0" encoding="utf-8"?>
-<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:layout_width="match_parent"
-    android:layout_height="match_parent">
+    android:layout_height="match_parent"
+    android:orientation="vertical">
 
-    <LinearLayout
+    <com.google.android.material.bottomsheet.BottomSheetDragHandleView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:paddingHorizontal="20dp"
+        android:paddingBottom="8dp"
+        android:text="@string/merge_details"
+        android:textAppearance="?attr/textAppearanceTitleLarge"
+        android:textStyle="bold" />
+
+    <HorizontalScrollView
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
         android:paddingHorizontal="16dp"
-        android:paddingBottom="24dp">
+        android:clipToPadding="false"
+        android:scrollbars="none">
 
-        <com.google.android.material.bottomsheet.BottomSheetDragHandleView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content" />
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chips"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:singleLine="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipApp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="App"
+                app:chipCornerRadius="16dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipOutput"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Output"
+                app:chipCornerRadius="16dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipManifest"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Manifest"
+                app:chipCornerRadius="16dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipSecurity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Security"
+                app:chipCornerRadius="16dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipFlags"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Flags"
+                app:chipCornerRadius="16dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipInstalledInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Installed Info"
+                app:chipCornerRadius="16dp" />
+        </com.google.android.material.chip.ChipGroup>
+    </HorizontalScrollView>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/detailsScroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
 
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingBottom="8dp">
 
-            <ImageView
-                android:layout_width="30dp"
-                android:layout_height="30dp"
-                android:layout_marginEnd="10dp"
-                android:src="@drawable/ic_merge"
-                app:tint="?attr/colorPrimary" />
+            <com.google.android.material.card.MaterialCardView
+                android:id="@+id/infoCard"
+                style="@style/Widget.Card.RoundedMiddle"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:padding="16dp">
+
+                    <ImageView
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:importantForAccessibility="no"
+                        android:src="@drawable/ic_info"
+                        app:tint="?attr/colorOnSecondaryContainer" />
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="12dp"
+                        android:text="Tap a value to copy it, or long-press to select and copy specific text."
+                        android:textColor="?attr/colorOnSecondaryContainer"
+                        android:textSize="13sp" />
+                </LinearLayout>
+            </com.google.android.material.card.MaterialCardView>
 
             <TextView
-                android:layout_width="0dp"
+                android:id="@+id/sectionApp"
+                android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:textSize="20sp"
-                android:text="@string/merge_details"
-                android:textColor="?attr/colorPrimary"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:letterSpacing="0.08"
+                android:text="APP"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="12sp"
                 android:textStyle="bold" />
 
-            <ImageButton
-                android:id="@+id/close"
-                android:layout_width="24dp"
-                android:layout_height="24dp"
-                android:background="@null"
-                android:src="@drawable/ic_close" />
+            <com.szn.merger.Utils.CustomView.CustomInfoCard
+                android:id="@+id/cardAppName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                app:cardLabel="App Name" />
 
-        </LinearLayout>
-
-        <com.google.android.material.card.MaterialCardView
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="20dp"
-            style="@style/Widget.Card.RoundedMiddle">
+            <com.szn.merger.Utils.CustomView.CustomInfoCard
+                android:id="@+id/cardPackageName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                app:cardLabel="Package Name" />
 
             <LinearLayout
                 android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:orientation="horizontal"
-                android:gravity="center_vertical"
-                android:padding="16dp">
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:baselineAligned="false">
 
-                <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:src="@drawable/ic_info"
-                    app:tint="?attr/colorOnSurface"/>
-
-                <TextView
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardVersionName"
                     android:layout_width="0dp"
-                    android:layout_height="wrap_content"
+                    android:layout_height="match_parent"
                     android:layout_weight="1"
-                    android:layout_marginStart="12dp"
-                    android:textSize="13sp"
-                    android:justificationMode="inter_word"
-                    android:text="@string/full_details_list_info"/>
-            </LinearLayout>
-        </com.google.android.material.card.MaterialCardView>
+                    android:layout_marginEnd="4dp"
+                    app:cardLabel="Version Name" />
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/cardRecycler"
-            android:layout_width="match_parent"
-            android:layout_marginTop="10dp"
-            android:layout_height="wrap_content"
-            android:nestedScrollingEnabled="false"
-            android:overScrollMode="never" />
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardVersionCode"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    app:cardLabel="Version Code" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:baselineAligned="false">
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardMinSDK"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    app:cardLabel="Min SDK" />
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardTargetSDK"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    app:cardLabel="Target SDK" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/sectionOutput"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:letterSpacing="0.08"
+                android:text="OUTPUT"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <com.szn.merger.Utils.CustomView.CustomInfoCard
+                android:id="@+id/cardFileName"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                app:cardLabel="File Name" />
+
+            <com.szn.merger.Utils.CustomView.CustomInfoCard
+                android:id="@+id/cardFilePath"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                app:cardLabel="File Path" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:baselineAligned="false">
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardFileSize"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    app:cardLabel="File Size" />
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardABI"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    app:cardLabel="ABI" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:baselineAligned="false">
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardDPI"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    app:cardLabel="DPI" />
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardLanguage"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    app:cardLabel="Language" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:baselineAligned="false">
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardCompressionLevel"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    app:cardLabel="Compression Level" />
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardSplitsCount"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    app:cardLabel="Splits Count" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:baselineAligned="false">
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardDexCount"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    app:cardLabel="Dex Count" />
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardResourcesMerged"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    app:cardLabel="Resources Merged" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/sectionManifest"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:letterSpacing="0.08"
+                android:text="MANIFEST"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:baselineAligned="false">
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardPermissions"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    app:expandable="true"
+                    app:cardLabel="Permissions" />
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardReceivers"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    app:expandable="true"
+                    app:cardLabel="Receivers" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:baselineAligned="false">
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardProviders"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    app:expandable="true"
+                    android:layout_marginEnd="4dp"
+                    app:cardLabel="Providers" />
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardActivities"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    app:expandable="true"
+                    app:cardLabel="Activities" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:baselineAligned="false">
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardServices"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    app:expandable="true"
+                    app:cardLabel="Services" />
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardMetadata"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    app:expandable="true"
+                    android:layout_marginStart="4dp"
+                    app:cardLabel="Metadata"/>
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/sectionSecurity"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:letterSpacing="0.08"
+                android:text="SECURITY"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:baselineAligned="false">
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardSigned"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    app:cardLabel="Signed" />
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardSigningSchemes"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    app:cardLabel="Signing Schemes" />
+            </LinearLayout>
+
+            <com.szn.merger.Utils.CustomView.CustomInfoCard
+                android:id="@+id/cardSignedSourceStamp"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                app:cardLabel="Signed Source Stamp" />
+
+            <com.szn.merger.Utils.CustomView.CustomInfoCard
+                android:id="@+id/cardSigner"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                app:cardLabel="Signer" />
+
+            <com.szn.merger.Utils.CustomView.CustomInfoCard
+                android:id="@+id/cardSHA256"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                app:cardLabel="SHA-256"
+                app:nested="true" />
+
+            <com.szn.merger.Utils.CustomView.CustomInfoCard
+                android:id="@+id/cardSHA1"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                app:cardLabel="SHA-1"
+                app:nested="true" />
+
+            <com.szn.merger.Utils.CustomView.CustomInfoCard
+                android:id="@+id/cardMD5"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                app:cardLabel="MD5"
+                app:nested="true" />
+
+            <com.szn.merger.Utils.CustomView.CustomInfoCard
+                android:id="@+id/cardSubject"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                app:cardLabel="Subject" />
+
+            <com.szn.merger.Utils.CustomView.CustomInfoCard
+                android:id="@+id/cardIssuer"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                app:cardLabel="Issuer" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:baselineAligned="false">
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardValidFrom"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    app:cardLabel="Valid From" />
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardValidUntil"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    app:cardLabel="Valid Until" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/sectionFlags"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:letterSpacing="0.08"
+                android:text="FLAGS"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:baselineAligned="false">
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardSystemApp"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    app:cardLabel="System App" />
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardUpdatedSystemApp"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    app:cardLabel="Updated System App" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:baselineAligned="false">
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardDebuggable"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    app:cardLabel="Debuggable" />
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardAllowBackups"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    app:cardLabel="Allow Backups" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:baselineAligned="false">
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardExtractNativeLibs"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    app:cardLabel="Extract Native Libs" />
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardSupportsRTL"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    app:cardLabel="Supports RTL" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:baselineAligned="false">
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardHasCode"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    app:cardLabel="Has Code" />
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardLargeHeap"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    app:cardLabel="Large Heap" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/sectionInstalledInfo"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_marginTop="16dp"
+                android:layout_marginBottom="8dp"
+                android:letterSpacing="0.08"
+                android:text="INSTALLED INFO"
+                android:textColor="?attr/colorOnSurfaceVariant"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <com.szn.merger.Utils.CustomView.CustomInfoCard
+                android:id="@+id/cardMainActivity"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                app:cardLabel="Main Activity" />
+
+            <com.szn.merger.Utils.CustomView.CustomInfoCard
+                android:id="@+id/cardDataPath"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                app:cardLabel="Data Path" />
+
+            <com.szn.merger.Utils.CustomView.CustomInfoCard
+                android:id="@+id/cardDirPath"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                app:cardLabel="Dir Path" />
+
+            <com.szn.merger.Utils.CustomView.CustomInfoCard
+                android:id="@+id/cardApkPath"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                app:cardLabel="Apk Path" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:baselineAligned="false">
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardUID"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    app:cardLabel="UID" />
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardPackageInstaller"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    app:cardLabel="Package Installer" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="8dp"
+                android:baselineAligned="false">
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardInstalledTime"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginEnd="4dp"
+                    app:cardLabel="Installed Time" />
+
+                <com.szn.merger.Utils.CustomView.CustomInfoCard
+                    android:id="@+id/cardLastUpdated"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:layout_marginStart="4dp"
+                    app:cardLabel="Last Updated" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="16dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/close"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:text="Close"
+            app:cornerRadius="16dp" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/copyAll"
+            android:layout_width="0dp"
+            android:layout_height="56dp"
+            android:layout_weight="1"
+            android:layout_marginStart="8dp"
+            android:text="Copy all"
+            app:cornerRadius="16dp"
+            app:icon="@drawable/ic_copy"
+            app:iconGravity="textStart" />
     </LinearLayout>
-</androidx.core.widget.NestedScrollView>
+</LinearLayout>

@@ -6,12 +6,12 @@ import android.content.ClipData;
 import android.content.ClipboardManager;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
+import android.content.res.ColorStateList;
 import android.net.Uri;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
 import android.text.Editable;
-import android.text.TextUtils;
 import android.text.TextWatcher;
 import android.transition.ChangeBounds;
 import android.transition.TransitionManager;
@@ -21,6 +21,7 @@ import android.view.Window;
 import android.view.WindowManager;
 import android.view.animation.PathInterpolator;
 import android.widget.EditText;
+import android.widget.HorizontalScrollView;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -33,18 +34,23 @@ import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
+import com.google.android.material.chip.Chip;
+import com.google.android.material.chip.ChipGroup;
+import com.google.android.material.color.MaterialColors;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.google.android.material.textfield.TextInputLayout;
 import com.szn.merger.Core.MergeTaskManager;
-import com.szn.merger.Core.REAndroid.ApkInfo;
 import com.szn.merger.Core.SAFHelper;
-import com.szn.merger.Utils.Adapter.APKDetailsAdapter;
 import com.szn.merger.Utils.Adapter.InstalledAppsManager;
+import com.szn.merger.Utils.CustomView.CustomInfoCard;
 import com.szn.merger.Utils.CustomView.SearchBarView;
 import com.szn.merger.Utils.CustomView.StableScrollView;
+import com.szn.merger.Utils.Helpers.ApkInfo;
+import com.szn.merger.Utils.Helpers.ApkManifestDetailsDialog;
 import com.szn.merger.Utils.Helpers.ThemeManager;
 import com.szn.merger.Utils.Helpers.Utils;
 
@@ -345,154 +351,159 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
 
         cancel.setOnClickListener(v -> dialog.dismiss());
     }
-    private void loadDetailsData() {
-        ApkInfo.init(this);
-
-        appDetails = new Object[][]{
-                {getString(R.string.app_name), ApkInfo.getAppName(this), false},
-                {getString(R.string.package_name), ApkInfo.getPackageName(), false},
-                {getString(R.string.version_name), ApkInfo.getVersionName(), false},
-                {getString(R.string.version_code), ApkInfo.getVersionCode(), false},
-                {getString(R.string.min_sdk), ApkInfo.getMinSDK(), false},
-                {getString(R.string.target_sdk), ApkInfo.getTargetSDK(), false}
-        };
-
-        outputDetails = new Object[][]{
-                {getString(R.string.file_name), ApkInfo.getFileName(), false},
-                {getString(R.string.file_path), ApkInfo.getPathFile(), false},
-                {getString(R.string.file_size), ApkInfo.getFileSize(), false},
-                {getString(R.string.abi), ApkInfo.getABI(), false},
-                {getString(R.string.dpi), ApkInfo.getDPI(), false},
-                {getString(R.string.language), ApkInfo.getLANGUAGE(), false},
-                {getString(R.string.compression_level), ApkInfo.getCompressionLevel(), false},
-                {getString(R.string.splits_count), ApkInfo.getSplitsCount(), false},
-                {getString(R.string.dex_count), ApkInfo.getDexCount(), false},
-                {getString(R.string.resources_merged), ApkInfo.getResourcesCount(), false}
-        };
-
-        manifestDetails = new Object[][]{
-                {getString(R.string.permission), ApkInfo.getPermissionCount(), true},
-                {getString(R.string.receivers), ApkInfo.getReceiversCount(), true},
-                {getString(R.string.providers), ApkInfo.getProvidersCount(), true},
-                {getString(R.string.activities), ApkInfo.getActivitiesCount(), true},
-                {getString(R.string.services), ApkInfo.getServicesCount(), true}
-        };
-
-        securityDetails = new Object[][]{
-                {getString(R.string.signed), ApkInfo.getSigned(), false},
-                {getString(R.string.signing_schemes), ApkInfo.getSchemes(), false},
-                {getString(R.string.signed_source_stamp), ApkInfo.getSourceStampVerified(), false},
-                {getString(R.string.signer), ApkInfo.getSigner(), false},
-                {getString(R.string.sha256), ApkInfo.getCertificateSHA256(), false},
-                {getString(R.string.sha1), ApkInfo.getCertificateSHA1(), false},
-                {getString(R.string.md5), ApkInfo.getCertificateMD5(), false},
-                {getString(R.string.subject), ApkInfo.getCertificateSubject(), false},
-                {getString(R.string.issuer), ApkInfo.getCertificateIssuer(), false},
-                {getString(R.string.valid_from), ApkInfo.getCertificateValidFrom(), false},
-                {getString(R.string.valid_until), ApkInfo.getCertificateValidUntil(), false}
-        };
-
-        flagsDetails = new Object[][]{
-                {getString(R.string.system_app), ApkInfo.getSystemApp(), false},
-                {getString(R.string.updated_system_app), ApkInfo.getUpdatedSystemApp(), false},
-                {getString(R.string.debuggable), ApkInfo.getDebuggable(), false},
-                {getString(R.string.allow_backups), ApkInfo.getAllowBackups(), false},
-                {getString(R.string.extract_native_libs), ApkInfo.getExtractNativeLibs(), false},
-                {getString(R.string.supports_rtl), ApkInfo.getSupportsRTL(), false},
-                {getString(R.string.has_code), ApkInfo.getHasCode(), false},
-                {getString(R.string.large_heap), ApkInfo.getLargeHeap(), false}
-        };
-
-        installedDetails = new Object[][]{
-                {getString(R.string.main_activity), ApkInfo.getMainActivity(this), false},
-                {getString(R.string.data_path), ApkInfo.getDataPath(), false},
-                {getString(R.string.dir_path), ApkInfo.getDirPath(), false},
-                {getString(R.string.apk_path), ApkInfo.getApkPath(), false},
-                {getString(R.string.uid), ApkInfo.getUID(), false},
-                {getString(R.string.installed_time), ApkInfo.getInstallTime(), false},
-                {getString(R.string.last_updated), ApkInfo.getLastUpdated(), false},
-                {getString(R.string.package_installer), ApkInfo.getPackageInstallerName(this), false}
-        };
-    }
-
-    private void showFullDetailsApkTextDialog(String text, String[] items) {
-        View view = getLayoutInflater().inflate(R.layout.apk_full_details_dialog, null);
-        TextView placeholder = view.findViewById(R.id.placeholder);
-        TextView placeholderCount = view.findViewById(R.id.placeholderCount);
-        placeholder.setText(text);
-        placeholderCount.setText(getString(R.string.details_count, items.length, text));
-        MaterialCardView copy = view.findViewById(R.id.copyAll);
-
-        copy.setOnClickListener(v -> {
-            ClipboardManager clipboardManager = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
-            String allText = TextUtils.join("\n", items);
-            ClipData clip = ClipData.newPlainText(text, allText);
-            clipboardManager.setPrimaryClip(clip);
-        });
-
-        RecyclerView recycler = view.findViewById(R.id.contentRecycler);
-        recycler.setLayoutManager(new LinearLayoutManager(this));
-        recycler.setAdapter(new APKDetailsAdapter.FullDetailsAdapter(items));
-
-        AlertDialog dialog = new AlertDialog.Builder(this).setView(view).create();
-        dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
-        dialog.show();
-    }
 
     private void showMergeDetails() {
         BottomSheetDialog dialog = new BottomSheetDialog(this);
         View view = getLayoutInflater().inflate(R.layout.apk_details_bottom_sheet, null);
+        StringBuilder all = new StringBuilder();
 
-        ImageButton close = view.findViewById(R.id.close);
-        RecyclerView cardRecycler = view.findViewById(R.id.cardRecycler);
+        bind(view, all, R.id.cardAppName, ApkInfo.getAppName(this));
+        bind(view, all, R.id.cardPackageName, ApkInfo.getPackageName());
+        bind(view, all, R.id.cardVersionName, ApkInfo.getVersionName());
+        bind(view, all, R.id.cardVersionCode, ApkInfo.getVersionCode());
+        bind(view, all, R.id.cardMinSDK, ApkInfo.getMinSDK());
+        bind(view, all, R.id.cardTargetSDK, ApkInfo.getTargetSDK());
 
-        APKDetailsAdapter adapter = new APKDetailsAdapter(title -> {
-            if (title.equals(getString(R.string.permission))) {
-                showFullDetailsApkTextDialog(
-                        getString(R.string.permission),
-                        ApkInfo.getPermission()
-                );
+        bind(view, all, R.id.cardFileName, ApkInfo.getFileName());
+        bind(view, all, R.id.cardFilePath, ApkInfo.getPathFile());
+        bind(view, all, R.id.cardFileSize, ApkInfo.getFileSize());
+        bind(view, all, R.id.cardABI, ApkInfo.getABI());
+        bind(view, all, R.id.cardDPI, ApkInfo.getDPI());
+        bind(view, all, R.id.cardLanguage, ApkInfo.getLANGUAGE());
+        bind(view, all, R.id.cardCompressionLevel, ApkInfo.getCompressionLevel());
+        bind(view, all, R.id.cardSplitsCount, ApkInfo.getSplitsCount());
+        bind(view, all, R.id.cardDexCount, ApkInfo.getDexCount());
+        bind(view, all, R.id.cardResourcesMerged, ApkInfo.getResourcesCount());
 
-            } else if (title.equals(getString(R.string.receivers))) {
-                showFullDetailsApkTextDialog(
-                        getString(R.string.receivers),
-                        ApkInfo.getReceivers()
-                );
+        bind(view, all, R.id.cardPermissions, ApkInfo.getPermissionCount());
+        bind(view, all, R.id.cardReceivers, ApkInfo.getReceiversCount());
+        bind(view, all, R.id.cardProviders, ApkInfo.getProvidersCount());
+        bind(view, all, R.id.cardActivities, ApkInfo.getActivitiesCount());
+        bind(view, all, R.id.cardServices, ApkInfo.getServicesCount());
+        bind(view, all, R.id.cardMetadata, ApkInfo.getMetadataCount());
 
-            } else if (title.equals(getString(R.string.providers))) {
-                showFullDetailsApkTextDialog(
-                        getString(R.string.providers),
-                        ApkInfo.getProviders()
-                );
+        bind(view, all, R.id.cardSigned, ApkInfo.getSigned());
+        bind(view, all, R.id.cardSigningSchemes, ApkInfo.getSchemes());
+        bind(view, all, R.id.cardSignedSourceStamp, ApkInfo.getSourceStampVerified());
+        bind(view, all, R.id.cardSigner, ApkInfo.getSigner());
+        bind(view, all, R.id.cardSHA256, ApkInfo.getCertificateSHA256());
+        bind(view, all, R.id.cardSHA1, ApkInfo.getCertificateSHA1());
+        bind(view, all, R.id.cardMD5, ApkInfo.getCertificateMD5());
+        bind(view, all, R.id.cardSubject, ApkInfo.getCertificateSubject());
+        bind(view, all, R.id.cardIssuer, ApkInfo.getCertificateIssuer());
+        bind(view, all, R.id.cardValidFrom, ApkInfo.getCertificateValidFrom());
+        bind(view, all, R.id.cardValidUntil, ApkInfo.getCertificateValidUntil());
 
-            } else if (title.equals(getString(R.string.activities))) {
-                showFullDetailsApkTextDialog(
-                        getString(R.string.activities),
-                        ApkInfo.getActivities()
-                );
+        bind(view, all, R.id.cardSystemApp, ApkInfo.getSystemApp());
+        bind(view, all, R.id.cardUpdatedSystemApp, ApkInfo.getUpdatedSystemApp());
+        bind(view, all, R.id.cardDebuggable, ApkInfo.getDebuggable());
+        bind(view, all, R.id.cardAllowBackups, ApkInfo.getAllowBackups());
+        bind(view, all, R.id.cardExtractNativeLibs, ApkInfo.getExtractNativeLibs());
+        bind(view, all, R.id.cardSupportsRTL, ApkInfo.getSupportsRTL());
+        bind(view, all, R.id.cardHasCode, ApkInfo.getHasCode());
+        bind(view, all, R.id.cardLargeHeap, ApkInfo.getLargeHeap());
 
-            } else if (title.equals(getString(R.string.services))) {
-                showFullDetailsApkTextDialog(
-                        getString(R.string.services),
-                        ApkInfo.getServices()
-                );
-            }
+        bind(view, all, R.id.cardMainActivity, ApkInfo.getMainActivity(this));
+        bind(view, all, R.id.cardDataPath, ApkInfo.getDataPath());
+        bind(view, all, R.id.cardDirPath, ApkInfo.getDirPath());
+        bind(view, all, R.id.cardApkPath, ApkInfo.getApkPath());
+        bind(view, all, R.id.cardUID, ApkInfo.getUID());
+        bind(view, all, R.id.cardPackageInstaller, ApkInfo.getPackageInstallerName(this));
+        bind(view, all, R.id.cardInstalledTime, ApkInfo.getInstallTime());
+        bind(view, all, R.id.cardLastUpdated, ApkInfo.getLastUpdated());
+
+        int[] cards = {R.id.cardPermissions, R.id.cardReceivers, R.id.cardProviders,
+                R.id.cardActivities, R.id.cardServices, R.id.cardMetadata};
+        for (int id : cards) {
+            view.findViewById(id).setOnClickListener(v -> ApkManifestDetailsDialog.show(this, id));
+        }
+
+        NestedScrollView scroll = view.findViewById(R.id.detailsScroll);
+        ChipGroup chipGroup = view.findViewById(R.id.chips);
+        HorizontalScrollView chipScroll = (HorizontalScrollView) chipGroup.getParent();
+
+        int[][] chips = {
+                {R.id.chipApp, R.id.sectionApp},
+                {R.id.chipOutput, R.id.sectionOutput},
+                {R.id.chipManifest, R.id.sectionManifest},
+                {R.id.chipSecurity, R.id.sectionSecurity},
+                {R.id.chipFlags, R.id.sectionFlags},
+                {R.id.chipInstalledInfo, R.id.sectionInstalledInfo}
+        };
+
+        int bgOn = MaterialColors.getColor(view, com.google.android.material.R.attr.colorPrimaryContainer);
+        int bgOff = MaterialColors.getColor(view, com.google.android.material.R.attr.colorSurfaceContainerHigh);
+        int txtOn = MaterialColors.getColor(view, com.google.android.material.R.attr.colorOnPrimaryContainer);
+        int txtOff = MaterialColors.getColor(view, com.google.android.material.R.attr.colorOnSurfaceVariant);
+
+        int[][] states = {{android.R.attr.state_checked}, {}};
+        ColorStateList chipBg = new ColorStateList(states, new int[]{bgOn, bgOff});
+        ColorStateList chipText = new ColorStateList(states, new int[]{txtOn, txtOff});
+
+        chipGroup.setSingleSelection(true);
+        chipGroup.setSelectionRequired(true);
+
+        for (int[] pair : chips) {
+            Chip chip = view.findViewById(pair[0]);
+            chip.setCheckable(true);
+            chip.setCheckedIconVisible(false);
+            chip.setChipStrokeWidth(0f);
+            chip.setChipBackgroundColor(chipBg);
+            chip.setTextColor(chipText);
+        }
+        chipGroup.check(R.id.chipApp);
+
+        boolean[] locked = {false};
+        Runnable unlock = () -> locked[0] = false;
+
+        for (int[] pair : chips) {
+            View section = view.findViewById(pair[1]);
+            view.findViewById(pair[0]).setOnClickListener(v -> {
+                locked[0] = true;
+                scroll.removeCallbacks(unlock);
+                scroll.postDelayed(unlock, 600);
+                scroll.smoothScrollTo(0, section.getTop());
+            });
+        }
+
+        scroll.setOnScrollChangeListener((NestedScrollView.OnScrollChangeListener)
+                (v, x, y, oldX, oldY) -> {
+                    if (locked[0]) return;
+
+                    int active = 0;
+                    if (!v.canScrollVertically(1)) {
+                        active = chips.length - 1;
+                    } else {
+                        for (int i = 0; i < chips.length; i++) {
+                            if (view.findViewById(chips[i][1]).getTop() <= y + 48) active = i;
+                        }
+                    }
+
+                    int chipId = chips[active][0];
+                    if (chipGroup.getCheckedChipId() != chipId) {
+                        chipGroup.check(chipId);
+                        Chip c = view.findViewById(chipId);
+                        chipScroll.smoothScrollTo(Math.max(0, c.getLeft() - 48), 0);
+                    }
+                });
+
+        view.findViewById(R.id.close).setOnClickListener(v -> dialog.dismiss());
+        view.findViewById(R.id.copyAll).setOnClickListener(v -> {
+            ClipboardManager clipboard = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
+            clipboard.setPrimaryClip(ClipData.newPlainText("details", all.toString()));
         });
 
-        adapter.addCard(getString(R.string.app), R.drawable.ic_android, appDetails);
-        adapter.addCard(getString(R.string.output), R.drawable.ic_file, outputDetails);
-        adapter.addCard(getString(R.string.manifest), R.drawable.ic_install, manifestDetails);
-        adapter.addCard(getString(R.string.security), R.drawable.ic_security, securityDetails);
-        adapter.addCard(getString(R.string.flags), R.drawable.ic_flag, flagsDetails);
-        adapter.addCard(getString(R.string.installed_info), R.drawable.ic_install, installedDetails);
-
-        cardRecycler.setLayoutManager(new LinearLayoutManager(this));
-        cardRecycler.setAdapter(adapter);
-
-        close.setOnClickListener(v -> dialog.dismiss());
-
         dialog.setContentView(view);
+        dialog.getBehavior().setSkipCollapsed(true);
+        dialog.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
         dialog.show();
+    }
+
+    private void bind(View root, StringBuilder all, int id, Object value) {
+        CustomInfoCard card = root.findViewById(id);
+        card.setValue(String.valueOf(value));
+        TextView label = card.findViewById(R.id.infoLabel);
+        all.append(label.getText()).append(": ").append(value).append('\n');
     }
 
     private void setPathText(String text) {
@@ -506,9 +517,6 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
         inputInfoRow.setVisibility(View.GONE);
     }
 
-    /**
-     * icon == null dan spinner == false -> icon disembunyikan
-     */
     private void showInfo(boolean spinner, android.graphics.drawable.Drawable icon,
                           boolean tintIcon, boolean error, String title, String meta) {
         if (inputInfoRow.getVisibility() != View.VISIBLE) {
@@ -587,7 +595,6 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
         try {
             startActivity(Intent.createChooser(intent, getString(R.string.browse_with)));
         } catch (ActivityNotFoundException e) {
-            // No compatible app
         }
     }
 
@@ -677,7 +684,7 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
     public void onMergeCompleted() {
         Utils.applyLayoutTransition(bottomBar);
         bottomBar.setVisibility(View.VISIBLE);
-        loadDetailsData();
+        ApkInfo.init(this);
     }
 
     @Override
