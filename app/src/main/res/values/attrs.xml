@@ -16,4 +16,10 @@
         <attr name="editableTitle" format="boolean" />
     </declare-styleable>
 
+    <declare-styleable name="InfoCard">
+        <attr name="cardLabel" format="string" />
+        <attr name="cardValue" format="string" />
+        <attr name="nested" format="boolean" />
+        <attr name="expandable" format="boolean" />
+    </declare-styleable>
 </resources>
