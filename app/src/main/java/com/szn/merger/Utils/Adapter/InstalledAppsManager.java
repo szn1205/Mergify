@@ -28,11 +28,11 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+import androidx.recyclerview.widget.SimpleItemAnimator;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.szn.merger.R;
-import com.szn.merger.Utils.Helpers.Utils;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -582,7 +582,13 @@ public class InstalledAppsManager {
         @NonNull
         @Override
         public ViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-            if (recyclerView == null) recyclerView = (RecyclerView) parent;
+            if (recyclerView == null) {
+                recyclerView = (RecyclerView) parent;
+                RecyclerView.ItemAnimator anim = recyclerView.getItemAnimator();
+                if (anim instanceof SimpleItemAnimator) {
+                    ((SimpleItemAnimator) anim).setSupportsChangeAnimations(false);
+                }
+            }
             View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.item_installed_app, parent, false);
             return new ViewHolder(view);
         }
@@ -598,6 +604,63 @@ public class InstalledAppsManager {
             holder.appSplits.setText(splitCount + " " + context.getString(R.string.splits));
             holder.appSplits.setOnClickListener(v -> holder.itemView.performClick());
 
+            bindExpandState(holder, position);
+
+            holder.itemView.setOnClickListener(v -> {
+                int oldExpandedPosition = expandedPosition;
+                int oldSelectedPosition = selectedPosition;
+
+                if (oldExpandedPosition == position) {
+                    expandedPosition = RecyclerView.NO_POSITION;
+                    selectedPosition = RecyclerView.NO_POSITION;
+                    notifyItemChanged(position, PAYLOAD_TOGGLE);
+
+                    if (listener != null) {
+                        listener.onAppClick(null);
+                    }
+
+                    return;
+                }
+
+                expandedPosition = position;
+                selectedPosition = position;
+
+                if (oldExpandedPosition != RecyclerView.NO_POSITION
+                        && oldExpandedPosition != position) {
+                    notifyItemChanged(oldExpandedPosition, PAYLOAD_TOGGLE);
+                }
+
+                if (oldSelectedPosition != RecyclerView.NO_POSITION
+                        && oldSelectedPosition != position
+                        && oldSelectedPosition != oldExpandedPosition) {
+                    notifyItemChanged(oldSelectedPosition, PAYLOAD_TOGGLE);
+                }
+
+                notifyItemChanged(position, PAYLOAD_TOGGLE);
+
+                if (listener != null) {
+                    listener.onAppClick(app);
+                }
+
+                recyclerView.postDelayed(() -> {
+                    if (expandedPosition != position) return;
+
+                    RecyclerView.ViewHolder current = recyclerView.findViewHolderForAdapterPosition(position);
+                    if (current == null) return;
+
+                    int extra = (int) (20 * recyclerView.getResources().getDisplayMetrics().density);
+                    int distance = current.itemView.getTop() - recyclerView.getVerticalFadingEdgeLength() + extra;
+                    if (distance != 0) recyclerView.smoothScrollBy(0, distance);
+                }, 300);
+            });
+        }
+
+        private static final Object PAYLOAD_TOGGLE = new Object();
+
+        private void bindExpandState(ViewHolder holder, int position) {
+            ApplicationInfo app = apps.get(position);
+            int splitCount = manager.getSplitCount(app);
+
             boolean expanded = position == expandedPosition;
             boolean selected = position == selectedPosition;
 
@@ -605,7 +668,6 @@ public class InstalledAppsManager {
                 holder.cardItem.setCardBackgroundColor(selected ? surfaceVariantColor : surfaceColor);
             }
 
-            Utils.applyLayoutTransition((ViewGroup) holder.itemView);
             holder.expandContent.setVisibility(expanded ? View.VISIBLE : View.GONE);
 
             if (expanded) {
@@ -631,52 +693,15 @@ public class InstalledAppsManager {
                     }
                 }
             }
+        }
 
-            holder.itemView.setOnClickListener(v -> {
-                int oldExpandedPosition = expandedPosition;
-                int oldSelectedPosition = selectedPosition;
-
-                if (oldExpandedPosition == position) {
-                    expandedPosition = RecyclerView.NO_POSITION;
-                    selectedPosition = RecyclerView.NO_POSITION;
-
-                    notifyItemChanged(position);
-
-                    if (listener != null) {
-                        listener.onAppClick(null);
-                    }
-
-                    return;
-                }
-
-                expandedPosition = position;
-                selectedPosition = position;
-
-                if (oldExpandedPosition != RecyclerView.NO_POSITION
-                        && oldExpandedPosition != position) {
-                    notifyItemChanged(oldExpandedPosition);
-                }
-
-                if (oldSelectedPosition != RecyclerView.NO_POSITION
-                        && oldSelectedPosition != position
-                        && oldSelectedPosition != oldExpandedPosition) {
-                    notifyItemChanged(oldSelectedPosition);
-                }
-
-                notifyItemChanged(position);
-
-                if (listener != null) {
-                    listener.onAppClick(app);
-                }
-
-                recyclerView.postDelayed(() -> {
-                    if (expandedPosition != position) return;
-
-                    int extra = (int) (20 * recyclerView.getResources().getDisplayMetrics().density);
-                    int distance = holder.itemView.getTop() - recyclerView.getVerticalFadingEdgeLength() + extra;
-                    if (distance != 0) recyclerView.smoothScrollBy(0, distance);
-                }, 300);
-            });
+        @Override
+        public void onBindViewHolder(@NonNull ViewHolder holder, int position, @NonNull List<Object> payloads) {
+            if (payloads.contains(PAYLOAD_TOGGLE)) {
+                bindExpandState(holder, position);
+            } else {
+                super.onBindViewHolder(holder, position, payloads);
+            }
         }
 
         @Override
