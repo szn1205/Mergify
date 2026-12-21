@@ -50,6 +50,7 @@ import com.szn.merger.Features.Signing.Keystore.KeystoreManager;
 import com.szn.merger.Features.Signing.SigningManager;
 import com.szn.merger.R;
 import com.szn.merger.Utils.CustomView.CustomDropdownItem;
+import com.szn.merger.Utils.CustomView.CustomInfoCard;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -547,15 +548,6 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
                 });
             }
 
-            bindExpandable(sheet.findViewById(R.id.cardPublicKey), sheet.findViewById(R.id.valPublicKey));
-            bindExpandable(sheet.findViewById(R.id.cardCertSignature), sheet.findViewById(R.id.valCertSignature));
-
-            sheet.findViewById(R.id.copyFilePath).setOnClickListener(x -> copyText("File path", path));
-            sheet.findViewById(R.id.copySha1).setOnClickListener(x -> copyText("SHA-1", viewText(sheet, R.id.valSha1).replace("\n", "")));
-            sheet.findViewById(R.id.copySha256).setOnClickListener(x -> copyText("SHA-256", viewText(sheet, R.id.valSha256).replace("\n", "")));
-            sheet.findViewById(R.id.copyPublicKey).setOnClickListener(x -> copyText("Public key", viewText(sheet, R.id.valPublicKey)));
-            sheet.findViewById(R.id.copyCertSignature).setOnClickListener(x -> copyText("Signature", viewText(sheet, R.id.valCertSignature)));
-
             bindEntryInfo(sheet, cur[0]);
 
             BottomSheetDialog dialog = new BottomSheetDialog(context);
@@ -570,10 +562,6 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
         } catch (Exception e) {
             Toast.makeText(context, "Failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
         }
-    }
-
-    private static String viewText(View root, int id) {
-        return ((TextView) root.findViewById(id)).getText().toString();
     }
 
     private void bindEntryInfo(View sheet, EntryInfo e) {
@@ -609,9 +597,8 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
             put(sheet, R.id.valPublicKey, hexSpaced(pub.getEncoded()));
             put(sheet, R.id.valCertSignature, hexSpaced(cert.getSignature()));
 
-            ((TextView) sheet.findViewById(R.id.valPublicKey)).setMaxLines(3);
-            ((TextView) sheet.findViewById(R.id.valCertSignature)).setMaxLines(3);
-
+            ((CustomInfoCard) sheet.findViewById(R.id.valPublicKey)).collapse();
+            ((CustomInfoCard) sheet.findViewById(R.id.valCertSignature)).collapse();
             ChipGroup chips = sheet.findViewById(R.id.chipGroupSan);
             chips.removeAllViews();
 
@@ -626,7 +613,20 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
     }
 
     private static void put(View root, int id, String value) {
-        ((TextView) root.findViewById(id)).setText(value == null || value.isEmpty() ? "-" : value);
+        String shown = value == null || value.isEmpty() ? "-" : value;
+        View v = root.findViewById(id);
+        if (v instanceof CustomInfoCard) ((CustomInfoCard) v).setValue(shown);
+        else ((TextView) v).setText(shown);
+    }
+
+    private static String viewText(View root, int id) {
+        View v = root.findViewById(id);
+        if (v instanceof CustomInfoCard) return ((CustomInfoCard) v).getValue();
+        return ((TextView) v).getText().toString();
+    }
+
+    private static void line(View root, StringBuilder sb, String label, int id) {
+        sb.append(label).append(": ").append(viewText(root, id).replace("\n", ":")).append('\n');
     }
 
     private static void bindDn(View root, String dn, int cn, int o, int ou, int l, int st, int c) {
@@ -808,11 +808,6 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
         }
 
         return sb.toString().trim();
-    }
-
-    private static void line(View root, StringBuilder sb, String label, int id) {
-        String v = ((TextView) root.findViewById(id)).getText().toString().replace("\n", "");
-        sb.append(label).append(": ").append(v).append('\n');
     }
 
     private File debugKeystoreFile() {
