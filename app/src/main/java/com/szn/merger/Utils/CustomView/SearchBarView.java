@@ -97,6 +97,7 @@ public class SearchBarView extends FrameLayout {
         this.sortOptions = options;
         this.sortIndex = selectedIndex;
         this.sortListener = listener;
+        btnSort.setVisibility(options == null || options.length == 0 ? GONE : VISIBLE);
     }
 
     private void setClearVisible(boolean show) {
