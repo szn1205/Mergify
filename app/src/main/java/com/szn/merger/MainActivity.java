@@ -121,6 +121,7 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
         mergeTaskManager.setOnLogsStartListener(this::scrollToLogs);
         MergeTaskManager.setStateListener(running -> {
             mergeRunning = running;
+            if (running) bottomBar.setVisibility(View.GONE);
             refreshMergeLook();
             btnDelete.setImageResource(running ? R.drawable.ic_stop : R.drawable.ic_delete);
             btnDelete.setContentDescription(running ? "Stop" : "Clear logs");
