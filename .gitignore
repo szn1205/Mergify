@@ -1,21 +1,21 @@
-# Gradle
+# Gradle & build
 .gradle/
 build/
-*/build/
+.externalNativeBuild/
+.cxx/
 
-# Local configuration
-local.properties
+# Build outputs
+*.apk
+*.aab
+*.dm
+app/release/
+app/debug/
 
 # Android Studio
 .idea/
 *.iml
-
-# Native build
-.externalNativeBuild/
-.cxx/
-
-# Captures
 captures/
 
-# macOS
+# Local & OS
+local.properties
 .DS_Store
