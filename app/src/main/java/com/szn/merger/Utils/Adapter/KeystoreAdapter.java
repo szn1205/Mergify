@@ -8,7 +8,6 @@ import android.content.res.ColorStateList;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
-import android.graphics.drawable.InsetDrawable;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Handler;
@@ -43,6 +42,7 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.color.MaterialColors;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.radiobutton.MaterialRadioButton;
 import com.szn.merger.Features.Signing.Keystore.KeystoreEntryEditor;
 import com.szn.merger.Features.Signing.Keystore.KeystoreGenerator;
@@ -157,7 +157,7 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
     }
 
     private void showMenu(View anchor, KeystoreManager.Item item) {
-        View view = LayoutInflater.from(context).inflate(R.layout.keystore_dropdown_menu, null);
+        View view = LayoutInflater.from(context).inflate(R.layout.dropdown_keystore_options, null);
 
         float density = context.getResources().getDisplayMetrics().density;
         PopupWindow popup = new PopupWindow(view, (int) (220 * density), ViewGroup.LayoutParams.WRAP_CONTENT, true);
@@ -208,7 +208,7 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
             return;
         }
 
-        View sheet = LayoutInflater.from(context).inflate(R.layout.keystore_edit_sheet, null);
+        View sheet = LayoutInflater.from(context).inflate(R.layout.bottomsheet_keystore_edit, null);
 
         BottomSheetDialog dialog = new BottomSheetDialog(context);
         dialog.setContentView(sheet);
@@ -503,7 +503,7 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
             SimpleDateFormat dayTimeFmt = new SimpleDateFormat("dd MMM yyyy, HH:mm", Locale.getDefault());
             String path = file.getAbsolutePath();
 
-            View sheet = LayoutInflater.from(context).inflate(R.layout.keystore_info_sheet, null);
+            View sheet = LayoutInflater.from(context).inflate(R.layout.bottomsheet_keystore_info, null);
 
             Date soonest = null;
             for (EntryInfo e : entries) {
@@ -883,8 +883,9 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
         put(view, R.id.deleteName, item.name);
         put(view, R.id.deleteFile, item.fileName);
 
-        AlertDialog dialog = new AlertDialog.Builder(context).setView(view).create();
-        if (dialog.getWindow() != null) dialog.getWindow().setBackgroundDrawable(new InsetDrawable(new ColorDrawable(Color.TRANSPARENT), dp(24)));
+        AlertDialog dialog = new MaterialAlertDialogBuilder(context)
+                .setView(view)
+                .create();
 
         view.findViewById(R.id.btnCancelDelete).setOnClickListener(v -> dialog.dismiss());
         view.findViewById(R.id.btnConfirmDelete).setOnClickListener(v -> {

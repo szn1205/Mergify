@@ -71,7 +71,7 @@ public class CustomDropdownItem extends LinearLayout {
     }
 
     private void init(Context context, AttributeSet attrs) {
-        LayoutInflater.from(context).inflate(R.layout.dropdown_item, this, true);
+        LayoutInflater.from(context).inflate(R.layout.customview_dropdown, this, true);
 
         rootView = findViewById(R.id.root);
         icon = findViewById(R.id.img_icon);

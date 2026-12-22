@@ -18,11 +18,11 @@ public class ProcessingManager {
     private static final String KEY_OUTPUT_DIRECTORY_PATH = "output_directory_path";
     private static final String KEY_OUTPUT_DIRECTORY_URI = "output_directory_uri";
     private static final String KEY_USE_URI_DIRECTORY = "use_uri_directory";
-    private static final String KEY_FORMAT_NAME = "format_name"; //NON-NLS
-    private static final String KEY_COMPRESSION_LEVEL = "compression_level"; //NON-NLS
+    private static final String KEY_FORMAT_NAME = "format_name"; 
+    private static final String KEY_COMPRESSION_LEVEL = "compression_level"; 
     private static final String KEY_KEEP_ORIGINAL_NAME = "is_keep_original_file_name";
     static final String KEY_APPEND_PACKAGENAME = "is_append_package_name";
-    private static final String KEY_APPEND_VERSIONNAME = "is_append_version_enabled"; //NON-NLS
+    private static final String KEY_APPEND_VERSIONNAME = "is_append_version_enabled"; 
     private static final String KEY_APPEND_VERSIONCODE = "is_append_version_code";
     private static final String KEY_APPEND_ABI = "is_append_abi";
     private static final String KEY_APPEND_DPI = "is_append_dpi";
@@ -38,7 +38,7 @@ public class ProcessingManager {
     private static final String KEY_FORMAT_ORDER = "format_name_order";
 
     public static String getDirPath(Context context) {
-        return PrefsManager.getInstance(context).getString(KEY_OUTPUT_DIRECTORY_PATH, ""); //NON-NLS
+        return PrefsManager.getInstance(context).getString(KEY_OUTPUT_DIRECTORY_PATH, ""); 
     }
 
     public static void saveDirPath(Context context, String value) {
@@ -53,7 +53,7 @@ public class ProcessingManager {
         PrefsManager.getInstance(context).saveBoolean(KEY_USE_URI_DIRECTORY, value);
     }
     public static String getDirUri(Context context) {
-        return PrefsManager.getInstance(context).getString(KEY_OUTPUT_DIRECTORY_URI, ""); //NON-NLS
+        return PrefsManager.getInstance(context).getString(KEY_OUTPUT_DIRECTORY_URI, ""); 
     }
 
     public static void saveDirUri(Context context, String value) {
@@ -61,7 +61,7 @@ public class ProcessingManager {
     }
 
     public static String isExtractNativeLibs(Context context) {
-        return PrefsManager.getInstance(context).getString(KEY_EXTRACT_NATIVE_LIBS, "false"); //NON-NLS
+        return PrefsManager.getInstance(context).getString(KEY_EXTRACT_NATIVE_LIBS, "false"); 
     }
 
     public static void setExtractNativeLibs(Context context, boolean enabled) {
@@ -224,7 +224,7 @@ public class ProcessingManager {
     }
 
     public static String getTimestamp(Context context) {
-        return isAppendTimestampEnabled(context) ? "_" + new SimpleDateFormat("yyyy-MM-dd-HH-mm-ss", Locale.getDefault()).format(new Date()) : ""; //NON-NLS
+        return isAppendTimestampEnabled(context) ? "_" + new SimpleDateFormat("yyyy-MM-dd-HH-mm-ss", Locale.getDefault()).format(new Date()) : ""; 
     }
     public static String getSDKVersions(Context context) {
         return isAppendSDKVersionsEnabled(context) ? "_" + Merger.sdkVersion : "";

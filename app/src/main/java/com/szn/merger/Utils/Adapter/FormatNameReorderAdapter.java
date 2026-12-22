@@ -61,7 +61,7 @@ public class FormatNameReorderAdapter extends RecyclerView.Adapter<FormatNameReo
     public void setOnOrderChangedListener(Runnable listener) {
         this.onOrderChanged = listener;
     }
-    // live update check
+    
     private boolean containsKey(List<Item> list, String key) {
         for (Item item : list) {
             if (item.key.equals(key)) {
@@ -72,7 +72,7 @@ public class FormatNameReorderAdapter extends RecyclerView.Adapter<FormatNameReo
         return false;
     }
 
-    // init list
+    
     private void loadItems(Context context) {
         List<Item> all = new ArrayList<>();
 

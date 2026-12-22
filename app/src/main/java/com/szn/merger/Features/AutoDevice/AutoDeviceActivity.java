@@ -26,6 +26,7 @@ import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.szn.merger.Core.MergeTaskManager;
 import com.szn.merger.R;
 import com.szn.merger.Utils.Adapter.CheckBoxAdapter;
@@ -57,7 +58,7 @@ public class AutoDeviceActivity extends AppCompatActivity {
         ThemeManager.applyTheme(this);
         ThemeManager.applyLanguage(this);
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.auto_device_layout);
+        setContentView(R.layout.activity_auto_device);
 
         initViews();
         loadState();
@@ -156,7 +157,7 @@ public class AutoDeviceActivity extends AppCompatActivity {
 
     private void showCustomBottomSheet() {
         bottomSheetDialog = new BottomSheetDialog(this);
-        View sheet = LayoutInflater.from(this).inflate(R.layout.auto_device_bottom_sheet, null);
+        View sheet = LayoutInflater.from(this).inflate(R.layout.bottomsheet_auto_device, null);
         bottomSheetDialog.setContentView(sheet);
 
         backButton = sheet.findViewById(R.id.backButton);
@@ -341,7 +342,11 @@ public class AutoDeviceActivity extends AppCompatActivity {
 
             recyclerView.setAdapter(adapter);
 
-            AlertDialog dialog = new AlertDialog.Builder(activity).setView(view).create();
+            AlertDialog dialog = new MaterialAlertDialogBuilder(activity)
+                    .setView(view)
+                    .setBackgroundInsetTop(0)
+                    .setBackgroundInsetBottom(0)
+                    .create();
 
             button.setOnClickListener(v -> {
                 List<String> items = adapter.getCheckedItems();
@@ -359,21 +364,7 @@ public class AutoDeviceActivity extends AppCompatActivity {
 
             dialog.setCancelable(false);
             dialog.setOnDismissListener(d -> latch.countDown());
-            dialog.show();
-
-            if (dialog.getWindow() != null) {
-                Window window = dialog.getWindow();
-
-                window.setBackgroundDrawableResource(android.R.color.transparent);
-
-                DisplayMetrics metrics = activity.getResources().getDisplayMetrics();
-                int dialogWidth = (int) (metrics.widthPixels * 0.92f);
-                int dialogHeight;
-                if (total <= 8) dialogHeight = WindowManager.LayoutParams.WRAP_CONTENT;
-                else dialogHeight = (int) (metrics.heightPixels * 0.8f);
-
-                window.setLayout(dialogWidth, dialogHeight);
-            }
+            showSplitDialog(activity, dialog, total);
         });
 
         awaitLatch(activity, latch);
@@ -438,7 +429,11 @@ public class AutoDeviceActivity extends AppCompatActivity {
 
             recyclerView.setAdapter(adapter);
 
-            AlertDialog dialog = new AlertDialog.Builder(activity).setView(view).create();
+            AlertDialog dialog = new MaterialAlertDialogBuilder(activity)
+                    .setView(view)
+                    .setBackgroundInsetTop(0)
+                    .setBackgroundInsetBottom(0)
+                    .create();
 
             button.setOnClickListener(v -> {
                 List<String> items = adapter.getCheckedItems();
@@ -455,22 +450,7 @@ public class AutoDeviceActivity extends AppCompatActivity {
 
             dialog.setCancelable(false);
             dialog.setOnDismissListener(d -> latch.countDown());
-            dialog.show();
-
-            if (dialog.getWindow() != null) {
-                dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
-
-                DisplayMetrics metrics = activity.getResources().getDisplayMetrics();
-                int dialogWidth = (int) (metrics.widthPixels * 0.92f);
-                int dialogHeight;
-                if (total <= 8) dialogHeight = WindowManager.LayoutParams.WRAP_CONTENT;
-                else dialogHeight = (int) (metrics.heightPixels * 0.8f);
-
-                dialog.getWindow().setLayout(
-                        dialogWidth,
-                        dialogHeight
-                );
-            }
+            showSplitDialog(activity, dialog, total);
         });
 
         try {
@@ -478,6 +458,20 @@ public class AutoDeviceActivity extends AppCompatActivity {
         } catch (InterruptedException e) {
             Thread.currentThread().interrupt();
         }
+    }
+
+    private static void showSplitDialog(Activity activity, AlertDialog dialog, int total) {
+        dialog.show();
+
+        Window window = dialog.getWindow();
+        if (window == null) return;
+
+        DisplayMetrics metrics = activity.getResources().getDisplayMetrics();
+        int height = total <= 8
+                ? WindowManager.LayoutParams.WRAP_CONTENT
+                : (int) (metrics.heightPixels * 0.8f);
+
+        window.setLayout(WindowManager.LayoutParams.MATCH_PARENT, height);
     }
 
     private void updateCustomUI(List<String> customModes) {

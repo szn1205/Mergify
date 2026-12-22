@@ -26,7 +26,7 @@ public class CustomInfoCard extends MaterialCardView {
 
     public CustomInfoCard(Context context, AttributeSet attrs) {
         super(context, attrs);
-        inflate(context, R.layout.item_info_card, this);
+        inflate(context, R.layout.customview_info_card, this);
 
         TextView label = findViewById(R.id.infoLabel);
         View copy = findViewById(R.id.infoCopy);

@@ -27,7 +27,7 @@ public class AutoDeviceManager {
             "x86_64",
             "mips",
             "mips64"
-    ); //NON-NLS
+    ); 
 
     public static final List<String> DPI_FILTERS = Arrays.asList(
             "ldpi",
@@ -39,16 +39,16 @@ public class AutoDeviceManager {
             "xxxhdpi",
             "nodpi",
             "anydpi"
-    ); //NON-NLS
+    ); 
 
     public static final List<String> BASE_FILTERS = Arrays.asList(
             "base",
             "master",
             "com"
-    ); //NON-NLS
+    ); 
 
-    private static final String KEY_AUTO_DETECT = "is_auto_detect_enabled"; //NON-NLS
-    private static final String KEY_AUTO_CONFIG = "is_auto_config_enabled"; //NON-NLS
+    private static final String KEY_AUTO_DETECT = "is_auto_detect_enabled"; 
+    private static final String KEY_AUTO_CONFIG = "is_auto_config_enabled"; 
     private static final String KEY_ABI = "auto_device_abi";
     private static final String KEY_DPI = "auto_device_dpi";
     private static final String KEY_LANGUAGE = "auto_device_language";
@@ -60,9 +60,9 @@ public class AutoDeviceManager {
     private static final String KEY_ABI_CUSTOM = "auto_device_abi_custom";
     private static final String KEY_DPI_CUSTOM = "auto_device_dpi_custom";
     private static final String KEY_LANGUAGE_CUSTOM = "auto_device_language_custom";
-    public static final String MODE_DISABLED = "disabled"; //NON-NLS
-    public static final String MODE_FROM_DEVICE = "fromDevice"; //NON-NLS
-    public static final String MODE_CUSTOM = "custom"; //NON-NLS
+    public static final String MODE_DISABLED = "disabled"; 
+    public static final String MODE_FROM_DEVICE = "fromDevice"; 
+    public static final String MODE_CUSTOM = "custom"; 
 
     public static boolean isAutoDetectEnabled(Context context) {
         return PrefsManager.getInstance(context).getBoolean(KEY_AUTO_DETECT, false);
@@ -388,25 +388,25 @@ public class AutoDeviceManager {
         DisplayMetrics displayMetrics =
                 context.getResources().getDisplayMetrics();
 
-        int densityDPI = displayMetrics.densityDpi; //NON-NLS
+        int densityDPI = displayMetrics.densityDpi; 
 
         switch (densityDPI) {
             case DisplayMetrics.DENSITY_LOW:
-                return "ldpi"; //NON-NLS
+                return "ldpi"; 
             case DisplayMetrics.DENSITY_MEDIUM:
-                return "mdpi"; //NON-NLS
+                return "mdpi"; 
             case DisplayMetrics.DENSITY_TV:
-                return "tvdpi"; //NON-NLS
+                return "tvdpi"; 
             case DisplayMetrics.DENSITY_HIGH:
-                return "hdpi"; //NON-NLS
+                return "hdpi"; 
             case DisplayMetrics.DENSITY_XHIGH:
-                return "xhdpi"; //NON-NLS
+                return "xhdpi"; 
             case DisplayMetrics.DENSITY_XXHIGH:
-                return "xxhdpi"; //NON-NLS
+                return "xxhdpi"; 
             case DisplayMetrics.DENSITY_XXXHIGH:
-                return "xxxhdpi"; //NON-NLS
+                return "xxxhdpi"; 
             default:
-                return "nodpi"; //NON-NLS
+                return "nodpi"; 
         }
     }
 

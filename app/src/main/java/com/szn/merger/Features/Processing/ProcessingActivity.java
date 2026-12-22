@@ -7,7 +7,6 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
-import android.view.WindowManager;
 import android.widget.ImageButton;
 import android.widget.TextView;
 
@@ -25,6 +24,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.color.MaterialColors;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.textfield.TextInputLayout;
 import com.szn.merger.R;
@@ -63,7 +63,7 @@ public class ProcessingActivity extends AppCompatActivity {
         ThemeManager.applyTheme(this);
         ThemeManager.applyLanguage(this);
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.processing_layout);
+        setContentView(R.layout.activity_processing);
         initViews();
         loadState();
         setupListener();
@@ -105,7 +105,7 @@ public class ProcessingActivity extends AppCompatActivity {
     }
 
     private void showPathDirDialog() {
-        View view = getLayoutInflater().inflate(R.layout.output_path_dialog, null);
+        View view = getLayoutInflater().inflate(R.layout.dialog_output_path, null);
 
         TextInputEditText input = view.findViewById(R.id.input);
         TextInputLayout inputLayout = view.findViewById(R.id.inputLayout);
@@ -151,14 +151,11 @@ public class ProcessingActivity extends AppCompatActivity {
 
         updateEndIcon(inputLayout, input);
 
-        AlertDialog dialog = new AlertDialog.Builder(this).setView(view).create();
+        AlertDialog dialog = new MaterialAlertDialogBuilder(this)
+                .setView(view)
+                .create();
 
         dialog.show();
-
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawableResource(android.R.color.transparent);
-            dialog.getWindow().setLayout((int) (getResources().getDisplayMetrics().widthPixels * 0.92f), WindowManager.LayoutParams.WRAP_CONTENT);
-        }
 
         btnCancel.setOnClickListener(v -> dialog.dismiss());
 
@@ -246,7 +243,7 @@ public class ProcessingActivity extends AppCompatActivity {
     }
 
     private void showFormatNameBottomSheet() {
-        View view = getLayoutInflater().inflate(R.layout.format_name_sheet, null);
+        View view = getLayoutInflater().inflate(R.layout.bottomsheet_format_name, null);
 
         TextInputEditText prefix = view.findViewById(R.id.inputPrefix);
         TextInputEditText suffix = view.findViewById(R.id.inputSuffix);

@@ -113,7 +113,7 @@
             android:clipToPadding="false"
             android:scrollbars="none"
             tools:itemCount="5"
-            tools:listitem="@layout/apk_full_details_text" />
+            tools:listitem="@layout/item_apk_full_details_row" />
 
         <LinearLayout
             android:layout_width="match_parent"

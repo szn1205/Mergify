@@ -20,7 +20,7 @@ public class CustomSwitchItem extends LinearLayout {
     public CustomSwitchItem(Context context, AttributeSet attrs) {
         super(context, attrs);
 
-        LayoutInflater.from(context).inflate(R.layout.switch_item, this, true);
+        LayoutInflater.from(context).inflate(R.layout.customview_switch, this, true);
 
         TextView titleView = findViewById(R.id.txt_title);
         ImageView iconView = findViewById(R.id.img_icon);
@@ -52,7 +52,7 @@ public class CustomSwitchItem extends LinearLayout {
 
         setOnClickListener(v -> {
 
-            // prevent double toggle
+            
             if (!switchButton.isPressed()) {
                 switchButton.toggle();
             }

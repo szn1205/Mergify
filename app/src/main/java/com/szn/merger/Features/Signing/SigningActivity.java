@@ -80,7 +80,7 @@ public class SigningActivity extends AppCompatActivity {
         ThemeManager.applyTheme(this);
         ThemeManager.applyLanguage(this);
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.signing_layout);
+        setContentView(R.layout.activity_signing);
         initView();
         setupListener();
         setupRecycler();
@@ -123,7 +123,7 @@ public class SigningActivity extends AppCompatActivity {
         currentKeystoreType = DEFAULT_KEYSTORE_TYPE;
 
         BottomSheetDialog dialog = new BottomSheetDialog(this);
-        View root = LayoutInflater.from(this).inflate(R.layout.keystore_generator_bottom_sheet, null);
+        View root = LayoutInflater.from(this).inflate(R.layout.bottomsheet_keystore_generator, null);
         dialog.setContentView(root);
         dialog.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
         dialog.getBehavior().setSkipCollapsed(true);
@@ -354,7 +354,7 @@ public class SigningActivity extends AppCompatActivity {
         keyFields.clear();
 
         BottomSheetDialog bottomSheetDialog = new BottomSheetDialog(this);
-        View bottomSheetView = LayoutInflater.from(this).inflate(R.layout.keystore_import_bottom_sheet, null);
+        View bottomSheetView = LayoutInflater.from(this).inflate(R.layout.bottomsheet_keystore_import, null);
         bottomSheetDialog.setContentView(bottomSheetView);
         bottomSheetDialog.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
         bottomSheetDialog.getBehavior().setSkipCollapsed(true);
@@ -532,7 +532,7 @@ public class SigningActivity extends AppCompatActivity {
 
     private void showSchemesBottomSheet() {
         BottomSheetDialog dialog = new BottomSheetDialog(this);
-        View view = LayoutInflater.from(this).inflate(R.layout.sign_schemes_sheet, null);
+        View view = LayoutInflater.from(this).inflate(R.layout.bottomsheet_sign_schemes, null);
         dialog.setContentView(view);
         dialog.getBehavior().setState(BottomSheetBehavior.STATE_EXPANDED);
         dialog.getBehavior().setSkipCollapsed(true);

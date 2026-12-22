@@ -80,7 +80,7 @@
                     app:itemIcon="@drawable/ic_auto_detect" />
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- ABI -->
+            
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -96,7 +96,7 @@
                     app:subtitle="@string/mode_disabled" />
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- DPI -->
+            
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -112,7 +112,7 @@
                     app:subtitle="@string/mode_from_device" />
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- LANGUAGE -->
+            
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -128,7 +128,7 @@
                     app:subtitle="@string/mode_custom" />
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Info card -->
+            
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/infoCard"
                 style="@style/Widget.Card.RoundedMiddle"

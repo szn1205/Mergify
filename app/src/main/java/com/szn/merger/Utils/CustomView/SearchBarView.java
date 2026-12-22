@@ -59,7 +59,7 @@ public class SearchBarView extends FrameLayout {
 
     public SearchBarView(Context context, AttributeSet attrs, int defStyleAttr) {
         super(context, attrs, defStyleAttr);
-        LayoutInflater.from(context).inflate(R.layout.item_search_bar, this, true);
+        LayoutInflater.from(context).inflate(R.layout.customview_search_bar, this, true);
 
         input = findViewById(R.id.searchInput);
         btnClear = findViewById(R.id.btnClear);

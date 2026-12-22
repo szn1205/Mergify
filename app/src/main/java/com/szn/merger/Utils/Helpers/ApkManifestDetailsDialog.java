@@ -83,7 +83,7 @@ public final class ApkManifestDetailsDialog {
             help = "Application metadata from the manifest. Tap to copy, long-press to select.";
         }
 
-        View view = activity.getLayoutInflater().inflate(R.layout.apk_full_details_dialog, null);
+        View view = activity.getLayoutInflater().inflate(R.layout.dialog_apk_full_details, null);
         ((ImageView) view.findViewById(R.id.placeholderIcon)).setImageResource(iconRes);
         ((TextView) view.findViewById(R.id.placeholder)).setText(title);
         ((TextView) view.findViewById(R.id.placeholderCount))
@@ -108,7 +108,7 @@ public final class ApkManifestDetailsDialog {
             @Override
             public RecyclerView.ViewHolder onCreateViewHolder(ViewGroup parent, int type) {
                 View row = activity.getLayoutInflater()
-                        .inflate(R.layout.apk_full_details_text, parent, false);
+                        .inflate(R.layout.item_apk_full_details_row, parent, false);
                 return new RecyclerView.ViewHolder(row) {
                 };
             }

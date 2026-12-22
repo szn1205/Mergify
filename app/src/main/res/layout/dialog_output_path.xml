@@ -6,8 +6,7 @@
     android:layout_height="wrap_content"
     android:orientation="vertical"
     android:paddingVertical="16dp"
-    android:paddingHorizontal="20dp"
-    android:background="@drawable/bg_popup">
+    android:paddingHorizontal="20dp">
 
     <TextView
         android:id="@+id/title"

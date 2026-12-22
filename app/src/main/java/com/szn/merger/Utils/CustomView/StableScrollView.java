@@ -71,7 +71,7 @@ public class StableScrollView extends NestedScrollView {
         thumb = new View(getContext());
 
         Drawable drawable = getResources().getDrawable(
-                R.drawable.slider_log_card,
+                R.drawable.scrollbar_log_card,
                 getContext().getTheme()
         );
 
@@ -114,13 +114,13 @@ public class StableScrollView extends NestedScrollView {
             layoutListener = null;
         }
 
-        // AMAN: Jangan removeView() langsung di dalam onDetachedFromWindow()
-        // karena mengganggu loop ViewGroup.dispatchDetachedFromWindow() internal Android.
+        
+        
         if (thumb != null) {
             final View thumbToRemove = thumb;
             thumbToRemove.setVisibility(GONE);
 
-            // Lakukan removal aman setelah siklus detach selesai
+            
             post(() -> {
                 if (thumbToRemove.getParent() instanceof ViewGroup) {
                     ((ViewGroup) thumbToRemove.getParent()).removeView(thumbToRemove);

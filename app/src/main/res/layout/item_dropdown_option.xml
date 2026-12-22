@@ -24,7 +24,7 @@
         android:layout_height="18dp"
         android:layout_alignParentEnd="true"
         android:layout_centerVertical="true"
-        android:src="@drawable/check"
+        android:src="@drawable/ic_check"
         android:visibility="gone" />
 
 </RelativeLayout>

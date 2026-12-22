@@ -95,7 +95,7 @@
                 android:alpha="0.08"
                 android:background="?attr/colorOnSurface" />
 
-            <!-- Card: Application -->
+            
             <com.google.android.material.card.MaterialCardView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -148,7 +148,7 @@
                 </LinearLayout>
             </com.google.android.material.card.MaterialCardView>
 
-            <!-- Row: Android | APK Content (2 kolom) -->
+            
             <LinearLayout
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -247,7 +247,7 @@
                 </com.google.android.material.card.MaterialCardView>
             </LinearLayout>
 
-            <!-- Card: Splits -->
+            
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/splitCard"
                 android:layout_width="match_parent"

@@ -14,12 +14,12 @@ public class PrefsManager {
     private static PrefsManager instance;
     private final SharedPreferences prefs;
 
-    // Private constructor to ensure Singleton pattern security
+    
     private PrefsManager(Context context) {
         this.prefs = PreferenceManager.getDefaultSharedPreferences(context.getApplicationContext());
     }
 
-    // Call PrefsManager.getInstance(context) wherever it is needed
+    
     public static synchronized PrefsManager getInstance(Context context) {
         if (instance == null) {
             instance = new PrefsManager(context);
@@ -27,7 +27,7 @@ public class PrefsManager {
         return instance;
     }
 
-    // ==================== STORAGE OPERATIONS (WRITE) ====================
+    
 
     public void saveString(String key, String value) {
         prefs.edit().putString(key, value).commit();
@@ -41,7 +41,7 @@ public class PrefsManager {
         prefs.edit().putBoolean(key, value).commit();
     }
 
-    // ==================== RETRIEVAL OPERATIONS (READ) ====================
+    
 
     public String getString(String key, String defaultValue) {
         return prefs.getString(key, defaultValue);
@@ -86,12 +86,12 @@ public class PrefsManager {
         }
     }
 
-    // Removes a specific key
+    
     public void remove(String key) {
         prefs.edit().remove(key).apply();
     }
 
-    // Clears all preference data (e.g., for a settings reset feature)
+    
     public void clearAll() {
         prefs.edit().clear().apply();
     }

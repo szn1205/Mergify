@@ -5,8 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     android:orientation="vertical"
-    android:padding="16dp"
-    android:background="@drawable/bg_popup">
+    android:padding="16dp">
 
     <TextView
         android:id="@+id/selectSplitsTitle"

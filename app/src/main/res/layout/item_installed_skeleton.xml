@@ -16,7 +16,7 @@
         android:orientation="horizontal"
         android:padding="10dp">
 
-        <!-- APP ICON SKELETON -->
+        
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/skeletonIcon"
             android:layout_width="50dp"
@@ -27,14 +27,14 @@
             app:strokeWidth="0dp"
             app:cardBackgroundColor="?attr/colorSurfaceVariant" />
 
-        <!-- TEXT AREA -->
+        
         <LinearLayout
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:orientation="vertical">
 
-            <!-- APP NAME SKELETON -->
+            
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/skeletonName"
                 android:layout_width="150dp"
@@ -44,7 +44,7 @@
                 app:strokeWidth="0dp"
                 app:cardBackgroundColor="?attr/colorSurfaceVariant" />
 
-            <!-- SIZE SKELETON -->
+            
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/skeletonSize"
                 android:layout_width="90dp"
@@ -57,7 +57,7 @@
 
         </LinearLayout>
 
-        <!-- BUTTON SKELETON -->
+        
         <com.google.android.material.card.MaterialCardView
             android:id="@+id/skeletonSplits"
             android:layout_width="60dp"

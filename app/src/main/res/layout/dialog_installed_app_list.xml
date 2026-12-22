@@ -35,7 +35,7 @@
             android:layout_width="match_parent"
             android:layout_height="380dp">
 
-            <!-- SKELETON LIST -->
+            
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/appsSkeletonListView"
                 android:layout_width="match_parent"
@@ -48,7 +48,7 @@
                 tools:itemCount="5"
                 tools:listitem="@layout/item_installed_skeleton" />
 
-            <!-- REAL LIST -->
+            
             <androidx.recyclerview.widget.RecyclerView
                 android:id="@+id/appsListView"
                 android:layout_width="match_parent"
@@ -58,7 +58,7 @@
                 android:listSelector="@android:color/transparent"
                 android:paddingEnd="8dp"
                 android:scrollbars="vertical"
-                android:scrollbarThumbVertical="@drawable/slider_apps_list"
+                android:scrollbarThumbVertical="@drawable/scrollbar_apps_list"
                 android:scrollbarStyle="outsideOverlay"
                 android:requiresFadingEdge="vertical"
                 android:fadingEdgeLength="35dp"

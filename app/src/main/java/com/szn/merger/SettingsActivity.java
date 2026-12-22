@@ -55,15 +55,15 @@ public class SettingsActivity extends AppCompatActivity {
         sign = findViewById(R.id.Signing);
         process = findViewById(R.id.Process);
 
-        // 1. Inflate both Switch components from XML
+        
         CustomSwitchItem materialYou = findViewById(R.id.MaterialYou);
         CustomSwitchItem pureBlack = findViewById(R.id.PureBlack);
 
-        // 2. Connect both switches to their manager to keep them synchronized and prevent conflicts
+        
         ThemeManager.setupMaterialYouSwitch(this, materialYou);
         ThemeManager.setupPureBlackSwitch(this, pureBlack);
 
-        // THE KEY POINT HERE: All popup logic bound to the card is handled inside this single line
+        
         ThemeManager.setupThemePopup(this, themeCard, currentTheme);
         String[] languages = getResources().getStringArray(R.array.languages);
         currentLang.setText(languages[ThemeManager.getLanguage(this)]);
@@ -78,9 +78,9 @@ public class SettingsActivity extends AppCompatActivity {
     }
 
 
-    // PLACEHOLDER FOR LANGUAGE FEATURE
+    
     private void showLanguageSheet() {
-        View view = getLayoutInflater().inflate(R.layout.lang_sheet, null);
+        View view = getLayoutInflater().inflate(R.layout.bottomsheet_language, null);
         BottomSheetDialog dialog = new BottomSheetDialog(this);
 
         EditText searchLang = view.findViewById(R.id.search_lang);

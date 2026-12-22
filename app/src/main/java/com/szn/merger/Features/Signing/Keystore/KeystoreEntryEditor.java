@@ -20,6 +20,7 @@ import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.datepicker.MaterialDatePicker;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.google.android.material.textfield.TextInputEditText;
 import com.google.android.material.timepicker.MaterialTimePicker;
 import com.google.android.material.timepicker.TimeFormat;
@@ -666,14 +667,10 @@ public final class KeystoreEntryEditor {
         final Calendar start = (Calendar) e.customStart.clone();
         final Calendar expiry = (Calendar) e.customExpiry.clone();
 
-        View dialogView = activity.getLayoutInflater().inflate(R.layout.validity_dialog, null);
-        AlertDialog dialog = new AlertDialog.Builder(activity).setView(dialogView).create();
-        if (dialog.getWindow() != null) {
-            dialog.getWindow().setBackgroundDrawable(
-                    new android.graphics.drawable.InsetDrawable(
-                            new android.graphics.drawable.ColorDrawable(android.graphics.Color.TRANSPARENT),
-                            (int) (24 * activity.getResources().getDisplayMetrics().density)));
-        }
+        View dialogView = activity.getLayoutInflater().inflate(R.layout.dialog_validity, null);
+        AlertDialog dialog = new MaterialAlertDialogBuilder(activity)
+                .setView(dialogView)
+                .create();
 
         MaterialCardView startDateCard = dialogView.findViewById(R.id.startDateCard);
         MaterialCardView startTimeCard = dialogView.findViewById(R.id.startTimeCard);

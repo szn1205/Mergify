@@ -31,6 +31,7 @@ import android.widget.TextView;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.core.content.FileProvider;
 import androidx.core.widget.NestedScrollView;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -248,7 +249,7 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
 
     private void showInstalledAppsDialog() {
         View view = getLayoutInflater().inflate(
-                R.layout.installed_app_list_dialog,
+                R.layout.dialog_installed_app_list,
                 null
         );
 
@@ -358,7 +359,7 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
 
     private void showMergeDetails() {
         BottomSheetDialog dialog = new BottomSheetDialog(this);
-        View view = getLayoutInflater().inflate(R.layout.apk_details_bottom_sheet, null);
+        View view = getLayoutInflater().inflate(R.layout.bottomsheet_apk_details, null);
         StringBuilder all = new StringBuilder();
 
         bind(view, all, R.id.cardAppName, ApkInfo.getAppName(this));
@@ -641,7 +642,7 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
                 if (token != pathCheckToken || isFinishing()) return;
                 if (ok) {
                     setInputState(INPUT_VALID);
-                    showInfo(false, androidx.core.content.ContextCompat.getDrawable(this, R.drawable.ic_check),
+                    showInfo(false, ContextCompat.getDrawable(this, R.drawable.ic_rounded_check),
                             true, false, "Path valid", metaOf(splits, size));
                 } else {
                     setInputState(INPUT_INVALID);
@@ -724,7 +725,7 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
         setPathText(fileName);
         setInputState(INPUT_VALID);
 
-        showInfo(false, androidx.core.content.ContextCompat.getDrawable(this, R.drawable.ic_check),
+        showInfo(false, ContextCompat.getDrawable(this, R.drawable.ic_rounded_check),
                 true, false, fileName, metaOf(splitsCount, file.length()));
 
         Utils.toast(this, getString(R.string.selected_file, fileName));

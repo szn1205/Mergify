@@ -25,14 +25,14 @@ public class ApkInfo {
     private static File OUTPUT;
     private static Context CONTEXT;
 
-    // === FILE APP STATE ===
+    
     public static PackageInfo INFO;
     private static ApkVerifier.Result SIGNATURE_INFO;
 
-    // === INSTALLED APP STATE ===
+    
     private static PackageInfo INSTALLED_INFO;
 
-    // === INITIALIZATION ===
+    
 
     public static void init(Context context) {
         OUTPUT = MergeTaskManager.finalOutput;
@@ -57,13 +57,13 @@ public class ApkInfo {
         }
     }
 
-    // === STRING RESOURCES ===
+    
 
     private static String getString(int resId) {
         return CONTEXT.getString(resId);
     }
 
-    // === MERGE PROCESS INFO ===
+    
     public static String getABI() {
         return Merger.ABI;
     }
@@ -92,7 +92,7 @@ public class ApkInfo {
         return String.valueOf(Merger.compressionLevel);
     }
 
-    // === APK FILE INFO ===
+    
 
     public static String getAppName(Context context) {
         return INFO.applicationInfo.loadLabel(context.getPackageManager()).toString();
@@ -130,7 +130,7 @@ public class ApkInfo {
         return String.valueOf(INFO.applicationInfo.targetSdkVersion);
     }
 
-    // === MANIFEST COMPONENTS ===
+    
 
     public static String getPermissionCount() {
         return String.valueOf(INFO.requestedPermissions == null ? 0 : INFO.requestedPermissions.length);
@@ -202,7 +202,7 @@ public class ApkInfo {
         return out.toArray(new String[0]);
     }
 
-    // === SIGNATURE INFO ===
+    
 
     public static String getSigned() {
         return SIGNATURE_INFO != null && SIGNATURE_INFO.isVerified() ? getString(R.string.yes) : getString(R.string.no);
@@ -244,7 +244,7 @@ public class ApkInfo {
 
             for (byte b : digest) {
                 if (result.length() > 0) result.append(":");
-                result.append(String.format("%02X", b)); //NON-NLS
+                result.append(String.format("%02X", b)); 
             }
 
             return result.toString();
@@ -254,15 +254,15 @@ public class ApkInfo {
     }
 
     public static String getCertificateSHA256() {
-        return getCertificateDigest("SHA-256"); //NON-NLS
+        return getCertificateDigest("SHA-256"); 
     }
 
     public static String getCertificateSHA1() {
-        return getCertificateDigest("SHA-1"); //NON-NLS
+        return getCertificateDigest("SHA-1"); 
     }
 
     public static String getCertificateMD5() {
-        return getCertificateDigest("MD5"); //NON-NLS
+        return getCertificateDigest("MD5"); 
     }
 
     public static String getCertificateSubject() {
@@ -293,7 +293,7 @@ public class ApkInfo {
         return cert.getNotAfter().toString();
     }
 
-    // === APPLICATION FLAGS ===
+    
 
     public static String getSystemApp() {
         return (INFO.applicationInfo.flags & ApplicationInfo.FLAG_SYSTEM) != 0 ? getString(R.string.yes) : getString(R.string.no);
@@ -327,7 +327,7 @@ public class ApkInfo {
         return (INFO.applicationInfo.flags & ApplicationInfo.FLAG_HAS_CODE) != 0 ? getString(R.string.yes) : getString(R.string.no);
     }
 
-    // === INSTALLED APK INFO ===
+    
 
     public static boolean isInstalled() {
         return INSTALLED_INFO != null;

@@ -19,7 +19,7 @@ public class AutoInstallActivity extends AppCompatActivity {
         ThemeManager.applyTheme(this);
         ThemeManager.applyLanguage(this);
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.auto_install_layout);
+        setContentView(R.layout.activity_auto_install);
         initView();
         setupListener();
         loadState();
