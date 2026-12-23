@@ -19,7 +19,7 @@
             android:layout_width="24dp"
             android:layout_height="24dp"
             android:background="@null"
-            android:src="@drawable/ic_back"
+            android:src="@drawable/ic_arrow_left"
             app:tint="?attr/colorOnSurface" />
 
         <com.google.android.material.bottomsheet.BottomSheetDragHandleView

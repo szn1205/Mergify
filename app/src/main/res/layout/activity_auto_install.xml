@@ -10,7 +10,7 @@
         android:layout_width="0dp"
         android:layout_height="?attr/actionBarSize"
         android:background="@android:color/transparent"
-        app:navigationIcon="@drawable/ic_back"
+        app:navigationIcon="@drawable/ic_arrow_left"
         app:navigationIconTint="?attr/colorOnSurface"
         app:title="@string/title_auto_install"
         app:titleCentered="true"

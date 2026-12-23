@@ -10,7 +10,7 @@
         android:layout_width="0dp"
         android:layout_height="?attr/actionBarSize"
         android:background="@android:color/transparent"
-        app:navigationIcon="@drawable/ic_back"
+        app:navigationIcon="@drawable/ic_arrow_left"
         app:navigationIconTint="?attr/colorOnSurface"
         app:title="@string/title_signing"
         app:titleCentered="true"
@@ -52,7 +52,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     app:itemTitle="@string/sign_switch"
-                    app:itemIcon="@drawable/ic_sign" />
+                    app:itemIcon="@drawable/ic_security" />
 
             </com.google.android.material.card.MaterialCardView>
 
@@ -89,7 +89,7 @@
                         android:layout_width="24dp"
                         android:layout_height="24dp"
                         app:tint="?attr/colorOnSurface"
-                        android:src="@drawable/ic_sign" />
+                        android:src="@drawable/ic_security" />
 
                     <LinearLayout
                         android:layout_width="0dp"
@@ -117,8 +117,7 @@
                     <ImageView
                         android:layout_width="20dp"
                         android:layout_height="20dp"
-                        android:src="@drawable/ic_back"
-                        android:rotation="180"
+                        android:src="@drawable/ic_arrow_right"
                         app:tint="?attr/colorOnSurfaceVariant"/>
 
                 </LinearLayout>

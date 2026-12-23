@@ -80,8 +80,8 @@ public class FormatNameReorderAdapter extends RecyclerView.Adapter<FormatNameReo
         all.add(new Item("Package Name", context.getString(R.string.package_name), R.drawable.ic_android, ProcessingManager.isAppendPackageNameEnabled(context)));
         all.add(new Item("Version Name", context.getString(R.string.version_name), R.drawable.ic_label, ProcessingManager.isAppendVersionNameEnabled(context)));
         all.add(new Item("Version Code", context.getString(R.string.version_code), R.drawable.ic_number, ProcessingManager.isAppendVersionCodeEnabled(context)));
-        all.add(new Item("ABI", context.getString(R.string.abi), R.drawable.ic_memory, ProcessingManager.isAppendABIEnabled(context)));
-        all.add(new Item("DPI", context.getString(R.string.dpi), R.drawable.ic_display, ProcessingManager.isAppendDPIEnabled(context)));
+        all.add(new Item("ABI", context.getString(R.string.abi), R.drawable.ic_cpu, ProcessingManager.isAppendABIEnabled(context)));
+        all.add(new Item("DPI", context.getString(R.string.dpi), R.drawable.ic_dpi, ProcessingManager.isAppendDPIEnabled(context)));
         all.add(new Item("Language", context.getString(R.string.language), R.drawable.ic_language, ProcessingManager.isAppendLanguageEnabled(context)));
         all.add(new Item("Signing Status", context.getString(R.string.signing_status), R.drawable.ic_verified, ProcessingManager.isAppendSigningStatusEnabled(context)));
         all.add(new Item("Signing Schemes", context.getString(R.string.signing_schemes), R.drawable.ic_security, ProcessingManager.isAppendSigningSchemesEnabled(context)));

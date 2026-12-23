@@ -25,8 +25,7 @@
     <ImageView
         android:layout_width="18dp"
         android:layout_height="18dp"
-        android:src="@drawable/ic_back"
-        android:rotation="180"
+        android:src="@drawable/ic_arrow_right"
         app:tint="?attr/colorOnSurface"
         tools:ignore="ContentDescription" />
 
