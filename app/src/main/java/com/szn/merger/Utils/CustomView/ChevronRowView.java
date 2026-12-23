@@ -22,5 +22,6 @@ public class ChevronRowView extends MaterialCardView {
         icon.setImageDrawable(a.getDrawable(R.styleable.ChevronRowView_rowIcon));
         title.setText(a.getString(R.styleable.ChevronRowView_rowTitle));
         subtitle.setText(a.getString(R.styleable.ChevronRowView_rowSubtitle));
+        a.recycle();
     }
 }
