@@ -1,6 +1,7 @@
 package com.szn.merger.Utils.CustomView;
 
 import android.content.Context;
+import android.content.res.TypedArray;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
 import android.text.Editable;
@@ -28,10 +29,10 @@ public class SearchBarView extends FrameLayout {
     public interface OnSortChangedListener {
         void onSortChanged(int index);
     }
-
     private final EditText input;
     private final ImageButton btnClear;
     private final ImageButton btnSort;
+    private final ImageView searchIcon;
     private PopupWindow popupWindow;
     private String[] sortOptions;
     private int sortIndex;
@@ -61,6 +62,7 @@ public class SearchBarView extends FrameLayout {
         super(context, attrs, defStyleAttr);
         LayoutInflater.from(context).inflate(R.layout.customview_search_bar, this, true);
 
+        searchIcon = findViewById(R.id.searchIcon);
         input = findViewById(R.id.searchInput);
         btnClear = findViewById(R.id.btnClear);
         btnSort = findViewById(R.id.btnSort);
@@ -68,7 +70,13 @@ public class SearchBarView extends FrameLayout {
         btnSort.setBackground(circleRipple());
         btnClear.setOnClickListener(v -> input.setText(""));
         btnSort.setOnClickListener(v -> showSortPopup());
-
+        boolean showSearchIcon = false;
+        if (attrs != null) {
+            TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.SearchBarView, defStyleAttr, 0);
+            showSearchIcon = a.getBoolean(R.styleable.SearchBarView_showSearchIcon, false);
+            a.recycle();
+        }
+        setSearchIconVisible(showSearchIcon);
         input.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
@@ -92,7 +100,10 @@ public class SearchBarView extends FrameLayout {
     public void setHint(CharSequence hint) {
         input.setHint(hint);
     }
-
+    public void setSearchIconVisible(boolean show) {
+        searchIcon.setVisibility(show ? VISIBLE : GONE);
+        input.setPaddingRelative(dp(show ? 4 : 16), input.getPaddingTop(), input.getPaddingEnd(), input.getPaddingBottom());
+    }
     public void setSortOptions(String[] options, int selectedIndex, OnSortChangedListener listener) {
         this.sortOptions = options;
         this.sortIndex = selectedIndex;
