@@ -31,5 +31,6 @@
 
     <declare-styleable name="SearchBarView">
         <attr name="showSearchIcon" format="boolean" />
+        <attr name="searchHint" format="string" />
     </declare-styleable>
 </resources>

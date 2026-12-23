@@ -1,9 +1,14 @@
 package com.szn.merger.Utils.CustomView;
 
 import android.content.Context;
+import android.content.res.ColorStateList;
 import android.content.res.TypedArray;
 import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.Drawable;
+import android.graphics.drawable.RippleDrawable;
+import android.graphics.drawable.ShapeDrawable;
+import android.graphics.drawable.shapes.OvalShape;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.util.AttributeSet;
@@ -13,7 +18,6 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.view.inputmethod.InputMethodManager;
 import android.widget.EditText;
-import android.widget.FrameLayout;
 import android.widget.ImageButton;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
@@ -24,7 +28,7 @@ import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.color.MaterialColors;
 import com.szn.merger.R;
 
-public class SearchBarView extends FrameLayout {
+public class SearchBarView extends MaterialCardView {
 
     public interface OnSortChangedListener {
         void onSortChanged(int index);
@@ -38,45 +42,33 @@ public class SearchBarView extends FrameLayout {
     private int sortIndex;
     private OnSortChangedListener sortListener;
     private boolean clearShown = false;
-
-    public SearchBarView(Context context) {
-        this(context, null);
-    }
-
-    public SearchBarView(Context context, AttributeSet attrs) {
-        this(context, attrs, 0);
-    }
-
-    private android.graphics.drawable.Drawable circleRipple() {
-        android.graphics.drawable.ShapeDrawable mask =
-                new android.graphics.drawable.ShapeDrawable(
-                        new android.graphics.drawable.shapes.OvalShape());
+    private Drawable circleRipple() {
+        ShapeDrawable mask = new ShapeDrawable(new OvalShape());
         mask.getPaint().setColor(Color.WHITE);
 
         int color = MaterialColors.getColor(this, android.R.attr.colorControlHighlight);
-        return new android.graphics.drawable.RippleDrawable(
-                android.content.res.ColorStateList.valueOf(color), null, mask);
+        return new RippleDrawable(ColorStateList.valueOf(color), null, mask);
     }
 
-    public SearchBarView(Context context, AttributeSet attrs, int defStyleAttr) {
-        super(context, attrs, defStyleAttr);
+    public SearchBarView(Context context, AttributeSet attrs) {
+        super(context, attrs);
         LayoutInflater.from(context).inflate(R.layout.customview_search_bar, this, true);
 
         searchIcon = findViewById(R.id.searchIcon);
         input = findViewById(R.id.searchInput);
         btnClear = findViewById(R.id.btnClear);
         btnSort = findViewById(R.id.btnSort);
+
         btnClear.setBackground(circleRipple());
         btnSort.setBackground(circleRipple());
         btnClear.setOnClickListener(v -> input.setText(""));
         btnSort.setOnClickListener(v -> showSortPopup());
-        boolean showSearchIcon = false;
-        if (attrs != null) {
-            TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.SearchBarView, defStyleAttr, 0);
-            showSearchIcon = a.getBoolean(R.styleable.SearchBarView_showSearchIcon, false);
-            a.recycle();
-        }
-        setSearchIconVisible(showSearchIcon);
+
+        TypedArray a = context.obtainStyledAttributes(attrs, R.styleable.SearchBarView);
+        setSearchIconVisible(a.getBoolean(R.styleable.SearchBarView_showSearchIcon, false));
+        setHint(a.getString(R.styleable.SearchBarView_searchHint));
+        a.recycle();
+
         input.addTextChangedListener(new TextWatcher() {
             @Override
             public void beforeTextChanged(CharSequence s, int start, int count, int after) {
