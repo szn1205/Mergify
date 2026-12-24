@@ -2,12 +2,13 @@
     <attr name="itemTitle" format="string"/>
     <attr name="itemDesc" format="string"/>
     <attr name="itemIcon" format="reference"/>
+    <attr name="showIconBackground" format="boolean" />
 
     <declare-styleable name="CustomSwitchItem">
         <attr name="itemTitle"/>
         <attr name="itemDesc"/>
         <attr name="itemIcon"/>
-        <attr name="showIconBackground" format="boolean"/>
+        <attr name="showIconBackground"/>
     </declare-styleable>
 
     <declare-styleable name="CustomDropdownItem">
@@ -15,6 +16,7 @@
         <attr name="subtitle" format="string" />
         <attr name="icon" format="reference" />
         <attr name="editableTitle" format="boolean" />
+        <attr name="showIconBackground" />
     </declare-styleable>
 
     <declare-styleable name="InfoCard">

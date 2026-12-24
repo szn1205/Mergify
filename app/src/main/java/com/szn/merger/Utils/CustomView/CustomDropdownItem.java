@@ -4,7 +4,6 @@ import android.content.Context;
 import android.content.res.TypedArray;
 import android.graphics.Color;
 import android.graphics.Rect;
-import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.util.AttributeSet;
 import android.view.Gravity;
@@ -26,6 +25,7 @@ import com.szn.merger.R;
 
 public class CustomDropdownItem extends LinearLayout {
     private ImageView icon;
+    private MaterialCardView iconCard;
     private View rootView;
     private ImageView arrow;
     private LinearLayout textContainer;
@@ -75,6 +75,7 @@ public class CustomDropdownItem extends LinearLayout {
 
         rootView = findViewById(R.id.root);
         icon = findViewById(R.id.img_icon);
+        iconCard = findViewById(R.id.iconCard);
         arrow = findViewById(R.id.img_arrow);
         textContainer = findViewById(R.id.text_container);
 
@@ -95,9 +96,9 @@ public class CustomDropdownItem extends LinearLayout {
             } else {
                 subtitle.setText(subtitleText);
                 subtitle.setVisibility(VISIBLE);
-                title.setTypeface(title.getTypeface(), Typeface.BOLD);
             }
-
+            if (!a.getBoolean(R.styleable.CustomDropdownItem_showIconBackground, true))
+                iconCard.setCardBackgroundColor(Color.TRANSPARENT);
             updateIcon(iconResId);
             if (a.getBoolean(R.styleable.CustomDropdownItem_editableTitle, false))
                 makeEditable(title);
@@ -119,15 +120,16 @@ public class CustomDropdownItem extends LinearLayout {
             rootView.setForeground(null);
         }
     }
+
     private void updateIcon(int iconResId) {
         LinearLayout.LayoutParams params = (LinearLayout.LayoutParams) textContainer.getLayoutParams();
 
         if (iconResId != 0) {
             icon.setImageResource(iconResId);
-            icon.setVisibility(VISIBLE);
+            iconCard.setVisibility(VISIBLE);
             params.setMarginStart(dpToPx(16));
         } else {
-            icon.setVisibility(GONE);
+            iconCard.setVisibility(GONE);
             params.setMarginStart(0);
         }
 
