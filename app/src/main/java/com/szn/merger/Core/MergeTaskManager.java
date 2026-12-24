@@ -18,7 +18,7 @@ import android.widget.TextView;
 import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.reandroid.apkeditor.merge.MergerOptions;
 import com.szn.merger.Core.REAndroid.Merger;
-import com.szn.merger.Features.AutoInstall.AutoInstallManager;
+import com.szn.merger.Features.DeviceInstall.DeviceInstallManager;
 import com.szn.merger.Utils.CustomView.StableScrollView;
 import com.szn.merger.Features.Processing.ProcessingManager;
 import com.szn.merger.Utils.Helpers.Utils;
@@ -460,7 +460,7 @@ public class MergeTaskManager {
                     scrollCard.postDelayed(() -> {
                         Utils.toast(activity, "Success: " + outputName);
 
-                        AutoInstallManager.setupCall(activity, finalOutput, packageName);
+                        DeviceInstallManager.setupCall(activity, finalOutput, packageName);
 
                         if (listener != null)
                             listener.onMergeCompleted();

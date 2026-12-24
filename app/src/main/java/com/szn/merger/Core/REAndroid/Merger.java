@@ -38,7 +38,7 @@ import com.reandroid.arsc.value.Entry;
 import com.reandroid.arsc.value.ResValue;
 import com.reandroid.arsc.value.ValueType;
 import com.reandroid.utils.HexUtil;
-import com.szn.merger.Features.AutoDevice.AutoDeviceManager;
+import com.szn.merger.Features.DeviceInstall.DeviceInstallManager;
 import com.szn.merger.Features.Processing.ProcessingManager;
 import com.szn.merger.Features.Signing.SigningManager;
 
@@ -456,11 +456,11 @@ public class Merger extends CommandExecutor<MergerOptions> {
             allEntries.add(iterator.next().getName().toLowerCase());
         }
 
-        AutoDeviceManager.prepare((Activity) mContext, allEntries);
+        DeviceInstallManager.prepare((Activity) mContext, allEntries);
 
         // replace the call to custom one
         Predicate<ArchiveEntry> filter =
-                entry -> AutoDeviceManager.shouldExtract(
+                entry -> DeviceInstallManager.shouldExtract(
                         mContext,
                         entry.getName(),
                         allEntries

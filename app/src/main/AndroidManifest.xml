@@ -37,8 +37,7 @@
                 android:resource="@xml/file_paths" />
         </provider>
 
-        <activity android:name=".Features.AutoDevice.AutoDeviceActivity"/>
-        <activity android:name=".Features.AutoInstall.AutoInstallActivity"/>
+        <activity android:name=".Features.DeviceInstall.DeviceInstallActivity"/>
         <activity android:name=".Features.Signing.SigningActivity"/>
         <activity android:name=".Features.Processing.ProcessingActivity"/>
         <activity android:name=".SettingsActivity"/>

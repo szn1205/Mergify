@@ -1,0 +1,216 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="0dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/title_auto_detect"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="?attr/colorPrimary" />
+
+        <ImageButton
+            android:id="@+id/btnInfoDetect"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_info"
+            android:scaleType="center"
+            android:contentDescription="@string/title_auto_detect"
+            app:tint="?attr/colorOnSurfaceVariant" />
+    </LinearLayout>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.Card.RoundedMiddle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="0dp"
+        app:cardBackgroundColor="?attr/colorSurfaceContainer"
+        app:cardCornerRadius="16dp">
+
+        <com.szn.merger.Utils.CustomView.CustomSwitchItem
+            android:id="@+id/AutoDetect"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:itemTitle="@string/title_auto_detect"
+            app:itemIcon="@drawable/ic_device_check" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.Card.RoundedMiddle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        app:cardBackgroundColor="?attr/colorSurfaceContainer"
+        app:cardCornerRadius="16dp">
+
+        <com.szn.merger.Utils.CustomView.CustomSwitchItem
+            android:id="@+id/AutoConfig"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:itemTitle="@string/title_auto_config"
+            app:itemIcon="@drawable/ic_auto" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.Card.RoundedMiddle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        app:cardBackgroundColor="?attr/colorSurfaceContainer"
+        app:cardCornerRadius="16dp">
+
+        <com.szn.merger.Utils.CustomView.CustomDropdownItem
+            android:id="@+id/ABI"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_cpu"
+            app:showIconBackground="false"
+            app:title="@string/label_abi"
+            app:subtitle="@string/mode_disabled" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.Card.RoundedMiddle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        app:cardBackgroundColor="?attr/colorSurfaceContainer"
+        app:cardCornerRadius="16dp">
+
+        <com.szn.merger.Utils.CustomView.CustomDropdownItem
+            android:id="@+id/DPI"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_dpi"
+            app:showIconBackground="false"
+            app:title="@string/label_dpi"
+            app:subtitle="@string/mode_from_device" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.Card.RoundedMiddle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        app:cardBackgroundColor="?attr/colorSurfaceContainer"
+        app:cardCornerRadius="16dp">
+
+        <com.szn.merger.Utils.CustomView.CustomDropdownItem
+            android:id="@+id/LANGUAGE"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:icon="@drawable/ic_language"
+            app:showIconBackground="false"
+            app:title="@string/label_language"
+            app:subtitle="@string/mode_custom" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:id="@+id/infoCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:paddingHorizontal="16dp"
+        android:text="@string/desc_auto_detect"
+        android:textSize="12sp"
+        android:textColor="?attr/colorOnSurfaceVariant" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="16dp">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="@string/title_auto_install"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            android:textColor="?attr/colorPrimary" />
+
+        <ImageButton
+            android:id="@+id/btnInfoInstall"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:src="@drawable/ic_info"
+            android:scaleType="center"
+            android:contentDescription="@string/title_auto_install"
+            app:tint="?attr/colorOnSurfaceVariant" />
+    </LinearLayout>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.Card.RoundedMiddle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="0dp"
+        app:cardBackgroundColor="?attr/colorSurfaceContainer"
+        app:cardCornerRadius="16dp">
+
+        <com.szn.merger.Utils.CustomView.CustomSwitchItem
+            android:id="@+id/enableAutoInstall"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:itemTitle="@string/switch_enable_auto_install"
+            app:itemIcon="@drawable/ic_install" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.Card.RoundedMiddle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        app:cardBackgroundColor="?attr/colorSurfaceContainer"
+        app:cardCornerRadius="16dp">
+
+        <com.szn.merger.Utils.CustomView.CustomSwitchItem
+            android:id="@+id/uninstallApp"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:itemTitle="@string/switch_remove_existing_app"
+            app:itemIcon="@drawable/ic_uninstall" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <com.google.android.material.card.MaterialCardView
+        style="@style/Widget.Card.RoundedMiddle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        app:cardBackgroundColor="?attr/colorSurfaceContainer"
+        app:cardCornerRadius="16dp">
+
+        <com.szn.merger.Utils.CustomView.CustomSwitchItem
+            android:id="@+id/deleteAfter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:itemTitle="@string/switch_delete_output_apk"
+            app:itemIcon="@drawable/ic_delete" />
+    </com.google.android.material.card.MaterialCardView>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:paddingHorizontal="16dp"
+        android:text="@string/desc_auto_install"
+        android:textSize="12sp"
+        android:textColor="?attr/colorOnSurfaceVariant" />
+</LinearLayout>
