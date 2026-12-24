@@ -63,8 +63,8 @@
 
         <ImageView
             android:id="@+id/img_arrow"
-            android:layout_width="24dp"
-            android:layout_height="24dp"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
             android:importantForAccessibility="no"
             android:src="@drawable/ic_arrow_down"
             app:tint="?attr/colorOnSurfaceVariant" />
