@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources xmlns:tools="http://schemas.android.com/tools">>
+<resources xmlns:tools="http://schemas.android.com/tools">
 
-    <style name="AppTheme"
-        parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="AppTheme" parent="Theme.Material3Expressive.DayNight.NoActionBar">
 
         <item name="colorPrimary">@color/md_theme_primary</item>
         <item name="colorOnPrimary">@color/md_theme_onPrimary</item>
@@ -46,19 +45,18 @@
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.App.AlertDialog</item>
     </style>
 
-    <style name="AppTheme.Dynamic" parent="Theme.Material3.DynamicColors.DayNight.NoActionBar">
+    <style name="AppTheme.Dynamic" parent="Theme.Material3Expressive.DynamicColors.DayNight.NoActionBar">
         <item name="bottomSheetDialogTheme">@style/ThemeOverlay.App.BottomSheetDialog</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.App.AlertDialog</item>
     </style>
-    <style name="CustomExpandedTitle"
-        parent="TextAppearance.Material3.TitleLarge">
+    <style name="CustomExpandedTitle" parent="TextAppearance.Material3.TitleLarge.Emphasized">
 
         <item name="android:textSize">34sp</item>
         <item name="android:textStyle">bold</item>
 
     </style>
 
-    <style name="CustomCollapsedTitle"
-        parent="TextAppearance.Material3.TitleMedium">
+    <style name="CustomCollapsedTitle" parent="TextAppearance.Material3.TitleMedium.Emphasized">
 
         <item name="android:textSize">18sp</item>
         <item name="android:textStyle">bold</item>

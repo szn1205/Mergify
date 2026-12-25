@@ -5,7 +5,7 @@ plugins {
 android {
     namespace = "com.szn.merger"
     compileSdk {
-        version = release(34)
+        version = release(35)
     }
 
     defaultConfig {
@@ -42,6 +42,7 @@ dependencies {
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
+    implementation(libs.documentfile)
     implementation("org.bouncycastle:bcprov-jdk18on:1.81")
     implementation("org.bouncycastle:bcpkix-jdk18on:1.81")
 }
