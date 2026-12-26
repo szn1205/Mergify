@@ -11,6 +11,7 @@
         android:layout_marginTop="0dp"
         android:gravity="center_vertical"
         android:orientation="horizontal"
+        android:minHeight="48dp"
         android:paddingStart="16dp">
 
         <TextView
@@ -27,7 +28,6 @@
         style="@style/Widget.Card.RoundedMiddle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="0dp"
         app:cardBackgroundColor="?attr/colorSurfaceContainer"
         app:cardCornerRadius="16dp">
 
