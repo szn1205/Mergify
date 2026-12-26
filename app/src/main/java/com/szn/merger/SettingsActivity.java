@@ -5,24 +5,23 @@ import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.szn.merger.Features.Appearance.AppearanceActivity;
+import com.szn.merger.Features.Appearance.AppearanceManager;
 import com.szn.merger.Features.DeviceInstall.DeviceInstallActivity;
-import com.szn.merger.Utils.Helpers.ThemeManager;
 
 public class SettingsActivity extends AppCompatActivity {
 
-
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        ThemeManager.register(this);
-        ThemeManager.applyTheme(this);
-        ThemeManager.applyLanguage(this);
         super.onCreate(savedInstanceState);
+        AppearanceManager.apply(this);
         setContentView(R.layout.activity_settings);
         setupListeners();
     }
 
     private void setupListeners() {
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+        findViewById(R.id.rowAppearance).setOnClickListener(v -> startActivity(new Intent(this, AppearanceActivity.class)));
         findViewById(R.id.rowDevice).setOnClickListener(v -> startActivity(new Intent(this, DeviceInstallActivity.class)));
     }
 }

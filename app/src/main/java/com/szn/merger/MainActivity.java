@@ -55,7 +55,7 @@ import com.szn.merger.Utils.CustomView.SearchBarView;
 import com.szn.merger.Utils.CustomView.StableScrollView;
 import com.szn.merger.Utils.Helpers.ApkInfo;
 import com.szn.merger.Utils.Helpers.ApkManifestDetailsDialog;
-import com.szn.merger.Utils.Helpers.ThemeManager;
+import com.szn.merger.Features.Appearance.AppearanceManager;
 import com.szn.merger.Utils.Helpers.Utils;
 
 import java.io.File;
@@ -100,9 +100,7 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        ThemeManager.register(this);
-        ThemeManager.applyTheme(this);
-        ThemeManager.applyLanguage(this);
+        AppearanceManager.apply(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_main);
 
@@ -534,9 +532,9 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
         }
 
         int colorError = com.google.android.material.color.MaterialColors.getColor(
-                inputInfoRow, com.google.android.material.R.attr.colorError);
+                inputInfoRow, androidx.appcompat.R.attr.colorError);
         int colorPrimary = com.google.android.material.color.MaterialColors.getColor(
-                inputInfoRow, com.google.android.material.R.attr.colorPrimary);
+                inputInfoRow, androidx.appcompat.R.attr.colorPrimary);
         int colorText = com.google.android.material.color.MaterialColors.getColor(
                 inputInfoRow, com.google.android.material.R.attr.colorOnSurface);
 

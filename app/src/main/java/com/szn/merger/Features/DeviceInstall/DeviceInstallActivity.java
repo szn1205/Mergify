@@ -5,8 +5,8 @@ import android.os.Bundle;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.google.android.material.appbar.MaterialToolbar;
+import com.szn.merger.Features.Appearance.AppearanceManager;
 import com.szn.merger.R;
-import com.szn.merger.Utils.Helpers.ThemeManager;
 
 public class DeviceInstallActivity extends AppCompatActivity {
 
@@ -14,9 +14,7 @@ public class DeviceInstallActivity extends AppCompatActivity {
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        ThemeManager.register(this);
-        ThemeManager.applyTheme(this);
-        ThemeManager.applyLanguage(this);
+        AppearanceManager.apply(this);
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_auto);
 
