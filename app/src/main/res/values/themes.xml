@@ -45,6 +45,20 @@
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.App.AlertDialog</item>
     </style>
 
+    <style name="ThemeOverlay.App.Neutral" parent="">
+        <item name="android:colorBackground">@color/neutral_bg</item>
+        <item name="colorSurface">@color/neutral_bg</item>
+        <item name="colorSurfaceContainerLow">@color/neutral_low</item>
+        <item name="colorSurfaceContainer">@color/neutral_mid</item>
+        <item name="colorSurfaceContainerHigh">@color/neutral_high</item>
+        <item name="colorSurfaceContainerHighest">@color/neutral_highest</item>
+        <item name="colorSurfaceVariant">@color/neutral_highest</item>
+    </style>
+
+    <style name="ThemeOverlay.App.Black" parent="">
+        <item name="android:colorBackground">@android:color/black</item>
+        <item name="colorSurface">@android:color/black</item>
+    </style>
     <style name="AppTheme.Dynamic" parent="Theme.Material3Expressive.DynamicColors.DayNight.NoActionBar">
         <item name="bottomSheetDialogTheme">@style/ThemeOverlay.App.BottomSheetDialog</item>
         <item name="materialAlertDialogTheme">@style/ThemeOverlay.App.AlertDialog</item>

@@ -142,4 +142,9 @@
     <color name="md_theme_surfaceContainer_highContrast">#E6E0E9</color>
     <color name="md_theme_surfaceContainerHigh_highContrast">#D8D2DA</color>
     <color name="md_theme_surfaceContainerHighest_highContrast">#CAC5CC</color>
+    <color name="neutral_bg">#FAFAFA</color>
+    <color name="neutral_low">#F4F4F4</color>
+    <color name="neutral_mid">#EEEEEE</color>
+    <color name="neutral_high">#E8E8E8</color>
+    <color name="neutral_highest">#E2E2E2</color>
 </resources>
