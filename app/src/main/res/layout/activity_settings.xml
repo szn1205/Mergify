@@ -113,7 +113,10 @@
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
                                 android:layout_marginStart="8dp"
-                                android:text="Check for updates"
+                                android:maxLines="1"
+                                android:text="Check updates"
+                                android:paddingStart="8dp"
+                                android:paddingEnd="8dp"
                                 android:textAllCaps="false"
                                 app:cornerRadius="16dp" />
                         </LinearLayout>
