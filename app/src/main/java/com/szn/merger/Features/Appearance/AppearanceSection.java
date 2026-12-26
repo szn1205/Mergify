@@ -1,21 +1,29 @@
 package com.szn.merger.Features.Appearance;
 
 import android.content.res.ColorStateList;
+import android.text.Editable;
+import android.text.TextWatcher;
 import android.view.View;
+import android.widget.TextView;
 
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
+import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
 import com.szn.merger.R;
+import com.szn.merger.Utils.Adapter.LanguageAdapter;
 import com.szn.merger.Utils.CustomView.CustomDropdownItem;
 import com.szn.merger.Utils.CustomView.CustomSwitchItem;
+import com.szn.merger.Utils.CustomView.SearchBarView;
 
 public class AppearanceSection {
 
     private final AppCompatActivity activity;
     private final View root;
-    private CustomDropdownItem language, theme;
+    private CustomDropdownItem theme;
     private CustomSwitchItem materialYou;
     private View cardAccent, rowAccent;
     private MaterialCardView accentRing, accentDot;
@@ -30,7 +38,6 @@ public class AppearanceSection {
     }
 
     private void initViews() {
-        language = root.findViewById(R.id.dropdownLanguage);
         theme = root.findViewById(R.id.dropdownTheme);
         materialYou = root.findViewById(R.id.switchMaterialYou);
         cardAccent = root.findViewById(R.id.cardAccent);
@@ -78,12 +85,41 @@ public class AppearanceSection {
             if (codes[i].equals(current)) selected = i;
         }
 
-        language.setOptions(names);
-        language.setDefaultOption(names[selected]);
-        language.setOnDismissListener(() -> {
-            int i = language.getSelectedIndex();
-            if (i >= 0 && i < codes.length) AppearanceManager.setLanguage(codes[i]);
+        ((TextView) root.findViewById(R.id.txtLanguage)).setText(names[selected]);
+        root.findViewById(R.id.rowLanguage).setOnClickListener(v -> showLanguageSheet(names, codes));
+    }
+
+    private void showLanguageSheet(String[] names, String[] codes) {
+        BottomSheetDialog dialog = new BottomSheetDialog(activity);
+        dialog.setContentView(R.layout.bottomsheet_language);
+
+        LanguageAdapter adapter = new LanguageAdapter(names, codes,
+                AppearanceManager.getLanguage(), code -> {
+            dialog.dismiss();
+            AppearanceManager.setLanguage(code);
         });
+
+        RecyclerView list = dialog.findViewById(R.id.langRecyclerView);
+        list.setLayoutManager(new LinearLayoutManager(activity));
+        list.setAdapter(adapter);
+
+        SearchBarView searchBar = dialog.findViewById(R.id.searchBar);
+        searchBar.getEditText().addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int a, int b, int c) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int a, int b, int c) {
+                adapter.filter(s.toString());
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+
+        dialog.show();
     }
 
     private void setupTheme() {
