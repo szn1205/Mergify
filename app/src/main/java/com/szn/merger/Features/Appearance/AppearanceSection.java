@@ -138,7 +138,6 @@ public class AppearanceSection {
 
         GridLayout grid = dialog.findViewById(R.id.accentGrid);
         CustomSwitchItem system = dialog.findViewById(R.id.switchSystemColor);
-        dialog.findViewById(R.id.btnInfoAccent).setOnClickListener(v -> showThemeInfo());
 
         boolean useSystem = AppearanceManager.isSystemColorEnabled(activity);
         system.setChecked(useSystem);
@@ -190,7 +189,10 @@ public class AppearanceSection {
     private void showThemeInfo() {
         new MaterialAlertDialogBuilder(activity)
                 .setTitle("Theme")
-                .setMessage("Material You follows your wallpaper colors. Turn it off to choose an accent color. Both need Android 12 or newer.")
+                .setMessage("Accent color: used for buttons, switches, and highlights.\n\n"
+                        + "Use system color: takes the accent color from your wallpaper instead of a preset.\n\n"
+                        + "Material You: also tints backgrounds and cards with the accent color. When off, they stay neutral.\n\n"
+                        + "These need Android 12 or newer.")
                 .setPositiveButton(android.R.string.ok, null)
                 .show();
     }
