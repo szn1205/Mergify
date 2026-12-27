@@ -1,0 +1,147 @@
+package com.szn.merger.Utils.Helpers;
+
+import android.content.Context;
+import android.content.Intent;
+import android.content.res.ColorStateList;
+import android.net.Uri;
+import android.view.View;
+import android.widget.TextView;
+
+import androidx.appcompat.app.AlertDialog;
+import androidx.appcompat.app.AppCompatActivity;
+
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.color.MaterialColors;
+import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.google.android.material.shape.MaterialShapeDrawable;
+import com.szn.merger.BuildConfig;
+import com.szn.merger.R;
+import com.szn.merger.Utils.CustomView.DotsSpinnerView;
+
+import org.json.JSONObject;
+
+import java.net.HttpURLConnection;
+import java.net.URL;
+import java.text.DateFormat;
+import java.util.Date;
+import java.util.Scanner;
+
+public class AppSupportManager {
+
+    private static final String REPO = "szn1205/Mergify";
+
+    private final AppCompatActivity activity;
+
+    public AppSupportManager(AppCompatActivity activity) {
+        this.activity = activity;
+    }
+
+    public void setup() {
+        TextView version = activity.findViewById(R.id.txtVersion);
+        version.setText("Version " + BuildConfig.VERSION_NAME + " (" + BuildConfig.VERSION_CODE + ")");
+        showLastChecked();
+        activity.findViewById(R.id.btnCheckUpdate).setOnClickListener(v -> checkUpdate());
+    }
+
+    private void showLastChecked() {
+        long time = activity.getPreferences(Context.MODE_PRIVATE).getLong("lastChecked", 0);
+        TextView text = activity.findViewById(R.id.txtLastChecked);
+        text.setText("Last checked: " + (time == 0 ? "never"
+                : DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(new Date(time))));
+    }
+
+    private void checkUpdate() {
+        MaterialButton button = activity.findViewById(R.id.btnCheckUpdate);
+        DotsSpinnerView spinner = activity.findViewById(R.id.spinnerUpdate);
+
+        button.setEnabled(false);
+        TextView checking = activity.findViewById(R.id.txtChecking);
+        button.setText("");
+        spinner.setDotColor(checking.getCurrentTextColor());
+        spinner.setVisibility(View.VISIBLE);
+        checking.setVisibility(View.VISIBLE);
+
+        new Thread(() -> {
+            String latest = null;
+            String link = null;
+            String notes = "";
+            try {
+                HttpURLConnection conn = (HttpURLConnection) new URL("https://api.github.com/repos/" + REPO + "/releases/latest").openConnection();
+                conn.setConnectTimeout(10000);
+                conn.setReadTimeout(10000);
+                try (Scanner s = new Scanner(conn.getInputStream()).useDelimiter("\\A")) {
+                    JSONObject json = new JSONObject(s.next());
+                    link = json.getString("html_url");
+                    latest = json.getString("tag_name").replaceFirst("^v", "");
+                    notes = json.isNull("body") ? "" : json.getString("body");
+                }
+            } catch (Exception e) {
+                latest = null;
+            }
+
+            String version = latest;
+            String url = link;
+            String changes = notes;
+            activity.runOnUiThread(() -> {
+                if (activity.isFinishing() || activity.isDestroyed()) return;
+                button.setEnabled(true);
+                spinner.setVisibility(View.GONE);
+                checking.setVisibility(View.GONE);
+
+                if (version == null) {
+                    button.setText("Check failed");
+                    return;
+                }
+                activity.getPreferences(Context.MODE_PRIVATE).edit()
+                        .putLong("lastChecked", System.currentTimeMillis()).apply();
+                showLastChecked();
+
+                if (isNewer(version, BuildConfig.VERSION_NAME)) {
+                    button.setText("Update available");
+                    showUpdateDialog(version, url, changes);
+                } else {
+                    button.setText("Up to date");
+                }
+            });
+        }).start();
+    }
+
+    private boolean isNewer(String latest, String current) {
+        String[] a = latest.split("\\.");
+        String[] b = current.split("\\.");
+        for (int i = 0; i < Math.max(a.length, b.length); i++) {
+            int x = i < a.length ? number(a[i]) : 0;
+            int y = i < b.length ? number(b[i]) : 0;
+            if (x != y) return x > y;
+        }
+        return false;
+    }
+
+    private int number(String part) {
+        String digits = part.replaceAll("\\D.*", "");
+        return digits.isEmpty() ? 0 : Integer.parseInt(digits);
+    }
+
+    private void showUpdateDialog(String version, String url, String notes) {
+        String message = BuildConfig.VERSION_NAME + " → " + version;
+        if (!notes.trim().isEmpty()) message += "\n\nWhat's new:\n" + notes.trim();
+
+        MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(activity);
+        builder.setTitle("Update available")
+                .setMessage(message)
+                .setNegativeButton("Cancel", null)
+                .setPositiveButton("Download now", (d, w) ->
+                        activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))));
+
+        float density = activity.getResources().getDisplayMetrics().density;
+        ((MaterialShapeDrawable) builder.getBackground()).setCornerSize(28 * density);
+
+        AlertDialog dialog = builder.create();
+        dialog.show();
+
+        MaterialButton download = (MaterialButton) dialog.getButton(AlertDialog.BUTTON_POSITIVE);
+        download.setCornerRadius((int) (16 * density));
+        download.setBackgroundTintList(ColorStateList.valueOf(MaterialColors.getColor(download, androidx.appcompat.R.attr.colorPrimary)));
+        download.setTextColor(MaterialColors.getColor(download, com.google.android.material.R.attr.colorOnPrimary));
+    }
+}

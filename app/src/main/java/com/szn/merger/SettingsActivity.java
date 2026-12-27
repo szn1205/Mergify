@@ -10,6 +10,7 @@ import com.szn.merger.Features.Appearance.AppearanceManager;
 import com.szn.merger.Features.DeviceInstall.DeviceInstallActivity;
 import com.szn.merger.Features.Processing.ProcessingActivity;
 import com.szn.merger.Features.Signing.SigningActivity;
+import com.szn.merger.Utils.Helpers.AppSupportManager;
 
 public class SettingsActivity extends AppCompatActivity {
 
@@ -19,6 +20,7 @@ public class SettingsActivity extends AppCompatActivity {
         AppearanceManager.apply(this);
         setContentView(R.layout.activity_settings);
         setupListeners();
+        new AppSupportManager(this).setup();
     }
 
     private void setupListeners() {

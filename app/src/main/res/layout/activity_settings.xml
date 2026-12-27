@@ -20,6 +20,7 @@
             android:paddingHorizontal="16dp"
             android:paddingBottom="96dp">
 
+            <!-- Ganti seluruh blok MaterialCardView @+id/cardApp pake ini -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardApp"
                 android:layout_width="match_parent"
@@ -66,34 +67,26 @@
 
                         <TextView
                             android:id="@+id/txtVersion"
+                            android:text="Version 3.0.0"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="sans-serif-medium"
-                            android:text="Version 1.0.0 (1836)"
                             android:textColor="?attr/colorOnPrimary"
-                            android:textSize="20sp" />
+                            android:textSize="26sp" />
 
                         <TextView
                             android:id="@+id/txtLastChecked"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
+                            android:fontFamily="sans-serif-medium"
                             android:text="Last checked: never"
                             android:textColor="?attr/colorOnPrimary"
-                            android:textSize="13sp" />
-
-                        <TextView
-                            android:id="@+id/txtUpdateStatus"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="Tap below to look for updates"
-                            android:textColor="?attr/colorOnPrimary"
-                            android:textSize="13sp"
-                            android:visibility="gone" />
+                            android:textSize="15sp" />
 
                         <LinearLayout
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
-                            android:layout_marginTop="32dp"
+                            android:layout_marginTop="16dp"
                             android:orientation="horizontal">
 
                             <com.google.android.material.button.MaterialButton
@@ -107,20 +100,51 @@
                                 app:cornerRadius="16dp"
                                 app:strokeColor="?attr/colorOnPrimary" />
 
-                            <com.google.android.material.button.MaterialButton
-                                android:id="@+id/btnCheckUpdate"
+                            <FrameLayout
                                 android:layout_width="0dp"
                                 android:layout_height="wrap_content"
                                 android:layout_weight="1"
-                                android:layout_marginStart="8dp"
-                                android:maxLines="1"
-                                android:paddingStart="8dp"
-                                android:paddingEnd="8dp"
-                                android:text="Check updates"
-                                android:textAllCaps="false"
-                                android:textColor="?attr/colorPrimary"
-                                app:backgroundTint="?attr/colorOnPrimary"
-                                app:cornerRadius="16dp" />
+                                android:layout_gravity="center_horizontal"
+                                android:layout_marginStart="8dp">
+
+                                <com.google.android.material.button.MaterialButton
+                                    android:id="@+id/btnCheckUpdate"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:maxLines="1"
+                                    android:paddingStart="8dp"
+                                    android:paddingEnd="8dp"
+                                    android:text="Check updates"
+                                    android:textAllCaps="false"
+                                    android:textColor="?attr/colorPrimary"
+                                    app:backgroundTint="?attr/colorOnPrimary"
+                                    app:cornerRadius="16dp" />
+
+                                <LinearLayout
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:layout_gravity="center"
+                                    android:elevation="8dp"
+                                    android:gravity="center_vertical"
+                                    android:orientation="horizontal">
+
+                                    <com.szn.merger.Utils.CustomView.DotsSpinnerView
+                                        android:id="@+id/spinnerUpdate"
+                                        android:layout_width="18dp"
+                                        android:layout_height="18dp"
+                                        android:layout_marginEnd="8dp"
+                                        android:visibility="gone" />
+
+                                    <TextView
+                                        android:id="@+id/txtChecking"
+                                        android:layout_width="wrap_content"
+                                        android:layout_height="wrap_content"
+                                        android:fontFamily="sans-serif-medium"
+                                        android:text="Checking..."
+                                        android:textColor="?attr/colorPrimary"
+                                        android:textSize="14sp"
+                                        android:visibility="gone" />
+                                </LinearLayout>                            </FrameLayout>
                         </LinearLayout>
                     </LinearLayout>
                 </FrameLayout>
