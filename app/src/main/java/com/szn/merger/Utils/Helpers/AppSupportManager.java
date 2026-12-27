@@ -1,15 +1,18 @@
 package com.szn.merger.Utils.Helpers;
 
+import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.net.Uri;
 import android.view.View;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 
+import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.color.MaterialColors;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
@@ -28,8 +31,9 @@ import java.util.Scanner;
 
 public class AppSupportManager {
 
-    private static final String REPO = "szn1205/Mergify";
-
+    private static final String PROFILE = "https://github.com/szn1205";
+    private static final String REPO = PROFILE + "/Mergify";
+    private static final String LATEST_API = "https://api.github.com/repos/szn1205/Mergify/releases/latest";
     private final AppCompatActivity activity;
 
     public AppSupportManager(AppCompatActivity activity) {
@@ -66,7 +70,7 @@ public class AppSupportManager {
             String link = null;
             String notes = "";
             try {
-                HttpURLConnection conn = (HttpURLConnection) new URL("https://api.github.com/repos/" + REPO + "/releases/latest").openConnection();
+                HttpURLConnection conn = (HttpURLConnection) new URL(LATEST_API).openConnection();
                 conn.setConnectTimeout(10000);
                 conn.setReadTimeout(10000);
                 try (Scanner s = new Scanner(conn.getInputStream()).useDelimiter("\\A")) {
@@ -143,5 +147,25 @@ public class AppSupportManager {
         download.setCornerRadius((int) (16 * density));
         download.setBackgroundTintList(ColorStateList.valueOf(MaterialColors.getColor(download, androidx.appcompat.R.attr.colorPrimary)));
         download.setTextColor(MaterialColors.getColor(download, com.google.android.material.R.attr.colorOnPrimary));
+    }
+
+    public void setupAbout() {
+        MaterialToolbar toolbar = activity.findViewById(R.id.toolbar);
+        toolbar.setNavigationOnClickListener(v -> activity.finish());
+
+        TextView version = activity.findViewById(R.id.txtAboutVersion);
+        version.setText("Version " + BuildConfig.VERSION_NAME + " (" + BuildConfig.VERSION_CODE + ")");
+
+        activity.findViewById(R.id.rowDeveloper).setOnClickListener(v -> open(PROFILE));
+        activity.findViewById(R.id.rowSource).setOnClickListener(v -> open(REPO));
+        activity.findViewById(R.id.rowLicense).setOnClickListener(v -> open(REPO + "/blob/master/LICENSE"));
+    }
+
+    private void open(String url) {
+        try {
+            activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
+        } catch (ActivityNotFoundException e) {
+            Toast.makeText(activity, "No browser found", Toast.LENGTH_SHORT).show();
+        }
     }
 }

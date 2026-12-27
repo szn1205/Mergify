@@ -25,6 +25,7 @@ public class SettingsActivity extends AppCompatActivity {
 
     private void setupListeners() {
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
+        findViewById(R.id.rowAbout).setOnClickListener(v -> startActivity(new Intent(this, AboutActivity.class)));
         findViewById(R.id.rowAppearance).setOnClickListener(v -> startActivity(new Intent(this, AppearanceActivity.class)));
         findViewById(R.id.rowDevice).setOnClickListener(v -> startActivity(new Intent(this, DeviceInstallActivity.class)));
         findViewById(R.id.rowSigning).setOnClickListener(v -> startActivity(new Intent(this, SigningActivity.class)));
