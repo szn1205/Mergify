@@ -5,6 +5,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.net.Uri;
+import android.os.Build;
 import android.view.View;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -45,6 +46,7 @@ public class AppSupportManager {
         version.setText("Version " + BuildConfig.VERSION_NAME + " (" + BuildConfig.VERSION_CODE + ")");
         showLastChecked();
         activity.findViewById(R.id.btnCheckUpdate).setOnClickListener(v -> checkUpdate());
+        activity.findViewById(R.id.btnInfo).setOnClickListener(v -> reportBug());
     }
 
     private void showLastChecked() {
@@ -167,5 +169,14 @@ public class AppSupportManager {
         } catch (ActivityNotFoundException e) {
             Toast.makeText(activity, "No browser found", Toast.LENGTH_SHORT).show();
         }
+    }
+
+    private void reportBug() {
+        String body = "**What happened?**\n\n\n**Steps to reproduce**\n\n\n---\n"
+                + "App: " + BuildConfig.VERSION_NAME + " (" + BuildConfig.VERSION_CODE + ")\n"
+                + "Android: " + Build.VERSION.RELEASE + " (API " + Build.VERSION.SDK_INT + ")\n"
+                + "Device: " + Build.MANUFACTURER + " " + Build.MODEL;
+
+        open(REPO + "/issues/new?title=" + Uri.encode("[Bug] ") + "&body=" + Uri.encode(body));
     }
 }
