@@ -48,6 +48,7 @@
     </com.google.android.material.card.MaterialCardView>
 
     <com.szn.merger.Utils.CustomView.ChevronRowView
+        android:id="@+id/signSchemes"
         style="@style/Widget.Card.RoundedMiddle"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -94,13 +95,12 @@
             android:id="@+id/btnGenerate"
             style="@style/Widget.Material3Expressive.Button.IconButton.Tonal"
             android:layout_width="0dp"
-            android:layout_height="56dp"
+            android:layout_height="50dp"
             android:layout_marginEnd="2dp"
             android:layout_weight="1"
             app:cornerRadius="16dp"
             android:text="@string/btn_generate"
             android:textSize="16sp"
-            android:fontFamily="sans-serif-medium"
             app:icon="@drawable/ic_add"
             app:iconGravity="textStart"
             app:iconPadding="8dp" />
@@ -108,11 +108,10 @@
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnImport"
             android:layout_width="0dp"
-            android:layout_height="56dp"
+            android:layout_height="50dp"
             android:layout_marginStart="2dp"
             android:layout_weight="1"
             app:cornerRadius="16dp"
-            android:fontFamily="sans-serif-medium"
             android:text="@string/btn_import"
             android:textSize="16sp"
             app:icon="@drawable/ic_download"

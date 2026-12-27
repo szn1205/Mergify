@@ -8,6 +8,7 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.szn.merger.Features.Appearance.AppearanceActivity;
 import com.szn.merger.Features.Appearance.AppearanceManager;
 import com.szn.merger.Features.DeviceInstall.DeviceInstallActivity;
+import com.szn.merger.Features.Signing.SigningActivity;
 
 public class SettingsActivity extends AppCompatActivity {
 
@@ -23,5 +24,6 @@ public class SettingsActivity extends AppCompatActivity {
         findViewById(R.id.btnBack).setOnClickListener(v -> finish());
         findViewById(R.id.rowAppearance).setOnClickListener(v -> startActivity(new Intent(this, AppearanceActivity.class)));
         findViewById(R.id.rowDevice).setOnClickListener(v -> startActivity(new Intent(this, DeviceInstallActivity.class)));
+        findViewById(R.id.rowSigning).setOnClickListener(v -> startActivity(new Intent(this, SigningActivity.class)));
     }
 }
