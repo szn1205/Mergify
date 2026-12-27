@@ -22,6 +22,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.EditText;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.PopupWindow;
 import android.widget.ScrollView;
@@ -39,6 +40,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.button.MaterialButton;
+import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.chip.Chip;
 import com.google.android.material.chip.ChipGroup;
 import com.google.android.material.color.MaterialColors;
@@ -116,6 +118,7 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
         holder.title.setText(item.name);
         holder.fileName.setText(item.fileName);
         holder.radio.setChecked(position == selectedPosition);
+        bindHighlight(holder, position == selectedPosition);
 
         View.OnClickListener select = v -> select(holder.getAdapterPosition());
         holder.itemView.setOnClickListener(select);
@@ -140,6 +143,23 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
         });
     }
 
+    private void bindHighlight(ViewHolder holder, boolean selected) {
+        MaterialCardView card = (MaterialCardView) holder.itemView;
+        MaterialCardView tile = (MaterialCardView) holder.icon.getParent();
+
+        card.setCardBackgroundColor(MaterialColors.getColor(card, selected
+                ? com.google.android.material.R.attr.colorSecondaryContainer
+                : com.google.android.material.R.attr.colorSurfaceContainer));
+        card.setStrokeColor(MaterialColors.getColor(card, androidx.appcompat.R.attr.colorPrimary));
+        card.setStrokeWidth(selected ? dp(2) : 0);
+
+        tile.setCardBackgroundColor(MaterialColors.getColor(card, selected
+                ? androidx.appcompat.R.attr.colorPrimary
+                : com.google.android.material.R.attr.colorSecondaryContainer));
+        holder.icon.setColorFilter(MaterialColors.getColor(card, selected
+                ? com.google.android.material.R.attr.colorOnPrimary
+                : com.google.android.material.R.attr.colorOnSecondaryContainer));
+    }
     @Override
     public int getItemCount() {
         return items.size();
@@ -930,6 +950,7 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
         final TextView fileName;
         final MaterialRadioButton radio;
         final ImageButton more;
+        final ImageView icon;
 
         ViewHolder(@NonNull View itemView) {
             super(itemView);
@@ -937,6 +958,7 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
             fileName = itemView.findViewById(R.id.fileName);
             radio = itemView.findViewById(R.id.radio);
             more = itemView.findViewById(R.id.more);
+            icon = itemView.findViewById(R.id.icon);
         }
     }
 }
