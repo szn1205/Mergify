@@ -26,7 +26,7 @@ public class DotsSpinnerView extends View {
     public DotsSpinnerView(Context context, AttributeSet attrs) {
         super(context, attrs);
         paint.setColor(MaterialColors.getColor(context,
-                com.google.android.material.R.attr.colorPrimary, Color.GRAY));
+                androidx.appcompat.R.attr.colorPrimary, Color.GRAY));
     }
 
     public void setDotColor(int color) {

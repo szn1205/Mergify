@@ -126,7 +126,7 @@ public final class ApkManifestDetailsDialog {
                 badge.setText(label);
                 boolean warn = "Dangerous".equals(label) || "Exported".equals(label);
                 badge.setTextColor(MaterialColors.getColor(badge, warn
-                        ? com.google.android.material.R.attr.colorError
+                        ? androidx.appcompat.R.attr.colorError
                         : com.google.android.material.R.attr.colorOnSurfaceVariant));
 
                 text.setTextIsSelectable(true);
