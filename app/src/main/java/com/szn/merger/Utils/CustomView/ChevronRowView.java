@@ -38,4 +38,9 @@ public class ChevronRowView extends MaterialCardView {
             ImageViewCompat.setImageTintList(icon, ColorStateList.valueOf(tint));
         }
     }
+
+    public void setSubtitle(CharSequence text) {
+        TextView subtitle = findViewById(R.id.subtitle);
+        subtitle.setText(text);
+    }
 }
