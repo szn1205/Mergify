@@ -34,8 +34,6 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
-
-import com.szn.merger.Utils.Helpers.Utils;
 import androidx.core.content.FileProvider;
 import androidx.core.util.Consumer;
 import androidx.recyclerview.widget.RecyclerView;
@@ -56,6 +54,7 @@ import com.szn.merger.Features.Signing.SigningManager;
 import com.szn.merger.R;
 import com.szn.merger.Utils.CustomView.CustomDropdownItem;
 import com.szn.merger.Utils.CustomView.CustomInfoCard;
+import com.szn.merger.Utils.Helpers.Utils;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -301,16 +300,16 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
 
         String[] allFormat = context.getResources().getStringArray(R.array.keystore_types);
         List<String> convertOptions = new ArrayList<>();
-        convertOptions.add("Keep current");
+        convertOptions.add("Keep");
         for (String s : allFormat) if (!s.equalsIgnoreCase(item.type)) convertOptions.add(s);
 
         CustomDropdownItem ddConvert = sheet.findViewById(R.id.rowConvert);
         ddConvert.setOptions(convertOptions.toArray(new String[0]));
-        ddConvert.setDefaultOption("Keep current");
+        ddConvert.setDefaultOption("Keep");
         ddConvert.setOnDismissListener(() -> {
             String picked = ddConvert.getSelectedOption();
             if (picked == null) return;
-            targetType[0] = picked.equals("Keep current") ? null : picked;
+            targetType[0] = picked.equals("Keep") ? null : picked;
             refreshFormat.run();
         });
 
