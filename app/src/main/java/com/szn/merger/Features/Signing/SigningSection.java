@@ -103,7 +103,7 @@ public class SigningSection {
     }
 
     private void setupListeners() {
-        signSwitch.setOnCheckedChangeListener((button, isChecked) -> SigningManager.isSignEnabled(activity));
+        signSwitch.setOnCheckedChangeListener((button, isChecked) -> SigningManager.setSignEnabled(activity, isChecked));
         signSchemes.setOnClickListener(v -> showSchemesBottomSheet());
         root.findViewById(R.id.btnGenerate).setOnClickListener(v -> showGenerateBottomSheet());
         root.findViewById(R.id.btnImport).setOnClickListener(v -> showImportBottomSheet());
