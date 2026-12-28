@@ -26,6 +26,7 @@ import com.google.android.material.timepicker.MaterialTimePicker;
 import com.google.android.material.timepicker.TimeFormat;
 import com.szn.merger.R;
 import com.szn.merger.Utils.CustomView.CustomDropdownItem;
+import com.szn.merger.Utils.Helpers.Utils;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
@@ -203,8 +204,7 @@ public final class KeystoreEntryEditor {
         TextView helper = root.findViewById(R.id.aliasHelper);
         boolean signing = signingState() == cur();
 
-        float density = activity.getResources().getDisplayMetrics().density;
-        box.setStrokeWidth(signing ? Math.round(2 * density) : 0);
+        box.setStrokeWidth(signing ? Utils.dpToPx(activity, 2) : 0);
 
         if (signing) helper.setText("This alias will be used for signing");
         else helper.setText(R.string.alias_helper);
@@ -490,7 +490,7 @@ public final class KeystoreEntryEditor {
 
             final int startScroll = scroll.getScrollY();
             final int targetScroll = topInScroll(advancedHeader, scroll.getChildAt(0))
-                    - (int) (8 * activity.getResources().getDisplayMetrics().density);
+                    - Utils.dpToPx(activity, 8);
 
             ValueAnimator animator = ValueAnimator.ofInt(from, to);
             animator.setDuration(250);
@@ -561,7 +561,7 @@ public final class KeystoreEntryEditor {
     }
 
     private void styleChip(MaterialCardView card, TextView text, boolean selected) {
-        card.setStrokeWidth(selected ? (int) (activity.getResources().getDisplayMetrics().density + 0.5f) : 0);
+        card.setStrokeWidth(selected ? Utils.dpToPx(activity, 1) : 0);
         card.setCardBackgroundColor(MaterialColors.getColor(card, selected
                 ? com.google.android.material.R.attr.colorPrimaryContainer
                 : com.google.android.material.R.attr.colorSurfaceContainer));

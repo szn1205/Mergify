@@ -22,6 +22,7 @@ import androidx.interpolator.view.animation.FastOutSlowInInterpolator;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.color.MaterialColors;
 import com.szn.merger.R;
+import com.szn.merger.Utils.Helpers.Utils;
 
 public class CustomDropdownItem extends LinearLayout {
     private ImageView icon;
@@ -127,7 +128,7 @@ public class CustomDropdownItem extends LinearLayout {
         if (iconResId != 0) {
             icon.setImageResource(iconResId);
             iconCard.setVisibility(VISIBLE);
-            params.setMarginStart(dpToPx(16));
+            params.setMarginStart(Utils.dpToPx(this, 16));
         } else {
             iconCard.setVisibility(GONE);
             params.setMarginStart(0);
@@ -228,12 +229,13 @@ public class CustomDropdownItem extends LinearLayout {
         int maxTextWidth = 0;
         LinearLayout container = new LinearLayout(getContext());
         container.setOrientation(LinearLayout.VERTICAL);
-        container.setPadding(0, dpToPx(8), 0, dpToPx(8));
+        int p8 = Utils.dpToPx(this, 8);
+        container.setPadding(0, p8, 0, p8);
 
         MaterialCardView card = new MaterialCardView(getContext());
-        card.setLayoutParams(new ViewGroup.LayoutParams(dpToPx(280), ViewGroup.LayoutParams.WRAP_CONTENT));
-        card.setRadius(dpToPx(16));
-        card.setCardElevation(dpToPx(10));
+        card.setLayoutParams(new ViewGroup.LayoutParams(Utils.dpToPx(this, 280), ViewGroup.LayoutParams.WRAP_CONTENT));
+        card.setRadius(Utils.dpToPx(this, 16));
+        card.setCardElevation(Utils.dpToPx(this, 10));
         card.setPreventCornerOverlap(true);
         card.setClipToOutline(true);
         card.setStrokeWidth(0);
@@ -245,16 +247,16 @@ public class CustomDropdownItem extends LinearLayout {
 
         LinearLayout wrapper = new LinearLayout(getContext());
         wrapper.setOrientation(LinearLayout.VERTICAL);
-        wrapper.addView(scroll, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
+        wrapper.addView(scroll, new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 0, 1f));
 
         if (customLabel != null && customAction != null) {
-            wrapper.setPadding(0, 0, 0, dpToPx(8));
+            wrapper.setPadding(0, 0, 0, Utils.dpToPx(this, 8));
 
             View divider = new View(getContext());
             divider.setBackgroundColor(MaterialColors.getColor(divider, com.google.android.material.R.attr.colorOutlineVariant));
 
-            LinearLayout.LayoutParams dividerParams = new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, dpToPx(1));
-            dividerParams.setMargins(dpToPx(20), dpToPx(8), dpToPx(20), dpToPx(4));
+            LayoutParams dividerParams = new LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, Utils.dpToPx(this, 1));
+            dividerParams.setMargins(Utils.dpToPx(this, 20), Utils.dpToPx(this, 8), Utils.dpToPx(this, 20), Utils.dpToPx(this, 4));
             wrapper.addView(divider, dividerParams);
 
             View customRow = LayoutInflater.from(getContext()).inflate(R.layout.item_dropdown_custom, wrapper, false);
@@ -301,13 +303,13 @@ public class CustomDropdownItem extends LinearLayout {
             container.addView(row);
         }
 
-        int chrome = dpToPx(16) + dpToPx(16) + dpToPx(24) + dpToPx(12);
-        int minWidth = dpToPx(112);
-        int maxWidth = Math.min(dpToPx(280), getResources().getDisplayMetrics().widthPixels - dpToPx(32));
+        int chrome = Utils.dpToPx(this, 16) + Utils.dpToPx(this, 16) + Utils.dpToPx(this, 24) + Utils.dpToPx(this, 12);
+        int minWidth = Utils.dpToPx(this, 112);
+        int maxWidth = Math.min(Utils.dpToPx(this, 280), getResources().getDisplayMetrics().widthPixels - Utils.dpToPx(this, 32));
         int popupWidth = Math.max(minWidth, Math.min(maxTextWidth + chrome, maxWidth));
-        int margin = dpToPx(4);
-        int contentHeight = dpToPx(56) * options.length + dpToPx(16);
-        if (customLabel != null && customAction != null) contentHeight += dpToPx(57);
+        int margin = Utils.dpToPx(this, 4);
+        int contentHeight = Utils.dpToPx(this, 56) * options.length + Utils.dpToPx(this, 16);
+        if (customLabel != null && customAction != null) contentHeight += Utils.dpToPx(this, 57);
 
         int[] loc = new int[2];
         getLocationOnScreen(loc);
@@ -321,7 +323,7 @@ public class CustomDropdownItem extends LinearLayout {
         boolean fitsAbove = contentHeight <= spaceAbove;
         boolean center = !fitsBelow && !fitsAbove;
         boolean openUp = !fitsBelow && fitsAbove;
-        int screenMargin = dpToPx(16);
+        int screenMargin = Utils.dpToPx(this, 16);
         int popupHeight = center
                 ? Math.min(contentHeight, frame.height() - screenMargin * 2)
                 : contentHeight;
@@ -332,7 +334,7 @@ public class CustomDropdownItem extends LinearLayout {
         popupWindow = new PopupWindow(card, popupWidth, popupHeight, true);
         popupWindow.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
         popupWindow.setOutsideTouchable(true);
-        popupWindow.setElevation(dpToPx(10));
+        popupWindow.setElevation(Utils.dpToPx(this, 10));
 
         popupWindow.setOnDismissListener(() -> {
             expanded = false;
@@ -360,9 +362,5 @@ public class CustomDropdownItem extends LinearLayout {
 
     public View getLastChecked() {
         return lastChecked;
-    }
-
-    private int dpToPx(int dp) {
-        return (int) (dp * getResources().getDisplayMetrics().density + 0.5f);
     }
 }

@@ -266,4 +266,14 @@ public class Utils {
         ClipboardManager clipboard = (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
         return clipboard.hasPrimaryClip() ? clipboard.getPrimaryClip().getItemAt(0).getText().toString() : "";
     }
+
+    public static int dpToPx(Context context, float dp) {
+        if (context == null) return Math.round(dp);
+        return Math.round(dp * context.getResources().getDisplayMetrics().density);
+    }
+
+    public static int dpToPx(View view, float dp) {
+        if (view == null) return Math.round(dp);
+        return Math.round(dp * view.getResources().getDisplayMetrics().density);
+    }
 }

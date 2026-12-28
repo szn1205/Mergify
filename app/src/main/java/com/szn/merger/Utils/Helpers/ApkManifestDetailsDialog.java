@@ -192,7 +192,7 @@ public final class ApkManifestDetailsDialog {
         dialog.show();
         Window window = dialog.getWindow();
         if (window != null) {
-            int margin = (int) (16 * activity.getResources().getDisplayMetrics().density);
+            int margin = Utils.dpToPx(activity, 16);
             int width = activity.getResources().getDisplayMetrics().widthPixels - (margin * 2);
             window.setLayout(width, ViewGroup.LayoutParams.WRAP_CONTENT);
         }

@@ -27,6 +27,7 @@ import android.widget.TextView;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.color.MaterialColors;
 import com.szn.merger.R;
+import com.szn.merger.Utils.Helpers.Utils;
 
 public class SearchBarView extends MaterialCardView {
 
@@ -94,7 +95,7 @@ public class SearchBarView extends MaterialCardView {
     }
     public void setSearchIconVisible(boolean show) {
         searchIcon.setVisibility(show ? VISIBLE : GONE);
-        input.setPaddingRelative(dp(show ? 4 : 16), input.getPaddingTop(), input.getPaddingEnd(), input.getPaddingBottom());
+        input.setPaddingRelative(Utils.dpToPx(this, show ? 4 : 16), input.getPaddingTop(), input.getPaddingEnd(), input.getPaddingBottom());
     }
     public void setSortOptions(String[] options, int selectedIndex, OnSortChangedListener listener) {
         this.sortOptions = options;
@@ -129,7 +130,8 @@ public class SearchBarView extends MaterialCardView {
 
         LinearLayout container = new LinearLayout(getContext());
         container.setOrientation(LinearLayout.VERTICAL);
-        container.setPadding(0, dp(8), 0, dp(8));
+        int p8 = Utils.dpToPx(this, 8);
+        container.setPadding(0, p8, 0, p8);
 
         int maxTextWidth = 0;
         for (int i = 0; i < sortOptions.length; i++) {
@@ -155,12 +157,12 @@ public class SearchBarView extends MaterialCardView {
         }
 
         int popupWidth = Math.min(
-                Math.max(dp(160), maxTextWidth + dp(68)),
-                getResources().getDisplayMetrics().widthPixels - dp(32));
+                Math.max(Utils.dpToPx(this, 160), maxTextWidth + Utils.dpToPx(this, 68)),
+                getResources().getDisplayMetrics().widthPixels - Utils.dpToPx(this, 32));
 
         MaterialCardView card = new MaterialCardView(getContext());
-        card.setRadius(dp(16));
-        card.setCardElevation(dp(10));
+        card.setRadius(Utils.dpToPx(this, 16));
+        card.setCardElevation(Utils.dpToPx(this, 10));
         card.setStrokeWidth(0);
         card.setCardBackgroundColor(MaterialColors.getColor(card,
                 com.google.android.material.R.attr.colorSurfaceContainerHigh));
@@ -169,11 +171,7 @@ public class SearchBarView extends MaterialCardView {
         popupWindow = new PopupWindow(card, popupWidth, ViewGroup.LayoutParams.WRAP_CONTENT, true);
         popupWindow.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
         popupWindow.setOutsideTouchable(true);
-        popupWindow.setElevation(dp(10));
-        popupWindow.showAsDropDown(this, 0, dp(4), Gravity.END);
-    }
-
-    private int dp(int v) {
-        return (int) (v * getResources().getDisplayMetrics().density + 0.5f);
+        popupWindow.setElevation(Utils.dpToPx(this, 10));
+        popupWindow.showAsDropDown(this, 0, Utils.dpToPx(this, 4), Gravity.END);
     }
 }

@@ -16,6 +16,7 @@ import androidx.transition.AutoTransition;
 import androidx.transition.TransitionManager;
 
 import com.szn.merger.R;
+import com.szn.merger.Utils.Helpers.Utils;
 
 public class StableScrollView extends NestedScrollView {
 
@@ -77,7 +78,7 @@ public class StableScrollView extends NestedScrollView {
 
         thumb.setBackground(drawable);
 
-        FrameLayout.LayoutParams params = new FrameLayout.LayoutParams(dp(4), 1);
+        LayoutParams params = new LayoutParams(Utils.dpToPx(this, 4), 1);
         params.gravity = Gravity.TOP | Gravity.END;
 
         overlayParent.addView(thumb, params);
@@ -216,20 +217,21 @@ public class StableScrollView extends NestedScrollView {
         overlayParent.getLocationOnScreen(parentLocation);
 
         ViewGroup.LayoutParams genericParams = thumb.getLayoutParams();
-        FrameLayout.LayoutParams params;
+        LayoutParams params;
 
-        if (genericParams instanceof FrameLayout.LayoutParams) {
-            params = (FrameLayout.LayoutParams) genericParams;
+        int dp4 = Utils.dpToPx(this, 4);
+        if (genericParams instanceof LayoutParams) {
+            params = (LayoutParams) genericParams;
         } else {
-            params = new FrameLayout.LayoutParams(dp(4), thumbHeight);
+            params = new LayoutParams(dp4, thumbHeight);
         }
 
-        params.width = dp(4);
+        params.width = dp4;
         params.height = thumbHeight;
 
         params.rightMargin = overlayParent.getWidth()
                 - (scrollLocation[0] - parentLocation[0] + getWidth())
-                + dp(8);
+                + Utils.dpToPx(this, 8);
 
         if (atBottom) {
             int scrollBottom = scrollLocation[1] - parentLocation[1] + viewportHeight;
@@ -265,9 +267,5 @@ public class StableScrollView extends NestedScrollView {
 
         smallestThumbHeight = Integer.MAX_VALUE;
         updateThumb(false);
-    }
-
-    private int dp(int value) {
-        return (int) (value * getResources().getDisplayMetrics().density);
     }
 }

@@ -17,6 +17,7 @@ import android.widget.Toast;
 import com.google.android.material.card.MaterialCardView;
 import com.google.android.material.color.MaterialColors;
 import com.szn.merger.R;
+import com.szn.merger.Utils.Helpers.Utils;
 
 public class CustomInfoCard extends MaterialCardView {
 
@@ -42,7 +43,7 @@ public class CustomInfoCard extends MaterialCardView {
             arrow = findViewById(R.id.infoArrow);
             arrow.setVisibility(VISIBLE);
             collapse();
-            inner.setContentPadding(0, 0, dp(26), 0);
+            inner.setContentPadding(0, 0, Utils.dpToPx(this, 26), 0);
             setOnClickListener(v -> {
                 boolean expand = value.getMaxLines() == COLLAPSED_LINES;
                 value.setMaxLines(expand ? Integer.MAX_VALUE : COLLAPSED_LINES);
@@ -54,18 +55,19 @@ public class CustomInfoCard extends MaterialCardView {
 
         setCardElevation(0);
         setStrokeWidth(0);
-        setRadius(dp(nested ? 20 : 16));
+        setRadius(Utils.dpToPx(this, nested ? 20 : 16));
         setCardBackgroundColor(MaterialColors.getColor(this,
                 com.google.android.material.R.attr.colorSurfaceVariant));
-        inner.setRadius(dp(12));
+        inner.setRadius(Utils.dpToPx(this, 12));
         if (nested) {
             label.setTypeface(Typeface.DEFAULT_BOLD);
             copy.setVisibility(VISIBLE);
-            inner.setRadius(dp(12));
+            inner.setRadius(Utils.dpToPx(this, 12));
             copy.setOnClickListener(v -> copyValue());
             inner.setCardBackgroundColor(MaterialColors.getColor(this,
                     com.google.android.material.R.attr.colorSurface));
-            inner.setContentPadding(dp(12), dp(12), dp(12), dp(12));
+            int p12 = Utils.dpToPx(this, 12);
+            inner.setContentPadding(p12, p12, p12, p12);
             value.setTypeface(Typeface.MONOSPACE);
             value.setTextSize(12);
         } else {
@@ -111,9 +113,5 @@ public class CustomInfoCard extends MaterialCardView {
     }
     public void setValue(CharSequence text) {
         value.setText(text);
-    }
-
-    private int dp(int size) {
-        return Math.round(size * getResources().getDisplayMetrics().density);
     }
 }

@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.res.ColorStateList;
 import android.graphics.Color;
+import android.graphics.Typeface;
 import android.graphics.drawable.ColorDrawable;
 import android.graphics.drawable.GradientDrawable;
 import android.net.Uri;
@@ -33,6 +34,8 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.szn.merger.Utils.Helpers.Utils;
 import androidx.core.content.FileProvider;
 import androidx.core.util.Consumer;
 import androidx.recyclerview.widget.RecyclerView;
@@ -151,7 +154,7 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
                 ? com.google.android.material.R.attr.colorSecondaryContainer
                 : com.google.android.material.R.attr.colorSurfaceContainer));
         card.setStrokeColor(MaterialColors.getColor(card, androidx.appcompat.R.attr.colorPrimary));
-        card.setStrokeWidth(selected ? dp(2) : 0);
+        card.setStrokeWidth(selected ? Utils.dpToPx(context, 2) : 0);
 
         tile.setCardBackgroundColor(MaterialColors.getColor(card, selected
                 ? androidx.appcompat.R.attr.colorPrimary
@@ -160,6 +163,7 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
                 ? com.google.android.material.R.attr.colorOnPrimary
                 : com.google.android.material.R.attr.colorOnSecondaryContainer));
     }
+
     @Override
     public int getItemCount() {
         return items.size();
@@ -179,10 +183,9 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
     private void showMenu(View anchor, KeystoreManager.Item item) {
         View view = LayoutInflater.from(context).inflate(R.layout.dropdown_keystore_options, null);
 
-        float density = context.getResources().getDisplayMetrics().density;
-        PopupWindow popup = new PopupWindow(view, (int) (220 * density), ViewGroup.LayoutParams.WRAP_CONTENT, true);
+        PopupWindow popup = new PopupWindow(view, Utils.dpToPx(context, 220), ViewGroup.LayoutParams.WRAP_CONTENT, true);
         popup.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-        popup.setElevation(10 * density);
+        popup.setElevation(Utils.dpToPx(context, 10));
 
         boolean builtIn = KeystoreManager.isBuiltIn(item);
 
@@ -191,15 +194,15 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
         bindMenuItem(view.findViewById(R.id.menu_export), true, popup, () -> exportKeystore(item));
         bindMenuItem(view.findViewById(R.id.menu_delete), !builtIn, popup, () -> confirmDelete(item));
 
-        view.measure(View.MeasureSpec.makeMeasureSpec((int) (220 * density), View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
+        view.measure(View.MeasureSpec.makeMeasureSpec(Utils.dpToPx(context, 220), View.MeasureSpec.EXACTLY), View.MeasureSpec.makeMeasureSpec(0, View.MeasureSpec.UNSPECIFIED));
         int popupHeight = view.getMeasuredHeight();
         int[] location = new int[2];
         anchor.getLocationOnScreen(location);
         int availableBelow = anchor.getRootView().getHeight() - location[1] - anchor.getHeight();
 
-        if (availableBelow < popupHeight + (8 * density))
-            popup.showAsDropDown(anchor, 0, -(int) (popupHeight + 4 * density), Gravity.END);
-        else popup.showAsDropDown(anchor, 0, (int) (4 * density), Gravity.END);
+        if (availableBelow < popupHeight + Utils.dpToPx(context, 8))
+            popup.showAsDropDown(anchor, 0, -(popupHeight + Utils.dpToPx(context, 4)), Gravity.END);
+        else popup.showAsDropDown(anchor, 0, Utils.dpToPx(context, 4), Gravity.END);
     }
 
     private void bindMenuItem(View row, boolean enabled, PopupWindow popup, Runnable action) {
@@ -416,33 +419,31 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
         });
     }
 
-    private int dp(int value) {
-        return Math.round(value * context.getResources().getDisplayMetrics().density);
-    }
-
     private void showOptionPopup(View anchor, List<String> options, int selected, Consumer<Integer> onPick) {
         LinearLayout list = new LinearLayout(context);
         list.setOrientation(LinearLayout.VERTICAL);
-        list.setPadding(dp(6), dp(6), dp(6), dp(6));
+        int p6 = Utils.dpToPx(context, 6);
+        list.setPadding(p6, p6, p6, p6);
 
         ScrollView scroll = new ScrollView(context);
         scroll.addView(list);
 
         GradientDrawable bg = new GradientDrawable();
         bg.setColor(MaterialColors.getColor(anchor, com.google.android.material.R.attr.colorSurfaceContainerHigh));
-        bg.setCornerRadius(dp(16));
+        bg.setCornerRadius(Utils.dpToPx(context, 16));
         scroll.setBackground(bg);
         scroll.setClipToOutline(true);
 
-        int rowHeight = dp(48);
-        int height = Math.min(options.size() * rowHeight + dp(12), dp(264));
+        int rowHeight = Utils.dpToPx(context, 48);
+        int height = Math.min(options.size() * rowHeight + Utils.dpToPx(context, 12), Utils.dpToPx(context, 264));
         PopupWindow popup = new PopupWindow(scroll, anchor.getWidth(), height, true);
         popup.setBackgroundDrawable(new ColorDrawable(Color.TRANSPARENT));
-        popup.setElevation(dp(10));
+        popup.setElevation(Utils.dpToPx(context, 10));
 
         TypedValue ripple = new TypedValue();
         context.getTheme().resolveAttribute(android.R.attr.selectableItemBackground, ripple, true);
 
+        int p12 = Utils.dpToPx(context, 12);
         for (int i = 0; i < options.size(); i++) {
             final int index = i;
             boolean isSelected = i == selected;
@@ -452,9 +453,9 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
             row.setTextSize(TypedValue.COMPLEX_UNIT_SP, 14);
             row.setGravity(Gravity.CENTER_VERTICAL);
             row.setSingleLine(true);
-            row.setPadding(dp(12), 0, dp(12), 0);
+            row.setPadding(p12, 0, p12, 0);
             row.setBackgroundResource(ripple.resourceId);
-            row.setTypeface(row.getTypeface(), isSelected ? android.graphics.Typeface.BOLD : android.graphics.Typeface.NORMAL);
+            row.setTypeface(row.getTypeface(), isSelected ? Typeface.BOLD : Typeface.NORMAL);
             row.setTextColor(MaterialColors.getColor(anchor, isSelected ? androidx.appcompat.R.attr.colorPrimary : com.google.android.material.R.attr.colorOnSurface));
             row.setOnClickListener(v -> {
                 popup.dismiss();
@@ -464,7 +465,7 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
             list.addView(row, new LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, rowHeight));
         }
 
-        popup.showAsDropDown(anchor, 0, dp(4));
+        popup.showAsDropDown(anchor, 0, Utils.dpToPx(context, 4));
     }
 
     private static final class EntryInfo {

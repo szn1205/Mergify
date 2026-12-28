@@ -182,14 +182,13 @@ public class AppSupportManager {
                 .setPositiveButton("Download now", (d, w) ->
                         activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))));
 
-        float density = activity.getResources().getDisplayMetrics().density;
-        ((MaterialShapeDrawable) builder.getBackground()).setCornerSize(28 * density);
+        ((MaterialShapeDrawable) builder.getBackground()).setCornerSize(Utils.dpToPx(activity, 28));
 
         AlertDialog dialog = builder.create();
         dialog.show();
 
         MaterialButton download = (MaterialButton) dialog.getButton(AlertDialog.BUTTON_POSITIVE);
-        download.setCornerRadius((int) (16 * density));
+        download.setCornerRadius(Utils.dpToPx(activity, 16));
         download.setBackgroundTintList(ColorStateList.valueOf(MaterialColors.getColor(download, androidx.appcompat.R.attr.colorPrimary)));
         download.setTextColor(MaterialColors.getColor(download, com.google.android.material.R.attr.colorOnPrimary));
     }

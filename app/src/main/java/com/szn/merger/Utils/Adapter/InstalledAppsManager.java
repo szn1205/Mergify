@@ -28,6 +28,8 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
+
+import com.szn.merger.Utils.Helpers.Utils;
 import androidx.recyclerview.widget.SimpleItemAnimator;
 
 import com.google.android.material.button.MaterialButton;
@@ -648,7 +650,7 @@ public class InstalledAppsManager {
                     RecyclerView.ViewHolder current = recyclerView.findViewHolderForAdapterPosition(position);
                     if (current == null) return;
 
-                    int extra = (int) (20 * recyclerView.getResources().getDisplayMetrics().density);
+                    int extra = Utils.dpToPx(recyclerView, 20);
                     int distance = current.itemView.getTop() - recyclerView.getVerticalFadingEdgeLength() + extra;
                     if (distance != 0) recyclerView.smoothScrollBy(0, distance);
                 }, 300);

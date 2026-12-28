@@ -22,6 +22,7 @@ import com.szn.merger.Utils.Adapter.LanguageAdapter;
 import com.szn.merger.Utils.CustomView.CustomDropdownItem;
 import com.szn.merger.Utils.CustomView.CustomSwitchItem;
 import com.szn.merger.Utils.CustomView.SearchBarView;
+import com.szn.merger.Utils.Helpers.Utils;
 
 public class AppearanceSection {
 
@@ -149,8 +150,7 @@ public class AppearanceSection {
         grid.setAlpha(useSystem ? 0.5f : 1f);
 
         int current = useSystem ? -1 : AppearanceManager.getAccentIndex(activity);
-        float density = activity.getResources().getDisplayMetrics().density;
-        int size = (int) (52 * density);
+        int size = Utils.dpToPx(activity, 52);
 
         for (int i = 0; i < AppearanceManager.ACCENT_NAMES.length; i++) {
             final int index = i;
@@ -159,7 +159,7 @@ public class AppearanceSection {
             circle.setShape(GradientDrawable.OVAL);
             circle.setColor(AppearanceManager.colorAt(activity, i));
             if (i == current) {
-                circle.setStroke((int) (4 * density), MaterialColors.getColor(grid,
+                circle.setStroke(Utils.dpToPx(activity, 4), MaterialColors.getColor(grid,
                         com.google.android.material.R.attr.colorOnSurface));
             }
 
