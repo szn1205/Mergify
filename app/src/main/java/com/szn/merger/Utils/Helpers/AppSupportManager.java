@@ -23,6 +23,7 @@ import com.szn.merger.R;
 import com.szn.merger.Utils.CustomView.DotsSpinnerView;
 
 import org.json.JSONObject;
+import org.json.JSONArray;
 
 import java.net.HttpURLConnection;
 import java.net.URL;
@@ -35,6 +36,7 @@ public class AppSupportManager {
     private static final String PROFILE = "https://github.com/szn1205";
     private static final String REPO = PROFILE + "/Mergify";
     private static final String LATEST_API = "https://api.github.com/repos/szn1205/Mergify/releases/latest";
+    private static final String RELEASES_API = "https://api.github.com/repos/szn1205/Mergify/releases?per_page=10";
     private final AppCompatActivity activity;
 
     public AppSupportManager(AppCompatActivity activity) {
@@ -47,8 +49,49 @@ public class AppSupportManager {
         showLastChecked();
         activity.findViewById(R.id.btnCheckUpdate).setOnClickListener(v -> checkUpdate());
         activity.findViewById(R.id.btnInfo).setOnClickListener(v -> reportBug());
+        activity.findViewById(R.id.btnChangelog).setOnClickListener(v -> showChangelog(v));
     }
 
+    private void showChangelog(View button) {
+        button.setEnabled(false);
+
+        new Thread(() -> {
+            StringBuilder text = new StringBuilder();
+            try {
+                HttpURLConnection conn = (HttpURLConnection) new URL(RELEASES_API).openConnection();
+                conn.setConnectTimeout(10000);
+                conn.setReadTimeout(10000);
+                try (Scanner s = new Scanner(conn.getInputStream(), "UTF-8").useDelimiter("\\A")) {
+                    JSONArray releases = new JSONArray(s.next());
+                    for (int i = 0; i < releases.length(); i++) {
+                        JSONObject release = releases.getJSONObject(i);
+                        String body = release.isNull("body") ? "" : release.getString("body").trim();
+                        body = body.replaceAll("(?m)^#{1,6}[ \\t]*", "")
+                                .replaceAll("(?m)^---[ \\t]*$", "")
+                                .replaceAll("(?m)^([ \\t]*)[*-][ \\t]+", "$1• ")
+                                .replace("**", "")
+                                .replace("`", "");
+                        text.append(release.getString("tag_name")).append('\n')
+                                .append(body.isEmpty() ? "No notes" : body).append("\n\n");
+                    }
+                }
+                if (text.length() == 0) text.append("No releases yet");
+            } catch (Exception e) {
+                text.setLength(0);
+                text.append("Failed to load changelog. Check your connection.");
+            }
+
+            activity.runOnUiThread(() -> {
+                if (activity.isFinishing() || activity.isDestroyed()) return;
+                button.setEnabled(true);
+                new MaterialAlertDialogBuilder(activity)
+                        .setTitle("What's new")
+                        .setMessage(text.toString().trim())
+                        .setPositiveButton(android.R.string.ok, null)
+                        .show();
+            });
+        }).start();
+    }
     private void showLastChecked() {
         long time = activity.getPreferences(Context.MODE_PRIVATE).getLong("lastChecked", 0);
         TextView text = activity.findViewById(R.id.txtLastChecked);
