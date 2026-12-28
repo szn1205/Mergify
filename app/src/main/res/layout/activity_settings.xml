@@ -338,6 +338,7 @@
     <com.szn.merger.Utils.CustomView.SearchBarView
         android:id="@+id/searchBar"
         android:layout_width="match_parent"
+        android:visibility="gone"
         android:layout_height="56dp"
         android:layout_gravity="bottom"
         android:layout_marginHorizontal="16dp"
