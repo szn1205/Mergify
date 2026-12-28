@@ -177,7 +177,7 @@ public final class KeystoreManager {
         Item item = new Item();
         item.id = DEBUG_ID;
         item.name = "Debug key";
-        item.fileName = "Built-in  •  for testing only";
+        item.fileName = "debug.keystore";
         item.alias = "androiddebugkey";
         item.type = "PKCS12";
         item.password = "android";
