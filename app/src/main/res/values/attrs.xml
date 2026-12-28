@@ -15,7 +15,8 @@
         <attr name="title" format="string" />
         <attr name="subtitle" format="string" />
         <attr name="icon" format="reference" />
-        <attr name="editableTitle" format="boolean" />
+        <attr name="editableTitle" format="boolean"/>
+        <attr name="compact" format="boolean" />
         <attr name="showIconBackground" />
     </declare-styleable>
 

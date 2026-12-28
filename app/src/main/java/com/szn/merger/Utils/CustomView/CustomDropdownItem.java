@@ -103,6 +103,15 @@ public class CustomDropdownItem extends LinearLayout {
             updateIcon(iconResId);
             if (a.getBoolean(R.styleable.CustomDropdownItem_editableTitle, false))
                 makeEditable(title);
+
+            if (a.getBoolean(R.styleable.CustomDropdownItem_compact, false)) {
+                int pad = Utils.dpToPx(this, 6);
+                int start = Utils.dpToPx(this, iconResId != 0 ? 6 : 14);
+                rootView.setMinimumHeight(Utils.dpToPx(this, 48));
+                rootView.setPadding(start, pad, Utils.dpToPx(this, 16), pad);
+                iconCard.getLayoutParams().width = Utils.dpToPx(this, 36);
+                iconCard.getLayoutParams().height = Utils.dpToPx(this, 36);
+            }
             a.recycle();
         }
         rootView.setOnClickListener(v -> open());
