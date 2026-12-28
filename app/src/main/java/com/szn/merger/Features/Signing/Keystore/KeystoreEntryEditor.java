@@ -451,7 +451,7 @@ public final class KeystoreEntryEditor {
         if (e.isNew()) {
             advancedHeader.setVisibility(View.VISIBLE);
             advancedContent.setVisibility(advancedExpanded ? View.VISIBLE : View.GONE);
-            advancedArrow.setRotation(advancedExpanded ? 90f : 270f);
+            advancedArrow.setRotation(advancedExpanded ? 180f : 0f);
         } else {
             advancedHeader.setVisibility(View.GONE);
             advancedContent.setVisibility(View.GONE);
@@ -529,7 +529,7 @@ public final class KeystoreEntryEditor {
 
             running = animator;
             animator.start();
-            advancedArrow.animate().rotation(show ? 90f : 270f).setDuration(250).start();
+            advancedArrow.animate().rotation(show ? 180f : 0f).setDuration(250).start();
         });
     }
 
