@@ -26,6 +26,7 @@
 
         <com.szn.merger.Utils.CustomView.SearchBarView
             android:id="@+id/searchBar"
+            style="@style/Widget.Card.RoundedMiddle"
             android:layout_width="match_parent"
             android:layout_height="48dp"
             android:layout_marginTop="16dp"
