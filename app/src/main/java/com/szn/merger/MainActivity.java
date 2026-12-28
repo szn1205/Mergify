@@ -100,8 +100,8 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
-        AppearanceManager.apply(this);
         super.onCreate(savedInstanceState);
+        AppearanceManager.apply(this);
         setContentView(R.layout.activity_main);
 
         initViews();
