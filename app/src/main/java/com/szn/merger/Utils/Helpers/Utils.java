@@ -39,12 +39,7 @@ import java.util.function.Consumer;
 
 public class Utils {
 
-    /**
-     * ALL-IN-ONE METHOD:
-     * Handles TextWatcher, Debounce Handler, Layout Transition Animations,
-     * and independently triggers premium typing text effects.
-     * * Uses java.util.function.Consumer<String> as a callback.
-     */
+    
     public static void animateTextChange(
             EditText editText,
             ViewGroup transitionContainer,
@@ -53,7 +48,7 @@ public class Utils {
     ) {
         if (editText == null) return;
 
-        // Local Handler & Runnable, completely isolated within the method
+        
         final Handler searchHandler = new Handler(Looper.getMainLooper());
         final Runnable[] searchRunnable = new Runnable[1];
 
@@ -63,7 +58,7 @@ public class Utils {
 
             @Override
             public void onTextChanged(CharSequence s, int start, int before, int count) {
-                // 1. Debounce Logic
+                
                 if (searchRunnable[0] != null) {
                     searchHandler.removeCallbacks(searchRunnable[0]);
                 }
@@ -78,7 +73,7 @@ public class Utils {
                     searchHandler.postDelayed(searchRunnable[0], delayMillis);
                 }
 
-                // 2. Text Animation Logic
+                
                 if (count > before) {
                     Editable editable = editText.getText();
 
@@ -200,7 +195,7 @@ public class Utils {
                 com.google.android.material.R.attr.colorSurfaceVariant, colorSurface, true
         );
         button.getContext().getTheme().resolveAttribute(
-                com.google.android.material.R.attr.colorPrimary, colorPrimary, true
+                androidx.appcompat.R.attr.colorPrimary, colorPrimary, true
         );
 
         int startColor = enable ? colorSurface.data : colorPrimary.data;
