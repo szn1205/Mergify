@@ -97,7 +97,7 @@
                 android:layout_height="wrap_content"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
                 app:rowIcon="@drawable/ic_code"
-                app:rowTitle="szn"
+                app:rowTitle="szn1205"
                 app:rowSubtitle="Creator of Mergify" />
 
             <com.szn.merger.Utils.CustomView.ChevronRowView
@@ -120,7 +120,7 @@
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
                 app:rowIcon="@drawable/ic_donate"
                 app:rowTitle="Donate"
-                app:rowSubtitle="Support Mergify development" />
+                app:rowSubtitle="Support Mergify via SociaBuzz" />
 
             <com.szn.merger.Utils.CustomView.ChevronRowView
                 android:id="@+id/rowLicense"

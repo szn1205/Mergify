@@ -43,7 +43,7 @@ public class AppSupportManager {
         this.activity = activity;
     }
 
-    public void setup() {
+    public void setupSettings() {
         TextView version = activity.findViewById(R.id.txtVersion);
         version.setText("Version " + BuildConfig.VERSION_NAME + " (" + BuildConfig.VERSION_CODE + ")");
         showLastChecked();
@@ -203,6 +203,7 @@ public class AppSupportManager {
         activity.findViewById(R.id.rowDeveloper).setOnClickListener(v -> open(PROFILE));
         activity.findViewById(R.id.rowSource).setOnClickListener(v -> open(REPO));
         activity.findViewById(R.id.rowLicense).setOnClickListener(v -> open(REPO + "/blob/master/LICENSE"));
+        activity.findViewById(R.id.rowDonate).setOnClickListener(v -> open("https://sociabuzz.com/szn1205/donate"));
     }
 
     private void open(String url) {

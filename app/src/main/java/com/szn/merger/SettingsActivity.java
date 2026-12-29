@@ -20,7 +20,7 @@ public class SettingsActivity extends AppCompatActivity {
         AppearanceManager.apply(this);
         setContentView(R.layout.activity_settings);
         setupListeners();
-        new AppSupportManager(this).setup();
+        new AppSupportManager(this).setupSettings();
     }
 
     private void setupListeners() {
