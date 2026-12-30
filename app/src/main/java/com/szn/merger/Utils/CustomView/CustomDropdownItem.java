@@ -98,8 +98,10 @@ public class CustomDropdownItem extends LinearLayout {
                 subtitle.setText(subtitleText);
                 subtitle.setVisibility(VISIBLE);
             }
-            if (!a.getBoolean(R.styleable.CustomDropdownItem_showIconBackground, true))
+            if (!a.getBoolean(R.styleable.CustomDropdownItem_showIconBackground, true)) {
                 iconCard.setCardBackgroundColor(Color.TRANSPARENT);
+                icon.setImageTintList(android.content.res.ColorStateList.valueOf(MaterialColors.getColor(this, com.google.android.material.R.attr.colorOnSurfaceVariant)));
+            }
             updateIcon(iconResId);
             if (a.getBoolean(R.styleable.CustomDropdownItem_editableTitle, false))
                 makeEditable(title);
