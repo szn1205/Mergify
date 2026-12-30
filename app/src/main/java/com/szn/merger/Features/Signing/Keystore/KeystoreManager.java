@@ -3,6 +3,7 @@ package com.szn.merger.Features.Signing.Keystore;
 import android.content.Context;
 
 import com.android.apksig.ApkSigner;
+import com.szn.merger.R;
 import com.szn.merger.Utils.Helpers.PrefsManager;
 
 import org.bouncycastle.asn1.x500.X500Name;
@@ -140,7 +141,7 @@ public final class KeystoreManager {
     }
 
     public void setAlias(Item item, String alias) throws IOException {
-        if (item.isLocked(alias)) throw new IOException("This key is locked");
+        if (item.isLocked(alias)) throw new IOException(context.getString(R.string.this_key_is_locked));
         item.alias = alias;
         item.privateKey = null;
         item.certificates = null;
@@ -157,7 +158,7 @@ public final class KeystoreManager {
         } catch (Exception e) {
             ok = false;
         }
-        if (!ok) throw new IOException("Wrong key password");
+        if (!ok) throw new IOException(context.getString(R.string.wrong_key_password));
 
         if (!pass.equals(item.password)) item.keyPasswords.put(alias, pass);
         if (item.isLocked(item.alias)) item.alias = alias;
@@ -285,7 +286,7 @@ public final class KeystoreManager {
     }
 
     public void load(Item item) throws Exception {
-        if (item.isLocked(item.alias)) throw new IOException("This key is locked");
+        if (item.isLocked(item.alias)) throw new IOException(context.getString(R.string.this_key_is_locked));
 
         File file = getFile(item);
         KeyStore keyStore = KeystoreGenerator.loadKeyStore(item.type, file, item.password.toCharArray());
@@ -392,7 +393,7 @@ public final class KeystoreManager {
             out.add(ee);
         }
 
-        if (out.isEmpty()) throw new IOException("This keystore has no key entries");
+        if (out.isEmpty()) throw new IOException(context.getString(R.string.keystore_has_no_key_entries));
         return out;
     }
 
@@ -409,7 +410,7 @@ public final class KeystoreManager {
         return "";
     }
 
-    private static Key unlockKey(KeyStore ks, String alias, Item item) throws Exception {
+    private Key unlockKey(KeyStore ks, String alias, Item item) throws Exception {
         String[] candidates = {item.keyPassFor(alias), item.password};
         for (String c : candidates) {
             if (c == null) continue;
@@ -419,7 +420,7 @@ public final class KeystoreManager {
             } catch (UnrecoverableKeyException ignored) {
             }
         }
-        throw new IOException("Can't unlock key \"" + alias + "\" with the saved password");
+        throw new IOException(context.getString(R.string.cant_unlock_key_with_saved_password, alias));
     }
 
     private static KeyStore newKeyStore(String type) throws Exception {
@@ -429,12 +430,12 @@ public final class KeystoreManager {
     }
 
     public void applyEdit(Item item, EditRequest req) throws Exception {
-        if (isBuiltIn(item)) throw new IOException("The built-in key can't be edited");
-        if (req.entries.isEmpty()) throw new IOException("A keystore needs at least one entry");
+        if (isBuiltIn(item)) throw new IOException(context.getString(R.string.builtin_key_cant_be_edited));
+        if (req.entries.isEmpty()) throw new IOException(context.getString(R.string.keystore_needs_at_least_one_entry));
 
         for (EntryEdit e : req.entries) {
             if (e.originalAlias != null && item.isLocked(e.originalAlias))
-                throw new IOException("Unlock \"" + e.originalAlias + "\" first, or remove it");
+                throw new IOException(context.getString(R.string.unlock_first_or_remove, e.originalAlias));
         }
 
         File folder = getFolder();
@@ -445,7 +446,7 @@ public final class KeystoreManager {
         File newFile = new File(folder, newFileName);
 
         if (!newFile.equals(oldFile) && newFile.exists())
-            throw new IOException("A file with this name already exists");
+            throw new IOException(context.getString(R.string.a_file_with_this_name_already_exists));
 
         boolean separate = supportsSeparateKeyPassword(dstType);
         char[] newStorePass = req.storePassword.toCharArray();
@@ -526,9 +527,9 @@ public final class KeystoreManager {
 
             String signingPass = effectiveKeyPassword(signing, req.storePassword, separate);
             if (signingActual == null || check.getKey(signingActual, signingPass.toCharArray()) == null)
-                throw new IOException("Verification failed, nothing was changed");
+                throw new IOException(context.getString(R.string.verification_failed_nothing_changed));
 
-            if (!tmp.renameTo(newFile)) throw new IOException("Can't write the keystore file");
+            if (!tmp.renameTo(newFile)) throw new IOException(context.getString(R.string.cant_write_keystore_file));
             if (!newFile.equals(oldFile)) oldFile.delete();
 
             item.name = req.name;

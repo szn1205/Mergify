@@ -1,6 +1,9 @@
 package com.szn.merger.Features.Signing.Keystore;
 
+import android.content.Context;
 import android.util.Log;
+
+import com.szn.merger.R;
 
 import org.bouncycastle.asn1.x500.X500Name;
 import org.bouncycastle.asn1.x500.X500NameBuilder;
@@ -286,20 +289,20 @@ public final class KeystoreGenerator {
         throw first;
     }
 
-    public KeystoreManager.Item generate(File directory) throws Exception {
-        if (entries.isEmpty()) throw new IllegalArgumentException("At least one entry is required");
+    public KeystoreManager.Item generate(Context context, File directory) throws Exception {
+        if (entries.isEmpty()) throw new IllegalArgumentException(context.getString(R.string.at_least_one_entry_required));
 
         Set<String> seen = new HashSet<>();
         List<String> aliasList = new ArrayList<>();
         for (Entry e : entries) {
-            if (e.alias.isEmpty()) throw new IllegalArgumentException("Alias required");
+            if (e.alias.isEmpty()) throw new IllegalArgumentException(context.getString(R.string.alias_required));
             if (!seen.add(e.alias.toLowerCase(Locale.ROOT)))
-                throw new IllegalArgumentException("Duplicate alias: " + e.alias);
+                throw new IllegalArgumentException(context.getString(R.string.duplicate_alias, e.alias));
             aliasList.add(e.alias);
         }
 
         if (!directory.exists() && !directory.mkdirs())
-            throw new IllegalStateException("Cannot create directory");
+            throw new IllegalStateException(context.getString(R.string.cannot_create_directory));
 
         String id = UUID.randomUUID().toString();
         String extension = extensionFor(keystoreType);
@@ -309,7 +312,7 @@ public final class KeystoreGenerator {
 
         String fileName = baseName + extension;
         File output = new File(directory, fileName);
-        if (output.exists()) throw new IllegalStateException("\"" + fileName + "\" already exists");
+        if (output.exists()) throw new IllegalStateException(context.getString(R.string.file_already_exists, fileName));
 
         Log.d("KEYSTORE", "Output: " + output.getAbsolutePath());
         Log.d("KEYSTORE", "type=" + keystoreType + " aliases=" + aliasList);

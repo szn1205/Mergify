@@ -1,4 +1,4 @@
-<resources>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="app_header" translatable="false">Mergify</string>
     <string name="paste_path">Paste the path here</string>
     <string name="merge_button">Merge</string>
@@ -403,7 +403,8 @@
         <item>Level 7 (High Compression)</item>
         <item>Level 8 (Higher Compression)</item>
         <item>Level 9 (Maximum Compression)</item>
-    </string-array>    <string name="yes">Yes</string>
+    </string-array>
+    <string name="yes">Yes</string>
     <string name="no">No</string>
     <string name="unknown">Unknown</string>
     <string name="not_signed">Not Signed</string>
@@ -635,4 +636,318 @@
         <item>30 Years</item>
         <item>50 Years</item>
     </string-array>
+    <string name="keystore_password_helper">The password used to open the keystore.</string>
+    <string name="keystore_edit">Edit</string>
+    <string name="keystore_info">Info</string>
+    <string name="keystore_export">Export</string>
+    <string name="keystore_delete">Delete</string>
+    <string name="entries">Entries</string>
+    <string name="entries_subtitle">Manage the keys in this keystore.</string>
+    <string name="add_entry">Add entry</string>
+    <string name="delete_entry">Delete entry</string>
+    <string name="key_password">Key Password</string>
+    <string name="key_password_hint">Key password</string>
+    <string name="key_password_helper">Leave empty to use the keystore password. Minimum 6 characters.</string>
+    <string name="alias_helper">Choose or type a key alias.</string>
+
+    <string name="about_title">About</string>
+    <string name="about_version_default">Version 1.0.0 (1)</string>
+    <string name="about_description">Mergify combines split APKs into a single APK that is easier to back up, move and install.\n\nApps are often delivered in several parts, such as a base APK plus extra files for your device\'s architecture, screen density and language. Mergify puts those parts together, signs the result and helps you install it, all on your own device.</string>
+    <string name="about">About</string>
+    <string name="developer_name">szn1205</string>
+    <string name="developer_subtitle">Creator of Mergify</string>
+    <string name="source_code">Source code</string>
+    <string name="view_repository">View the repository</string>
+    <string name="donate">Donate</string>
+    <string name="donate_subtitle">Support Mergify via SociaBuzz</string>
+    <string name="license">License</string>
+    <string name="license_subtitle">Apache License 2.0</string>
+    <string name="disclaimer">Disclaimer</string>
+    <string name="disclaimer_description">Mergify is a tool for merging split APKs into a single APK for personal use, such as backup, testing, and installing on your own devices.\n\nOnly use it on apps you own or have permission to modify. Do not use it for piracy, redistributing other people\'s apps, or any unlawful activity.\n\nYou are responsible for how you use Mergify. The developer does not endorse misuse and, to the extent permitted by law, is not liable for it. The app is provided as is, without warranty.</string>
+    <string name="title_appearance">Appearance</string>
+    <string name="title_device_installation">Device &amp; Installation</string>
+    <string name="settings_version_default">Version 3.0.0</string>
+    <string name="last_checked_never">Last checked: never</string>
+    <string name="whats_new">What\'s new</string>
+    <string name="check_updates">Check updates</string>
+    <string name="checking">Checking...</string>
+    <string name="about_mergify">About Mergify</string>
+    <string name="credits_and_more">Credits and more</string>
+    <string name="preferences">Preferences</string>
+    <string name="general_subtitle">Language, behavior, and more</string>
+    <string name="appearance_subtitle">Theme, colors, and interface</string>
+    <string name="merging">Merging</string>
+    <string name="device_installation_subtitle">Auto detect, installation settings</string>
+    <string name="apk_signing">APK Signing</string>
+    <string name="apk_signing_subtitle">Keystore and signature options</string>
+    <string name="processing_subtitle">Compression, extraction, and more</string>
+    <string name="files_and_storage">Files &amp; Storage</string>
+    <string name="files_and_storage_subtitle">Output directory, temporary files</string>
+    <string name="history">History</string>
+    <string name="history_subtitle">Manage your history and logs</string>
+    <string name="back">Back</string>
+    <string name="report_a_bug">Report a Bug</string>
+    <string name="search_settings">Search settings</string>
+    <string name="accent_color">Accent color</string>
+    <string name="use_system_color">Use system color</string>
+
+    <string-array name="accent_names">
+        <item>Default</item>
+        <item>Blue</item>
+        <item>Teal</item>
+        <item>Green</item>
+        <item>Yellow</item>
+        <item>Orange</item>
+        <item>Red</item>
+        <item>Pink</item>
+        <item>Purple</item>
+        <item>Indigo</item>
+        <item>Cyan</item>
+        <item>Brown</item>
+    </string-array>
+
+    <string name="tap_copy_info">Tap a value to copy it, or long-press to select and copy specific text.</string>
+    <string name="section_app">APP</string>
+    <string name="section_output">OUTPUT</string>
+    <string name="section_manifest">MANIFEST</string>
+    <string name="permissions">Permissions</string>
+    <string name="metadata">Metadata</string>
+    <string name="section_security">SECURITY</string>
+    <string name="section_flags">FLAGS</string>
+    <string name="section_installed_info">INSTALLED INFO</string>
+    <string name="close">Close</string>
+    <string name="copy_all">Copy all</string>
+    <string name="at_least_1_option_selected">At least 1 option selected</string>
+    <string name="reorder_helper">Check to include, drag to reorder</string>
+    <string name="reset_order">Reset order</string>
+    <string name="edit_keystore">Edit Keystore</string>
+    <string name="section_general">GENERAL</string>
+    <string name="hint_keystore_name_edit">Keystore name</string>
+    <string name="hint_file_name">File name</string>
+    <string name="hint_keystore_password_edit">Keystore password</string>
+    <string name="section_format">FORMAT</string>
+    <string name="current">Current</string>
+    <string name="convert_to">Convert to</string>
+    <string name="keep">Keep</string>
+    <string name="convert_format_info">Pick a format to convert the file. Key and certificate stay the same, so fingerprints do not change.</string>
+    <string name="keystore_edit_info">Changing an alias or a password rewrites the keystore file.</string>
+    <string name="tap_to_change">Tap to change</string>
+    <string name="import_entries_info">All entries will be imported. Entries without the correct password are kept but can\'t be used for signing.</string>
+    <string name="type">Type</string>
+    <string name="next_expiry">Next expiry</string>
+    <string name="date_added">Date Added</string>
+    <string name="last_modified">Last Modified</string>
+    <string name="section_entry">ENTRY</string>
+    <string name="section_key">KEY</string>
+    <string name="section_issued_to">ISSUED TO (SUBJECT)</string>
+    <string name="common_name_cn">Common Name (CN)</string>
+    <string name="organization_o">Organization (O)</string>
+    <string name="org_unit_ou">Org Unit (OU)</string>
+    <string name="locality_l">Locality (L)</string>
+    <string name="state_st">State (ST)</string>
+    <string name="country_c">Country (C)</string>
+    <string name="section_issued_by">ISSUED BY (ISSUER)</string>
+    <string name="section_validity">VALIDITY</string>
+    <string name="validity_status">Validity Status</string>
+    <string name="certificate_version">Certificate Version</string>
+    <string name="serial_number">Serial Number</string>
+    <string name="section_fingerprints">FINGERPRINTS</string>
+    <string name="sha1_fingerprint">SHA-1 Fingerprint</string>
+    <string name="sha256_fingerprint">SHA-256 Fingerprint</string>
+    <string name="section_additional">ADDITIONAL</string>
+    <string name="private_key_availability">Private Key Availability</string>
+    <string name="public_key">Public Key</string>
+    <string name="certificate_signature">Certificate Signature</string>
+    <string name="subject_alternative_names">Subject Alternative Names (SAN)</string>
+    <string name="copy">Copy</string>
+    <string name="clear">Clear</string>
+    <string name="sort">Sort</string>
+    <string name="delete_keystore_title">Delete keystore?</string>
+    <string name="delete_keystore_message">This can\'t be undone. Apps signed with this key can\'t be updated using a different one.</string>
+    <string name="browse_directory">Browse directory</string>
+    <string name="leave_empty_original_path">Leave empty to use the original path automatically.</string>
+    <string name="custom_validity">Custom Validity</string>
+    <string name="set_validity_start_expiry">Set when the certificate starts and expires.</string>
+    <string name="start">START</string>
+    <string name="date">Date</string>
+    <string name="select_date">Select date</string>
+    <string name="time">Time</string>
+    <string name="select_time">Select time</string>
+    <string name="expiry">EXPIRY</string>
+    <string name="selected_alias_used_for_signing">This selected alias will be used for signing</string>
+    <string name="drag_to_reorder">Drag to reorder</string>
+    <string name="locked">Locked</string>
+    <string name="leave_empty_use_keystore_password">Leave empty to use keystore password</string>
+    <string name="section_install">INSTALL</string>
+    <string name="more_options">More options</string>
+    <string name="theme">Theme</string>
+    <string name="system_default">System default</string>
+    <string name="options">Options</string>
+    <string name="stop">Stop</string>
+    <string name="extracting_please_wait">Extracting, please wait...</string>
+    <string name="path_field_is_empty">Path field is empty!</string>
+    <string name="path_invalid_toast">Path invalid</string>
+    <string name="path_valid_toast">Path valid</string>
+    <string name="search_apps_count">Search %1$d %2$s</string>
+    <string name="app_single">app</string>
+    <string name="apps_plural">apps</string>
+
+    <string-array name="sort_options">
+        <item>Name (A–Z)</item>
+        <item>Name (Z–A)</item>
+        <item>Size (largest)</item>
+        <item>Size (smallest)</item>
+        <item>Most splits</item>
+        <item>Recently updated</item>
+    </string-array>
+
+    <string name="sort_name_asc">Name (A–Z)</string>
+    <string name="sort_name_desc">Name (Z–A)</string>
+    <string name="sort_size_desc">Size (largest)</string>
+    <string name="sort_size_asc">Size (smallest)</string>
+    <string name="sort_splits_desc">Most splits</string>
+    <string name="sort_updated_desc">Recently updated</string>
+
+    <string name="splits_meta_format">%1$d splits · %2$s</string>
+    <string name="output_file_not_found">Output file not found</string>
+    <string name="failed_with_message">Failed: %1$s</string>
+    <string name="no_logs_to_copy">No logs to copy</string>
+    <string name="logs_copied">Logs copied</string>
+    <string name="merge_in_progress">Merge is still in progress, please wait a moment.</string>
+    <string name="failed_create_output_file">Failed to create output file</string>
+    <string name="failed_open_output_stream">Failed to open output stream</string>
+    <string name="failed_delete_existing_output">Failed to delete existing output: %1$s</string>
+    <string name="failed_rename_merged_apk">Failed to rename merged APK to: %1$s</string>
+    <string name="success_with_name">Success: %1$s</string>
+    <string name="out_of_memory">Out of memory (file terlalu besar)</string>
+    <string name="cant_open_file">Can\'t open file</string>
+    <string name="theme_mode_system_default">System default</string>
+    <string name="theme_mode_pure_black">Pure black</string>
+    <string name="theme_info_message">Accent color: used for buttons, switches, and highlights.\n\nUse system color: takes the accent color from your wallpaper instead of a preset.\n\nMaterial You: also tints backgrounds and cards with the accent color. When off, they stay neutral.\n\nThese need Android 12 or newer.</string>
+    <string name="custom_selected_count">Custom: %1$d selected</string>
+    <string name="output_info_message">Output directory: where merged APKs are saved. Leave it empty to save next to the original file.\n\nFile name format: choose the prefix, suffix, and parts of the file name.</string>
+    <string name="options_info_message">Extract Native Libs: native libraries are unpacked on install. The APK can be smaller, but the installed app takes more space.\n\nCompression level: 1 is fastest, 9 gives the smallest file but is slower.</string>
+    <string name="path_error_access_revoked">Access revoked, pick again</string>
+    <string name="path_error_folder_not_found">Folder not found</string>
+    <string name="path_error_not_a_folder">Not a folder</string>
+    <string name="path_error_no_write_access">No write access</string>
+    <string name="path_error_must_start_with_slash">Path must start with /</string>
+    <string name="at_least_1_option_must_be_selected">At least 1 option must be selected</string>
+    <string name="signing_failed_with_message">Signing failed: %1$s</string>
+    <string name="private_key_not_found_debug">PrivateKey or Certificate not found inside debug.keystore!</string>
+    <string name="signing_info_message">Signing puts your signature on the merged APK. Android won\'t install an unsigned APK.\n\n• V1: needed for Android 6.0 and below\n• V2: Android 7.0+\n• V3 / V3.1: Android 9+ / 13+, supports key rotation\n• V4: Android 11+, incremental install</string>
+    <string name="keystore_info_message">A keystore holds your signing keys, protected by a password.\n\n• Generate: create a new one\n• Import: use one you already have\n\nBack it up. If you lose the file or password, you can\'t sign updates with the same key.</string>
+    <string name="required">Required</string>
+    <string name="contains_invalid_characters">Contains invalid characters</string>
+    <string name="at_least_6_characters">At least 6 characters</string>
+    <string name="password_doesnt_match">Password doesn\'t match</string>
+    <string name="keystore_created">Keystore created: %1$s</string>
+    <string name="alias_already_used">Alias already used</string>
+    <string name="use_2_letters_country">Use 2 letters (e.g. ID, US)</string>
+    <string name="country_must_be_2_letters">\"%1$s\": country must be 2 letters</string>
+    <string name="invalid_validity_period">\"%1$s\": invalid validity period</string>
+    <string name="select_keystore_first">Select keystore first</string>
+    <string name="password_required">Password required</string>
+    <string name="imported_type">Imported (%1$s)</string>
+    <string name="import_failed">Import failed</string>
+    <string name="entries_count">%1$d entries</string>
+    <string name="ready">Ready</string>
+    <string name="wrong_key_password">Wrong key password</string>
+    <string name="cannot_delete_old_temp_file">Cannot delete old temp file: %1$s</string>
+    <string name="cannot_replace_apk">Cannot replace %1$s</string>
+    <string name="cannot_move_signed_apk">Cannot move signed APK into place: %1$s</string>
+    <string name="input_output_must_be_different">Input and output APK must be different files</string>
+    <string name="no_signing_scheme_enabled">No signing scheme enabled. Pick at least one in Signature schemes.</string>
+    <string name="v4_needs_v2_or_v3">V4 needs V2 or V3 to be enabled as well.</string>
+    <string name="max_entries_reached">Max %1$d entries</string>
+    <string name="entry_removed_press_save">Entry removed, press Save to apply</string>
+    <string name="custom">Custom</string>
+    <string name="select_start_date">Select start date</string>
+    <string name="select_start_time">Select start time</string>
+    <string name="select_expiry_date">Select expiry date</string>
+    <string name="select_expiry_time">Select expiry time</string>
+    <string name="expiry_must_be_after_start">Expiry must be after start</string>
+    <string name="until_date">Until %1$s</string>
+    <string name="at_least_one_entry_required">At least one entry is required</string>
+    <string name="alias_required">Alias required</string>
+    <string name="duplicate_alias">Duplicate alias: %1$s</string>
+    <string name="cannot_create_directory">Cannot create directory</string>
+    <string name="file_already_exists">\"%1$s\" already exists</string>
+    <string name="cannot_read_selected_file">Cannot read the selected file</string>
+    <string name="jceks_not_supported">JCEKS keystores are not supported</string>
+    <string name="wrong_keystore_password_or_corrupt">Wrong keystore password, or the JKS file is corrupted</string>
+    <string name="cannot_open_keystore_error">Cannot open keystore: wrong password or unsupported format</string>
+    <string name="keystore_password_required">Keystore password required</string>
+    <string name="no_private_key_entry_found">No private key entry found in this keystore</string>
+    <string name="unlock_at_least_one_key">Unlock at least one key to import</string>
+    <string name="this_key_is_locked">This key is locked</string>
+    <string name="builtin_key_cant_be_edited">The built-in key can\'t be edited</string>
+    <string name="keystore_needs_at_least_one_entry">A keystore needs at least one entry</string>
+    <string name="unlock_first_or_remove">Unlock \"%1$s\" first, or remove it</string>
+    <string name="a_file_with_this_name_already_exists">A file with this name already exists</string>
+    <string name="keystore_has_no_key_entries">This keystore has no key entries</string>
+    <string name="cant_unlock_key_with_saved_password">Can\'t unlock key \"%1$s\" with the saved password</string>
+    <string name="verification_failed_nothing_changed">Verification failed, nothing was changed</string>
+    <string name="cant_write_keystore_file">Can\'t write the keystore file</string>
+    <string name="extracting_app_name">Extracting %1$s…</string>
+    <string name="builtin_key_cant_be_deleted">The built-in debug key can\'t be deleted</string>
+    <string name="cant_open_editor_here">Can\'t open the editor here</string>
+    <string name="converting_type_info">Converting %1$s to %2$s. Key and certificate stay the same, so fingerprints do not change.</string>
+    <string name="single_password_info"> %1$s uses one password for the whole file, so key passwords will be the same as the keystore password.</string>
+    <string name="name_cant_be_empty">Name can\'t be empty</string>
+    <string name="file_name_cant_be_empty">File name can\'t be empty</string>
+    <string name="file_name_invalid_characters">File name contains invalid characters</string>
+    <string name="keystore_updated">Keystore updated</string>
+    <string name="keystore_file_not_found">Keystore file not found</string>
+    <string name="no_certificate_found">No certificate found</string>
+    <string name="available">Available</string>
+    <string name="cert_single">1 cert</string>
+    <string name="cert_plural">%1$d certs</string>
+    <string name="label_copied">%1$s copied</string>
+    <string name="keystore_file_not_found_exclamation">Keystore file not found!</string>
+    <string name="cant_create_folder">Can\'t create folder</string>
+    <string name="share_keystore">Share keystore</string>
+    <string name="share_failed">Share failed: %1$s</string>
+    <string name="copied">Copied</string>
+    <string name="permissions_help">Dangerous permissions need the user\'s approval. Tap to copy, long-press to select.</string>
+    <string name="receivers_help">Exported receivers can get broadcasts from other apps. Tap to copy, long-press to select.</string>
+    <string name="providers_help">Exported providers can be accessed by other apps. Tap to copy, long-press to select.</string>
+    <string name="activities_help">Exported activities can be opened by other apps. Tap to copy, long-press to select.</string>
+    <string name="services_help">Exported services can be started by other apps. Tap to copy, long-press to select.</string>
+    <string name="metadata_title">Metadata</string>
+    <string name="metadata_help">Application metadata from the manifest. Tap to copy, long-press to select.</string>
+    <string name="search_permissions">Search permissions</string>
+    <string name="search_receivers">Search receivers</string>
+    <string name="search_providers">Search providers</string>
+    <string name="search_activities">Search activities</string>
+    <string name="search_services">Search services</string>
+    <string name="search_metadata">Search metadata</string>
+    <string name="dangerous">Dangerous</string>
+    <string name="normal">Normal</string>
+    <string name="signature">Signature</string>
+    <string name="other_filter">Other</string>
+    <string name="all">All</string>
+    <string name="exported">Exported</string>
+    <string name="private_visibility">Private</string>
+    <string name="version_format">Version %1$s (%2$d)</string>
+    <string name="no_notes">No notes</string>
+    <string name="no_releases_yet">No releases yet</string>
+    <string name="failed_load_changelog">Failed to load changelog. Check your connection.</string>
+    <string name="last_checked_format">Last checked: %1$s</string>
+    <string name="never">never</string>
+    <string name="check_failed">Check failed</string>
+    <string name="update_available">Update available</string>
+    <string name="up_to_date">Up to date</string>
+    <string name="whats_new_header">What\'s new:\n</string>
+    <string name="download_now">Download now</string>
+    <string name="no_browser_found">No browser found</string>
+    <string name="please_allow_storage_access">Please allow storage access.</string>
+
+    <string name="splits_count_format">%1$d %2$s</string>
+    <string name="splits_header_format">SPLITS · %1$d</string>
+    <string name="label_package">Package</string>
+    <string name="label_version">Version</string>
+    <string name="label_build">Build</string>
+    <string name="label_installed">Installed</string>
+    <string name="label_updated">Updated</string>
 </resources>

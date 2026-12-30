@@ -122,7 +122,7 @@ public class FormatNameReorderAdapter extends RecyclerView.Adapter<FormatNameReo
         Item item = items.get(position);
 
         if (item.enabled && countEnabled() <= 1) {
-            Toast.makeText(context, "At least 1 option must be selected", Toast.LENGTH_SHORT).show();
+            Toast.makeText(context, context.getString(R.string.at_least_1_option_must_be_selected), Toast.LENGTH_SHORT).show();
             return;
         }
 

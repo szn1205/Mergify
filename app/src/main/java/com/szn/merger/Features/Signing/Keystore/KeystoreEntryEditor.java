@@ -252,8 +252,8 @@ public final class KeystoreEntryEditor {
             State e = entries.get(i);
 
             String aliasError = null;
-            if (e.alias.isEmpty()) aliasError = "Required";
-            else if (!seen.add(e.alias.toLowerCase(Locale.ROOT))) aliasError = "Alias already used";
+            if (e.alias.isEmpty()) aliasError = activity.getString(R.string.required);
+            else if (!seen.add(e.alias.toLowerCase(Locale.ROOT))) aliasError = activity.getString(R.string.alias_already_used);
 
             if (aliasError != null) {
                 goTo(i);
@@ -264,7 +264,7 @@ public final class KeystoreEntryEditor {
 
             if (separateKeyPassword && !e.keyPassword.isEmpty() && e.keyPassword.length() < 6) {
                 goTo(i);
-                errKeyPassword.setText("At least 6 characters");
+                errKeyPassword.setText(activity.getString(R.string.at_least_6_characters));
                 errKeyPassword.setVisibility(View.VISIBLE);
                 keyPasswordInput.requestFocus();
                 return false;
@@ -273,15 +273,15 @@ public final class KeystoreEntryEditor {
             if (e.isNew()) {
                 if (!e.c.isEmpty() && e.c.length() != 2) {
                     goTo(i);
-                    cInput.setError("Use 2 letters (e.g. ID, US)");
+                    cInput.setError(activity.getString(R.string.use_2_letters_country));
                     cInput.requestFocus();
-                    toast("\"" + e.alias + "\": country must be 2 letters");
+                    toast(activity.getString(R.string.country_must_be_2_letters, e.alias));
                     return false;
                 }
 
                 if (e.validityRange() == null) {
                     goTo(i);
-                    toast("\"" + e.alias + "\": invalid validity period");
+                    toast(activity.getString(R.string.invalid_validity_period, e.alias));
                     return false;
                 }
             }
@@ -417,7 +417,7 @@ public final class KeystoreEntryEditor {
             if (entries.isEmpty()) return;
 
             if (entries.size() >= MAX_ENTRIES) {
-                toast("Max " + MAX_ENTRIES + " entries");
+                toast(activity.getString(R.string.max_entries_reached, MAX_ENTRIES));
                 return;
             }
 
@@ -438,6 +438,7 @@ public final class KeystoreEntryEditor {
             bind();
 
             if (onEntryRemoved != null) onEntryRemoved.run();
+            toast(activity.getString(R.string.entry_removed_press_save));
         });
     }
 
@@ -616,7 +617,7 @@ public final class KeystoreEntryEditor {
 
         validityDropdown.setOptions(activity.getResources().getStringArray(R.array.validity_options));
         validityDropdown.setDefaultOption(e.customValidity && e.customSummary != null ? e.customSummary : e.validity);
-        validityDropdown.setCustomAction("Custom", this::showCustomValidityDialog);
+        validityDropdown.setCustomAction(activity.getString(R.string.custom), this::showCustomValidityDialog);
 
         validityDropdown.setOnDismissListener(() -> {
             if (binding || entries.isEmpty()) return;
@@ -687,16 +688,16 @@ public final class KeystoreEntryEditor {
         updateDatePreview(expiryDatePreview, expiry);
         updateTimePreview(expiryTimePreview, expiry);
 
-        startDateCard.setOnClickListener(v -> pickDate("Select start date", start, startDatePreview, "START_DATE"));
-        startTimeCard.setOnClickListener(v -> pickTime("Select start time", start, startTimePreview, "START_TIME"));
-        expiryDateCard.setOnClickListener(v -> pickDate("Select expiry date", expiry, expiryDatePreview, "EXPIRY_DATE"));
-        expiryTimeCard.setOnClickListener(v -> pickTime("Select expiry time", expiry, expiryTimePreview, "EXPIRY_TIME"));
+        startDateCard.setOnClickListener(v -> pickDate(activity.getString(R.string.select_start_date), start, startDatePreview, "START_DATE"));
+        startTimeCard.setOnClickListener(v -> pickTime(activity.getString(R.string.select_start_time), start, startTimePreview, "START_TIME"));
+        expiryDateCard.setOnClickListener(v -> pickDate(activity.getString(R.string.select_expiry_date), expiry, expiryDatePreview, "EXPIRY_DATE"));
+        expiryTimeCard.setOnClickListener(v -> pickTime(activity.getString(R.string.select_expiry_time), expiry, expiryTimePreview, "EXPIRY_TIME"));
 
         dialogView.findViewById(R.id.btnCancel).setOnClickListener(v -> dialog.dismiss());
 
         dialogView.findViewById(R.id.btnOk).setOnClickListener(v -> {
             if (!expiry.after(start)) {
-                toast("Expiry must be after start");
+                toast(activity.getString(R.string.expiry_must_be_after_start));
                 return;
             }
 
@@ -704,8 +705,8 @@ public final class KeystoreEntryEditor {
             e.customExpiry.setTimeInMillis(expiry.getTimeInMillis());
             e.customValidity = true;
 
-            e.customSummary = "Until " + new SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
-                    .format(e.customExpiry.getTime());
+            e.customSummary = activity.getString(R.string.until_date, new SimpleDateFormat("dd MMM yyyy", Locale.getDefault())
+                    .format(e.customExpiry.getTime()));
 
             validityDropdown.setDefaultOption(e.customSummary);
             dialog.dismiss();

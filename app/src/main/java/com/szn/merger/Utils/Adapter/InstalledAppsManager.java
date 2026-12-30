@@ -28,13 +28,12 @@ import android.widget.TextView;
 
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
-
-import com.szn.merger.Utils.Helpers.Utils;
 import androidx.recyclerview.widget.SimpleItemAnimator;
 
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.card.MaterialCardView;
 import com.szn.merger.R;
+import com.szn.merger.Utils.Helpers.Utils;
 
 import java.io.File;
 import java.io.FileInputStream;
@@ -365,7 +364,7 @@ public class InstalledAppsManager {
         final String appLabel = getAppLabel(app);
 
         if (listener != null) {
-            mainHandler.post(() -> listener.onAppExtractionStart("Extracting " + appLabel + "…"));
+            mainHandler.post(() -> listener.onAppExtractionStart(context.getString(R.string.extracting_app_name, appLabel)));
         }
 
         new Thread(() -> {
@@ -603,7 +602,7 @@ public class InstalledAppsManager {
             holder.appName.setText(manager.getAppLabel(app));
             holder.appIcon.setImageDrawable(manager.getAppIcon(app));
             holder.appSize.setText(manager.getFormattedSize(app));
-            holder.appSplits.setText(splitCount + " " + context.getString(R.string.splits));
+            holder.appSplits.setText(context.getString(R.string.splits_count_format, splitCount, context.getString(R.string.splits)));
             holder.appSplits.setOnClickListener(v -> holder.itemView.performClick());
 
             bindExpandState(holder, position);
@@ -673,14 +672,14 @@ public class InstalledAppsManager {
             holder.expandContent.setVisibility(expanded ? View.VISIBLE : View.GONE);
 
             if (expanded) {
-                holder.infoPackage.setText(row("Package", manager.getPackageName(app)));
-                holder.infoVersion.setText(row("Version", manager.getVersionName(app)));
-                holder.infoVersionCode.setText(row("Build", String.valueOf(manager.getVersionCode(app))));
-                holder.infoMinSdk.setText(row("Min SDK", String.valueOf(manager.getMinSdk(app))));
-                holder.infoTargetSdk.setText(row("Target SDK", String.valueOf(manager.getTargetSdk(app))));
-                holder.infoInstalled.setText(row("Installed", InstalledAppsManager.formatDate(manager.getInstallTime(app))));
-                holder.infoUpdated.setText(row("Updated", InstalledAppsManager.formatDate(manager.getUpdateTime(app))));
-                holder.splitHeader.setText("SPLITS · " + splitCount);
+                holder.infoPackage.setText(row(context.getString(R.string.label_package), manager.getPackageName(app)));
+                holder.infoVersion.setText(row(context.getString(R.string.label_version), manager.getVersionName(app)));
+                holder.infoVersionCode.setText(row(context.getString(R.string.label_build), String.valueOf(manager.getVersionCode(app))));
+                holder.infoMinSdk.setText(row(context.getString(R.string.min_sdk), String.valueOf(manager.getMinSdk(app))));
+                holder.infoTargetSdk.setText(row(context.getString(R.string.target_sdk), String.valueOf(manager.getTargetSdk(app))));
+                holder.infoInstalled.setText(row(context.getString(R.string.label_installed), InstalledAppsManager.formatDate(manager.getInstallTime(app))));
+                holder.infoUpdated.setText(row(context.getString(R.string.label_updated), InstalledAppsManager.formatDate(manager.getUpdateTime(app))));
+                holder.splitHeader.setText(context.getString(R.string.splits_header_format, splitCount));
 
                 holder.splitList.removeAllViews();
                 if (app.splitSourceDirs != null) {

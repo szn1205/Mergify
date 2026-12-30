@@ -13,7 +13,7 @@
         android:layout_height="?attr/actionBarSize"
         app:navigationIcon="@drawable/ic_arrow_left"
         app:navigationIconTint="?attr/colorOnSurface"
-        app:title="About"
+        app:title="@string/about"
         app:titleCentered="true" />
 
     <androidx.core.widget.NestedScrollView
@@ -50,7 +50,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="16dp"
                 android:gravity="center"
-                android:text="Mergify"
+                android:text="@string/mergify"
                 android:textAppearance="?attr/textAppearanceHeadlineMedium" />
 
             <TextView
@@ -58,7 +58,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:gravity="center"
-                android:text="Version 1.0.0 (1)"
+                android:text="@string/about_version_default"
                 android:textColor="?attr/colorOnSurfaceVariant"
                 android:textSize="13sp" />
 
@@ -74,7 +74,7 @@
                     android:layout_height="wrap_content"
                     android:lineSpacingExtra="4dp"
                     android:padding="16dp"
-                    android:text="Mergify combines split APKs into a single APK that is easier to back up, move and install.\n\nApps are often delivered in several parts, such as a base APK plus extra files for your device\'s architecture, screen density and language. Mergify puts those parts together, signs the result and helps you install it, all on your own device."
+                    android:text="@string/about_description"
                     android:textColor="?attr/colorOnSurfaceVariant"
                     android:textSize="14sp" />
             </com.google.android.material.card.MaterialCardView>
@@ -85,7 +85,7 @@
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="24dp"
                 android:layout_marginBottom="8dp"
-                android:text="About"
+                android:text="@string/about"
                 android:textColor="?attr/colorPrimary"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -97,8 +97,8 @@
                 android:layout_height="wrap_content"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
                 app:rowIcon="@drawable/ic_code"
-                app:rowTitle="szn1205"
-                app:rowSubtitle="Creator of Mergify" />
+                app:rowTitle="@string/developer_name"
+                app:rowSubtitle="@string/developer_subtitle" />
 
             <com.szn.merger.Utils.CustomView.ChevronRowView
                 android:id="@+id/rowSource"
@@ -108,8 +108,8 @@
                 android:layout_marginTop="1dp"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
                 app:rowIcon="@drawable/ic_github"
-                app:rowTitle="Source code"
-                app:rowSubtitle="View the repository" />
+                app:rowTitle="@string/source_code"
+                app:rowSubtitle="@string/view_repository" />
 
             <com.szn.merger.Utils.CustomView.ChevronRowView
                 android:id="@+id/rowDonate"
@@ -119,8 +119,8 @@
                 android:layout_marginTop="1dp"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
                 app:rowIcon="@drawable/ic_donate"
-                app:rowTitle="Donate"
-                app:rowSubtitle="Support Mergify via SociaBuzz" />
+                app:rowTitle="@string/donate"
+                app:rowSubtitle="@string/donate_subtitle" />
 
             <com.szn.merger.Utils.CustomView.ChevronRowView
                 android:id="@+id/rowLicense"
@@ -130,8 +130,8 @@
                 android:layout_marginTop="1dp"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
                 app:rowIcon="@drawable/ic_license"
-                app:rowTitle="License"
-                app:rowSubtitle="Apache License 2.0" />
+                app:rowTitle="@string/license"
+                app:rowSubtitle="@string/license_subtitle" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -139,7 +139,7 @@
                 android:layout_marginStart="16dp"
                 android:layout_marginTop="24dp"
                 android:layout_marginBottom="8dp"
-                android:text="Disclaimer"
+                android:text="@string/disclaimer"
                 android:textColor="?attr/colorPrimary"
                 android:textSize="14sp"
                 android:textStyle="bold" />
@@ -155,7 +155,7 @@
                     android:layout_height="wrap_content"
                     android:lineSpacingExtra="4dp"
                     android:padding="16dp"
-                    android:text="Mergify is a tool for merging split APKs into a single APK for personal use, such as backup, testing, and installing on your own devices.\n\nOnly use it on apps you own or have permission to modify. Do not use it for piracy, redistributing other people\'s apps, or any unlawful activity.\n\nYou are responsible for how you use Mergify. The developer does not endorse misuse and, to the extent permitted by law, is not liable for it. The app is provided as is, without warranty."
+                    android:text="@string/disclaimer_description"
                     android:textColor="?attr/colorOnSurfaceVariant"
                     android:textSize="13sp" />
             </com.google.android.material.card.MaterialCardView>

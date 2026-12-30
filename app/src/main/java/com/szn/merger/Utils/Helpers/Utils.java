@@ -34,6 +34,7 @@ import android.widget.EditText;
 import android.widget.Toast;
 
 import com.google.android.material.button.MaterialButton;
+import com.szn.merger.R;
 
 import java.util.function.Consumer;
 
@@ -237,7 +238,7 @@ public class Utils {
     }
 
     public static void requestStoragePermission(Activity activity) {
-        toast(activity, "Please allow storage access.");
+        toast(activity, activity.getString(R.string.please_allow_storage_access));
         try {
             Intent intent = new Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION);
             intent.setData(Uri.parse("package:" + activity.getPackageName()));

@@ -58,7 +58,7 @@
             android:layout_marginVertical="-12dp"
             android:layout_marginEnd="-12dp"
             android:background="@null"
-            android:contentDescription="Drag to reorder"
+            android:contentDescription="@string/drag_to_reorder"
             android:padding="12dp"
             android:src="@drawable/ic_drag"
             app:tint="?attr/colorOnSurface" />

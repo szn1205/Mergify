@@ -93,7 +93,7 @@
                     android:layout_weight="1"
                     android:layout_marginStart="12dp"
                     android:id="@+id/infoText"
-                    android:text="Tap a value to copy it, or long-press to select and copy specific text."
+                    android:text="@string/tap_copy_info"
                     android:textColor="?attr/colorOnSecondaryContainer"
                     android:textSize="13sp" />
             </LinearLayout>
@@ -126,7 +126,7 @@
                 android:layout_width="0dp"
                 android:layout_height="56dp"
                 android:layout_weight="1"
-                android:text="Close"
+                android:text="@string/close"
                 app:cornerRadius="16dp" />
 
             <com.google.android.material.button.MaterialButton
@@ -135,7 +135,7 @@
                 android:layout_height="56dp"
                 android:layout_marginStart="8dp"
                 android:layout_weight="1"
-                android:text="Copy all"
+                android:text="@string/copy_all"
                 app:cornerRadius="16dp"
                 app:icon="@drawable/ic_copy"
                 app:iconGravity="textStart" />

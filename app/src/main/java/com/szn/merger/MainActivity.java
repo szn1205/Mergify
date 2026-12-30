@@ -7,7 +7,9 @@ import android.content.ClipboardManager;
 import android.content.Intent;
 import android.content.pm.ApplicationInfo;
 import android.content.res.ColorStateList;
+import android.graphics.drawable.Drawable;
 import android.net.Uri;
+import android.os.Build;
 import android.os.Bundle;
 import android.os.Environment;
 import android.os.Handler;
@@ -79,7 +81,7 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
     private static final int INPUT_EMPTY = 0, INPUT_INVALID = 1, INPUT_VALID = 2, INPUT_EXTRACTING = 3;
     private int inputState = INPUT_EMPTY;
     private int pathCheckToken = 0;
-    private android.graphics.drawable.Drawable pendingAppIcon;
+    private Drawable pendingAppIcon;
     private String pendingAppVersion = "";
     private MaterialCardView btnMerge, btnExtract, bottomBar, inputCard, logCard, btnSettings, logBottom, shareBottom, detailsBottom, browseBottom;
     private EditText editFilePath;
@@ -123,7 +125,7 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
             if (running) bottomBar.setVisibility(View.GONE);
             refreshMergeLook();
             btnDelete.setImageResource(running ? R.drawable.ic_stop : R.drawable.ic_delete);
-            btnDelete.setContentDescription(running ? "Stop" : "Clear logs");
+            btnDelete.setContentDescription(running ? getString(R.string.stop) : getString(R.string.clear_logs));
         });
     }
 
@@ -204,15 +206,15 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
             if (mergeRunning) return;
 
             if (inputState == INPUT_EXTRACTING) {
-                Utils.toast(this, "Extracting, please wait...");
+                Utils.toast(this, getString(R.string.extracting_please_wait));
                 return;
             }
             if (inputState == INPUT_EMPTY) {
-                Utils.toast(this, "Path field is empty!");
+                Utils.toast(this, getString(R.string.path_field_is_empty));
                 return;
             }
             if (inputState == INPUT_INVALID) {
-                Utils.toast(this, "Path invalid");
+                Utils.toast(this, getString(R.string.path_invalid_toast));
                 return;
             }
 
@@ -298,7 +300,7 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
 
         List<ApplicationInfo> apps = InstalledAppsManager.getInstalledApps(this);
 
-        searchBar.setHint("Search " + apps.size() + (apps.size() == 1 ? " app" : " apps"));
+        searchBar.setHint(getString(R.string.search_apps_count, apps.size(), apps.size() == 1 ? getString(R.string.app_single) : getString(R.string.apps_plural)));
 
         skeletonListView.setLayoutManager(new LinearLayoutManager(this));
         appListView.setLayoutManager(new LinearLayoutManager(this));
@@ -329,8 +331,8 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
                     );
 
                     searchBar.setSortOptions(
-                            new String[]{"Name (A–Z)", "Name (Z–A)", "Size (largest)",
-                                    "Size (smallest)", "Most splits", "Recently updated"},
+                            new String[]{getString(R.string.sort_name_asc), getString(R.string.sort_name_desc), getString(R.string.sort_size_desc),
+                                    getString(R.string.sort_size_asc), getString(R.string.sort_splits_desc), getString(R.string.sort_updated_desc)},
                             0,
                             index -> {
                                 adapter.sort(index);
@@ -520,7 +522,7 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
         inputInfoRow.setVisibility(View.GONE);
     }
 
-    private void showInfo(boolean spinner, android.graphics.drawable.Drawable icon,
+    private void showInfo(boolean spinner, Drawable icon,
                           boolean tintIcon, boolean error, String title, String meta) {
         if (inputInfoRow.getVisibility() != View.VISIBLE) {
             animateInputLayout();
@@ -531,18 +533,18 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
             inputInfoRow.setVisibility(View.VISIBLE);
         }
 
-        int colorError = com.google.android.material.color.MaterialColors.getColor(
+        int colorError = MaterialColors.getColor(
                 inputInfoRow, androidx.appcompat.R.attr.colorError);
-        int colorPrimary = com.google.android.material.color.MaterialColors.getColor(
+        int colorPrimary = MaterialColors.getColor(
                 inputInfoRow, androidx.appcompat.R.attr.colorPrimary);
-        int colorText = com.google.android.material.color.MaterialColors.getColor(
+        int colorText = MaterialColors.getColor(
                 inputInfoRow, com.google.android.material.R.attr.colorOnSurface);
 
         inputInfoSpinner.setVisibility(spinner ? View.VISIBLE : View.GONE);
         inputInfoIcon.setVisibility(spinner ? View.GONE : View.VISIBLE);
         inputInfoIcon.setImageDrawable(icon);
         inputInfoIcon.setImageTintList(tintIcon
-                ? android.content.res.ColorStateList.valueOf(error ? colorError : colorPrimary)
+                ? ColorStateList.valueOf(error ? colorError : colorPrimary)
                 : null);
 
         inputInfoTitle.setText(title);
@@ -557,7 +559,7 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
     }
 
     private String metaOf(int splits, long bytes) {
-        return splits + " splits · " + InstalledAppsManager.formatSize(bytes);
+        return getString(R.string.splits_meta_format, splits, InstalledAppsManager.formatSize(bytes));
     }
 
     private void shareApk() {
@@ -576,7 +578,7 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
     private void browseApk() {
         File apk = MergeTaskManager.finalOutput;
         if (apk == null || !apk.exists()) {
-            Utils.toast(this, "Output file not found");
+            Utils.toast(this, getString(R.string.output_file_not_found));
             return;
         }
 
@@ -610,7 +612,7 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
         try {
             startActivity(chooser);
         } catch (ActivityNotFoundException | SecurityException e) {
-            Utils.toast(this, "Failed: " + e.getClass().getSimpleName());
+            Utils.toast(this, getString(R.string.failed_with_message, e.getClass().getSimpleName()));
         }
     }
 
@@ -641,11 +643,11 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
                 if (ok) {
                     setInputState(INPUT_VALID);
                     showInfo(false, ContextCompat.getDrawable(this, R.drawable.ic_rounded_check),
-                            true, false, "Path valid", metaOf(splits, size));
+                            true, false, getString(R.string.path_valid_toast), metaOf(splits, size));
                 } else {
                     setInputState(INPUT_INVALID);
-                    showInfo(false, androidx.core.content.ContextCompat.getDrawable(this, R.drawable.ic_cancel),
-                            true, true, "Path invalid", null);
+                    showInfo(false, ContextCompat.getDrawable(this, R.drawable.ic_cancel),
+                            true, true, getString(R.string.path_invalid_toast), null);
                 }
             });
         }).start();
@@ -663,13 +665,13 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
     private void copyAllLogs() {
         String logs = getAllLogs().trim();
         if (logs.isEmpty()) {
-            Utils.toast(this, "No logs to copy");
+            Utils.toast(this, getString(R.string.no_logs_to_copy));
             return;
         }
         ClipboardManager clipboardManager = (ClipboardManager) getSystemService(CLIPBOARD_SERVICE);
         clipboardManager.setPrimaryClip(ClipData.newPlainText("logs", logs));
-        if (android.os.Build.VERSION.SDK_INT < android.os.Build.VERSION_CODES.TIRAMISU) {
-            Utils.toast(this, "Logs copied");
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.TIRAMISU) {
+            Utils.toast(this, getString(R.string.logs_copied));
         }
     }
 

@@ -67,7 +67,7 @@
 
                         <TextView
                             android:id="@+id/txtVersion"
-                            android:text="Version 3.0.0"
+                            android:text="@string/settings_version_default"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="sans-serif-medium"
@@ -79,7 +79,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="sans-serif-medium"
-                            android:text="Last checked: never"
+                            android:text="@string/last_checked_never"
                             android:textColor="?attr/colorOnPrimary"
                             android:textSize="15sp" />
 
@@ -94,7 +94,7 @@
                                 style="@style/Widget.Material3.Button.OutlinedButton"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:text="What\'s new"
+                                android:text="@string/whats_new"
                                 android:textAllCaps="false"
                                 android:textColor="?attr/colorOnPrimary"
                                 app:cornerRadius="16dp"
@@ -114,7 +114,7 @@
                                     android:maxLines="1"
                                     android:paddingStart="8dp"
                                     android:paddingEnd="8dp"
-                                    android:text="Check updates"
+                                    android:text="@string/check_updates"
                                     android:textAllCaps="false"
                                     android:textColor="?attr/colorPrimary"
                                     app:backgroundTint="?attr/colorOnPrimary"
@@ -140,7 +140,7 @@
                                         android:layout_width="wrap_content"
                                         android:layout_height="wrap_content"
                                         android:fontFamily="sans-serif-medium"
-                                        android:text="Checking..."
+                                        android:text="@string/checking"
                                         android:textColor="?attr/colorPrimary"
                                         android:textSize="14sp"
                                         android:visibility="gone" />
@@ -157,8 +157,8 @@
                 android:layout_marginTop="8dp"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
                 app:rowIcon="@drawable/ic_info"
-                app:rowTitle="About Mergify"
-                app:rowSubtitle="Credits and more" />
+                app:rowTitle="@string/about_mergify"
+                app:rowSubtitle="@string/credits_and_more" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -167,7 +167,7 @@
                 android:layout_marginTop="24dp"
                 android:layout_marginBottom="8dp"
                 android:fontFamily="sans-serif-medium"
-                android:text="Preferences"
+                android:text="@string/preferences"
                 android:textColor="?attr/colorPrimary"
                 android:textSize="14sp" />
 
@@ -180,8 +180,8 @@
                 android:layout_marginTop="0dp"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
                 app:rowIcon="@drawable/ic_setting"
-                app:rowTitle="General"
-                app:rowSubtitle="Language, behavior, and more" />
+                app:rowTitle="@string/general_subheader"
+                app:rowSubtitle="@string/general_subtitle" />
 
             <com.szn.merger.Utils.CustomView.ChevronRowView
                 android:id="@+id/rowAppearance"
@@ -191,8 +191,8 @@
                 android:layout_marginTop="4dp"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
                 app:rowIcon="@drawable/ic_palette"
-                app:rowTitle="Appearance"
-                app:rowSubtitle="Theme, colors, and interface" />
+                app:rowTitle="@string/title_appearance"
+                app:rowSubtitle="@string/appearance_subtitle" />
 
             <TextView
                 android:layout_width="wrap_content"
@@ -201,7 +201,7 @@
                 android:layout_marginTop="24dp"
                 android:layout_marginBottom="8dp"
                 android:fontFamily="sans-serif-medium"
-                android:text="Merging"
+                android:text="@string/merging"
                 android:textColor="?attr/colorPrimary"
                 android:textSize="14sp" />
 
@@ -213,8 +213,8 @@
                 android:layout_marginTop="0dp"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
                 app:rowIcon="@drawable/ic_device_check"
-                app:rowTitle="Device &amp; Installation"
-                app:rowSubtitle="Auto detect, installation settings" />
+                app:rowTitle="@string/title_device_installation"
+                app:rowSubtitle="@string/device_installation_subtitle" />
 
             <com.szn.merger.Utils.CustomView.ChevronRowView
                 android:id="@+id/rowSigning"
@@ -224,8 +224,8 @@
                 android:layout_marginTop="4dp"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
                 app:rowIcon="@drawable/ic_key"
-                app:rowTitle="APK Signing"
-                app:rowSubtitle="Keystore and signature options" />
+                app:rowTitle="@string/apk_signing"
+                app:rowSubtitle="@string/apk_signing_subtitle" />
 
             <com.szn.merger.Utils.CustomView.ChevronRowView
                 android:id="@+id/rowProcessing"
@@ -235,8 +235,8 @@
                 android:layout_marginTop="4dp"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
                 app:rowIcon="@drawable/ic_process"
-                app:rowTitle="Processing"
-                app:rowSubtitle="Compression, extraction, and more" />
+                app:rowTitle="@string/processing"
+                app:rowSubtitle="@string/processing_subtitle" />
 
             <com.szn.merger.Utils.CustomView.ChevronRowView
                 android:id="@+id/rowStorage"
@@ -247,8 +247,8 @@
                 android:layout_marginTop="4dp"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
                 app:rowIcon="@drawable/ic_folder"
-                app:rowTitle="Files &amp; Storage"
-                app:rowSubtitle="Output directory, temporary files" />
+                app:rowTitle="@string/files_and_storage"
+                app:rowSubtitle="@string/files_and_storage_subtitle" />
 
             <com.szn.merger.Utils.CustomView.ChevronRowView
                 android:id="@+id/rowHistory"
@@ -259,15 +259,15 @@
                 android:layout_marginTop="4dp"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
                 app:rowIcon="@drawable/ic_time"
-                app:rowTitle="History"
-                app:rowSubtitle="Manage your history and logs" />
+                app:rowTitle="@string/history"
+                app:rowSubtitle="@string/history_subtitle" />
 
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="32dp"
                 android:gravity="center"
-                android:text="Built with 🤍 by szn"
+                android:text="@string/built_by"
                 android:textColor="?attr/colorOnSurfaceVariant"
                 android:textSize="13sp" />
         </LinearLayout>
@@ -287,7 +287,7 @@
             android:layout_height="48dp"
             android:clickable="true"
             android:focusable="true"
-            android:contentDescription="Back"
+            android:contentDescription="@string/back"
             app:cardBackgroundColor="?attr/colorSurfaceContainerLow"
             app:cardCornerRadius="24dp"
             app:cardElevation="0dp"
@@ -308,7 +308,7 @@
             android:layout_weight="1"
             android:gravity="center"
             android:fontFamily="sans-serif-medium"
-            android:text="Settings"
+            android:text="@string/setting_header"
             android:textColor="?attr/colorOnSurface"
             android:textSize="24sp" />
 
@@ -318,7 +318,7 @@
             android:layout_height="48dp"
             android:clickable="true"
             android:focusable="true"
-            android:contentDescription="Report a Bug"
+            android:contentDescription="@string/report_a_bug"
             app:cardBackgroundColor="?attr/colorSurfaceContainerLow"
             app:cardCornerRadius="24dp"
             app:cardElevation="0dp"
@@ -349,5 +349,5 @@
         app:cardElevation="4dp"
         app:strokeWidth="0dp"
         app:showSearchIcon="true"
-        app:searchHint="Search settings" />
+        app:searchHint="@string/search_settings" />
 </FrameLayout>

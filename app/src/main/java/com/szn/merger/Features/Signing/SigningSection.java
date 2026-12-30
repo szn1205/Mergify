@@ -109,17 +109,10 @@ public class SigningSection {
         root.findViewById(R.id.btnImport).setOnClickListener(v -> showImportBottomSheet());
 
         root.findViewById(R.id.btnInfoSigning).setOnClickListener(v -> showInfo(R.string.title_signing,
-                "Signing puts your signature on the merged APK. Android won't install an unsigned APK.\n\n"
-                        + "• V1: needed for Android 6.0 and below\n"
-                        + "• V2: Android 7.0+\n"
-                        + "• V3 / V3.1: Android 9+ / 13+, supports key rotation\n"
-                        + "• V4: Android 11+, incremental install"));
+                activity.getString(R.string.signing_info_message)));
 
         root.findViewById(R.id.btnInfoKeystore).setOnClickListener(v -> showInfo(R.string.title_keystore,
-                "A keystore holds your signing keys, protected by a password.\n\n"
-                        + "• Generate: create a new one\n"
-                        + "• Import: use one you already have\n\n"
-                        + "Back it up. If you lose the file or password, you can't sign updates with the same key."));
+                activity.getString(R.string.keystore_info_message)));
     }
 
     private void showInfo(int title, String message) {
@@ -206,11 +199,11 @@ public class SigningSection {
         String name = textOf(nameInput);
         String pass = textOf(passInput);
 
-        if (name.isEmpty()) return fail(nameInput, "Required");
+        if (name.isEmpty()) return fail(nameInput, activity.getString(R.string.required));
         if (name.matches(".*[\\\\/:*?\"<>|].*"))
-            return fail(nameInput, "Contains invalid characters");
-        if (pass.length() < 6) return fail(passInput, "At least 6 characters");
-        if (!pass.equals(textOf(confirmInput))) return fail(confirmInput, "Password doesn't match");
+            return fail(nameInput, activity.getString(R.string.contains_invalid_characters));
+        if (pass.length() < 6) return fail(passInput, activity.getString(R.string.at_least_6_characters));
+        if (!pass.equals(textOf(confirmInput))) return fail(confirmInput, activity.getString(R.string.password_doesnt_match));
         return true;
     }
 
@@ -228,14 +221,14 @@ public class SigningSection {
                 for (KeystoreGenerator.Entry s : specs) generator.addEntry(s);
                 generator.setSigningAlias(signingAlias);
 
-                KeystoreManager.Item item = generator.generate(manager.getFolder());
+                KeystoreManager.Item item = generator.generate(activity, manager.getFolder());
                 manager.save(item);
                 manager.setSelectedId(item.id);
 
                 activity.runOnUiThread(() -> {
                     if (isGone()) return;
                     adapter.reload(manager.getListItems());
-                    Toast.makeText(activity, "Keystore created: " + item.fileName, Toast.LENGTH_SHORT).show();
+                    Toast.makeText(activity, activity.getString(R.string.keystore_created, item.fileName), Toast.LENGTH_SHORT).show();
                     dialog.dismiss();
                 });
             } catch (Exception e) {
@@ -244,7 +237,7 @@ public class SigningSection {
                     if (isGone()) return;
                     generateBtn.setEnabled(true);
                     String msg = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
-                    Toast.makeText(activity, "Failed: " + msg, Toast.LENGTH_LONG).show();
+                    Toast.makeText(activity, activity.getString(R.string.failed_with_message, msg), Toast.LENGTH_LONG).show();
                 });
             }
         });
@@ -283,11 +276,11 @@ public class SigningSection {
 
     private boolean validateImport(String storePass) {
         if (selectedKeystoreUri == null) {
-            Toast.makeText(activity, "Select keystore first", Toast.LENGTH_SHORT).show();
+            Toast.makeText(activity, activity.getString(R.string.select_keystore_first), Toast.LENGTH_SHORT).show();
             return false;
         }
 
-        if (storePass.isEmpty()) return fail(importPassword, "Password required");
+        if (storePass.isEmpty()) return fail(importPassword, activity.getString(R.string.password_required));
         return true;
     }
 
@@ -309,7 +302,7 @@ public class SigningSection {
                 activity.runOnUiThread(() -> {
                     if (isGone()) return;
                     adapter.reload(manager.getListItems());
-                    Toast.makeText(activity, "Imported (" + item.type + ")", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(activity, activity.getString(R.string.imported_type, item.type), Toast.LENGTH_SHORT).show();
                     dialog.dismiss();
                 });
             } catch (Exception e) {
@@ -317,7 +310,7 @@ public class SigningSection {
                 activity.runOnUiThread(() -> {
                     if (isGone()) return;
                     updateImportButton();
-                    String msg = e.getMessage() != null ? e.getMessage() : "Import failed";
+                    String msg = e.getMessage() != null ? e.getMessage() : activity.getString(R.string.import_failed);
                     Toast.makeText(activity, msg, Toast.LENGTH_LONG).show();
                 });
             }
@@ -476,7 +469,7 @@ public class SigningSection {
 
                 ready.put(e.alias, now);
                 bindStatus(card, now);
-                err.setText("Wrong key password");
+                err.setText(activity.getString(R.string.wrong_key_password));
                 err.setVisibility(!now && !typed.isEmpty() ? View.VISIBLE : View.GONE);
                 updateImportButton();
             });
@@ -484,7 +477,7 @@ public class SigningSection {
             importEntryList.addView(card);
         }
 
-        importEntryCount.setText(ins.entries.size() + " entries");
+        importEntryCount.setText(activity.getString(R.string.entries_count, ins.entries.size()));
         importEntryBox.setVisibility(View.VISIBLE);
         updateImportButton();
     }
@@ -494,7 +487,7 @@ public class SigningSection {
         TextView text = card.findViewById(R.id.entryStatusText);
         int color = MaterialColors.getColor(card, isReady ? com.google.android.material.R.attr.colorPrimaryFixed : com.google.android.material.R.attr.colorErrorContainer);
 
-        text.setText(isReady ? "Ready" : "Locked");
+        text.setText(isReady ? activity.getString(R.string.ready) : activity.getString(R.string.locked));
         text.setTextColor(color);
         icon.setVisibility(isReady ? View.GONE : View.VISIBLE);
     }

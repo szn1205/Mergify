@@ -123,7 +123,7 @@ public class AppearanceSection {
     }
 
     private void setupTheme() {
-        String[] modes = {"System default", "Light", "Dark", "Pure black"};
+        String[] modes = {activity.getString(R.string.system_default), activity.getString(R.string.theme_light), activity.getString(R.string.theme_dark), activity.getString(R.string.theme_mode_pure_black)};
 
         theme.setOptions(modes);
         theme.setDefaultOption(modes[AppearanceManager.getThemeMode(activity)]);
@@ -165,7 +165,8 @@ public class AppearanceSection {
 
             View dot = new View(activity);
             dot.setBackground(circle);
-            dot.setContentDescription(AppearanceManager.ACCENT_NAMES[i]);
+            String[] names = activity.getResources().getStringArray(R.array.accent_names);
+            dot.setContentDescription(names[i]);
             dot.setSelected(i == current);
             dot.setEnabled(!useSystem);
             dot.setOnClickListener(v -> {
@@ -188,11 +189,8 @@ public class AppearanceSection {
 
     private void showThemeInfo() {
         new MaterialAlertDialogBuilder(activity)
-                .setTitle("Theme")
-                .setMessage("Accent color: used for buttons, switches, and highlights.\n\n"
-                        + "Use system color: takes the accent color from your wallpaper instead of a preset.\n\n"
-                        + "Material You: also tints backgrounds and cards with the accent color. When off, they stay neutral.\n\n"
-                        + "These need Android 12 or newer.")
+                .setTitle(R.string.theme)
+                .setMessage(R.string.theme_info_message)
                 .setPositiveButton(android.R.string.ok, null)
                 .show();
     }

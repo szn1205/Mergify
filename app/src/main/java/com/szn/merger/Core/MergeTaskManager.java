@@ -19,6 +19,7 @@ import com.google.android.material.progressindicator.LinearProgressIndicator;
 import com.reandroid.apkeditor.merge.MergerOptions;
 import com.szn.merger.Core.REAndroid.Merger;
 import com.szn.merger.Features.DeviceInstall.DeviceInstallManager;
+import com.szn.merger.R;
 import com.szn.merger.Utils.CustomView.StableScrollView;
 import com.szn.merger.Features.Processing.ProcessingManager;
 import com.szn.merger.Utils.Helpers.Utils;
@@ -244,7 +245,7 @@ public class MergeTaskManager {
 
     public void startMergeFlow(File selectedInputFile, EditText editFilePath) {
         if (isRunning) {
-            Utils.toast(activity, "Merge is still in progress, please wait a moment.");
+            Utils.toast(activity, activity.getString(R.string.merge_in_progress));
             return;
         }
         currentProgress = 0;
@@ -266,7 +267,7 @@ public class MergeTaskManager {
             String path = editFilePath.getText().toString().trim();
 
             if (path.isEmpty()) {
-                Utils.toast(activity, "Path field is empty!");
+                Utils.toast(activity, activity.getString(R.string.path_field_is_empty));
                 return;
             }
 
@@ -318,7 +319,7 @@ public class MergeTaskManager {
         );
 
         if (outputUri == null) {
-            throw new IOException("Failed to create output file");
+            throw new IOException(context.getString(R.string.failed_create_output_file));
         }
 
         try (InputStream in = new FileInputStream(source);
@@ -326,7 +327,7 @@ public class MergeTaskManager {
                      .openOutputStream(outputUri)) {
 
             if (out == null) {
-                throw new IOException("Failed to open output stream");
+                throw new IOException(context.getString(R.string.failed_open_output_stream));
             }
 
             byte[] buffer = new byte[8192];
@@ -458,7 +459,7 @@ public class MergeTaskManager {
                 activity.runOnUiThread(() -> {
                     if (myRun != currentRun) return;
                     scrollCard.postDelayed(() -> {
-                        Utils.toast(activity, "Success: " + outputName);
+                        Utils.toast(activity, activity.getString(R.string.success_with_name, outputName));
 
                         DeviceInstallManager.setupCall(activity, finalOutput, packageName);
 
@@ -471,10 +472,10 @@ public class MergeTaskManager {
                 if (myRun == currentRun) {
                     stopTimer();
                     final String m = (e instanceof OutOfMemoryError)
-                            ? "Out of memory (file terlalu besar)"
+                            ? activity.getString(R.string.out_of_memory)
                             : (e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName());
                     activity.runOnUiThread(() -> {
-                        if (myRun == currentRun) Utils.toast(activity, "Failed: " + m);
+                        if (myRun == currentRun) Utils.toast(activity, activity.getString(R.string.failed_with_message, m));
                     });
                 }
             } finally {

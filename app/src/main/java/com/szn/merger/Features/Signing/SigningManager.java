@@ -5,6 +5,7 @@ import android.content.Context;
 import com.android.apksig.ApkSigner;
 import com.szn.merger.Features.Signing.Keystore.ApkSigningHelper;
 import com.szn.merger.Features.Signing.Keystore.KeystoreManager;
+import com.szn.merger.R;
 import com.szn.merger.Utils.Helpers.PrefsManager;
 
 import java.io.File;
@@ -110,7 +111,7 @@ public class SigningManager {
             ApkSigningHelper.signInPlace(context, mergedApk, config);
             return mergedApk;
         } catch (Exception e) {
-            throw new IOException("Signing failed: " + e.getMessage(), e);
+            throw new IOException(context.getString(R.string.signing_failed_with_message, e.getMessage()), e);
         }
     }
 
@@ -139,7 +140,7 @@ public class SigningManager {
         X509Certificate cert = (X509Certificate) ks.getCertificate(alias);
 
         if (privateKey == null || cert == null)
-            throw new IllegalStateException("PrivateKey or Certificate not found inside debug.keystore!");
+            throw new IllegalStateException(context.getString(R.string.private_key_not_found_debug));
 
         return new ApkSigner.SignerConfig.Builder(alias, privateKey, Collections.singletonList(cert)).build();
     }

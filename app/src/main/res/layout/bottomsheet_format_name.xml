@@ -43,7 +43,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="2dp"
-                    android:text="At least 1 option selected"
+                    android:text="@string/at_least_1_option_selected"
                     android:textAppearance="?attr/textAppearanceBodyMedium" />
 
             </LinearLayout>
@@ -54,7 +54,7 @@
                 android:layout_height="48dp"
                 android:layout_marginStart="8dp"
                 android:background="?attr/selectableItemBackgroundBorderless"
-                android:contentDescription="Close"
+                android:contentDescription="@string/close"
                 android:src="@drawable/ic_close"
                 app:tint="?attr/colorOnSurface" />
 
@@ -264,7 +264,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="2dp"
-                        android:text="Check to include, drag to reorder"
+                        android:text="@string/reorder_helper"
                         android:textColor="?attr/colorOnSurfaceVariant"
                         android:textSize="12sp" />
 
@@ -275,7 +275,7 @@
                     android:layout_width="48dp"
                     android:layout_height="48dp"
                     android:background="?attr/selectableItemBackgroundBorderless"
-                    android:contentDescription="Reset order"
+                    android:contentDescription="@string/reset_order"
                     android:src="@drawable/ic_reset"
                     app:tint="?attr/colorOnSurface" />
 

@@ -12,7 +12,7 @@
         android:background="@android:color/transparent"
         app:navigationIcon="@drawable/ic_arrow_left"
         app:navigationIconTint="?attr/colorOnSurface"
-        app:title="Device &amp; Installation"
+        app:title="@string/title_device_installation"
         app:titleCentered="true"
         app:titleTextAppearance="@style/CustomCollapsedTitle"
         app:layout_constraintTop_toTopOf="parent"

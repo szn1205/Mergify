@@ -143,7 +143,7 @@ public class DeviceInstallSection {
         if (DeviceInstallManager.MODE_DISABLED.equals(mode)) text = activity.getString(R.string.mode_disabled);
         else if (DeviceInstallManager.MODE_CUSTOM.equals(mode)) {
             int count = DeviceInstallManager.getCustomModes(activity, caller).size();
-            text = "Custom: " + count + " selected";
+            text = activity.getString(R.string.custom_selected_count, count);
         }
         getDropdown(caller).setDefaultOption(text);
     }

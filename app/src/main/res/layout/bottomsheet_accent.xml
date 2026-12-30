@@ -20,7 +20,7 @@
         <TextView
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Accent color"
+            android:text="@string/accent_color"
             android:textColor="?attr/colorOnSurface"
             android:textSize="22sp"
             android:textStyle="bold" />
@@ -36,7 +36,7 @@
             android:id="@+id/switchSystemColor"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            app:itemTitle="Use system color"
+            app:itemTitle="@string/use_system_color"
             app:itemIcon="@drawable/ic_wallpaper" />
     </com.google.android.material.card.MaterialCardView>
 

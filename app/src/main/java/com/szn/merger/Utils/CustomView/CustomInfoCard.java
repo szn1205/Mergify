@@ -108,7 +108,7 @@ public class CustomInfoCard extends MaterialCardView {
         ClipboardManager clipboard = getContext().getSystemService(ClipboardManager.class);
         clipboard.setPrimaryClip(ClipData.newPlainText("info", getValue().replace("\n", ":")));
         if (Build.VERSION.SDK_INT < 33) {
-            Toast.makeText(getContext(), "Copied", Toast.LENGTH_SHORT).show();
+            Toast.makeText(getContext(), getContext().getString(R.string.copied), Toast.LENGTH_SHORT).show();
         }
     }
     public void setValue(CharSequence text) {

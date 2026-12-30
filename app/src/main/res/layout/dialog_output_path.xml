@@ -55,7 +55,7 @@
                     app:boxStrokeWidthFocused="0dp"
                     app:endIconMode="custom"
                     app:endIconDrawable="@drawable/ic_folder"
-                    app:endIconContentDescription="Browse directory"
+                    app:endIconContentDescription="@string/browse_directory"
                     app:endIconTint="?attr/colorOnSurfaceVariant"
                     app:hintEnabled="false">
 
@@ -80,7 +80,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
                 android:layout_marginHorizontal="4dp"
-                android:text="Leave empty to use the original path automatically."
+                android:text="@string/leave_empty_original_path"
                 android:textColor="?attr/colorOnSurfaceVariant"
                 android:textSize="12sp" />
 

@@ -45,42 +45,42 @@ public final class ApkManifestDetailsDialog {
             title = activity.getString(R.string.permission);
             items = ApkInfo.getPermission();
             iconRes = R.drawable.ic_security;
-            hint = "Search permissions";
-            help = "Dangerous permissions need the user's approval. Tap to copy, long-press to select.";
+            hint = activity.getString(R.string.search_permissions);
+            help = activity.getString(R.string.permissions_help);
         } else if (cardId == R.id.cardReceivers) {
             title = activity.getString(R.string.receivers);
             items = ApkInfo.getReceivers();
             components = info == null ? null : info.receivers;
             iconRes = R.drawable.ic_flag;
-            hint = "Search receivers";
-            help = "Exported receivers can get broadcasts from other apps. Tap to copy, long-press to select.";
+            hint = activity.getString(R.string.search_receivers);
+            help = activity.getString(R.string.receivers_help);
         } else if (cardId == R.id.cardProviders) {
             title = activity.getString(R.string.providers);
             items = ApkInfo.getProviders();
             components = info == null ? null : info.providers;
             iconRes = R.drawable.ic_file;
-            hint = "Search providers";
-            help = "Exported providers can be accessed by other apps. Tap to copy, long-press to select.";
+            hint = activity.getString(R.string.search_providers);
+            help = activity.getString(R.string.providers_help);
         } else if (cardId == R.id.cardActivities) {
             title = activity.getString(R.string.activities);
             items = ApkInfo.getActivities();
             components = info == null ? null : info.activities;
             iconRes = R.drawable.ic_android;
-            hint = "Search activities";
-            help = "Exported activities can be opened by other apps. Tap to copy, long-press to select.";
+            hint = activity.getString(R.string.search_activities);
+            help = activity.getString(R.string.activities_help);
         } else if (cardId == R.id.cardServices) {
             title = activity.getString(R.string.services);
             items = ApkInfo.getServices();
             components = info == null ? null : info.services;
             iconRes = R.drawable.ic_install;
-            hint = "Search services";
-            help = "Exported services can be started by other apps. Tap to copy, long-press to select.";
+            hint = activity.getString(R.string.search_services);
+            help = activity.getString(R.string.services_help);
         } else {
-            title = "Metadata";
+            title = activity.getString(R.string.metadata_title);
             items = ApkInfo.getMetadata();
             iconRes = R.drawable.ic_file;
-            hint = "Search metadata";
-            help = "Application metadata from the manifest. Tap to copy, long-press to select.";
+            hint = activity.getString(R.string.search_metadata);
+            help = activity.getString(R.string.metadata_help);
         }
 
         View view = activity.getLayoutInflater().inflate(R.layout.dialog_apk_full_details, null);
@@ -95,13 +95,21 @@ public final class ApkManifestDetailsDialog {
         List<String> shown = new ArrayList<>(Arrays.asList(items));
 
         Map<String, String> labels = new HashMap<>();
+        String dangerousText = activity.getString(R.string.dangerous);
+        String normalText = activity.getString(R.string.normal);
+        String signatureText = activity.getString(R.string.signature);
+        String otherText = activity.getString(R.string.other_filter);
+        String allText = activity.getString(R.string.all);
+        String exportedText = activity.getString(R.string.exported);
+        String privateText = activity.getString(R.string.private_visibility);
+
         for (String item : items) {
-            labels.put(item, isPermission ? protection(activity, item) : exported(comps, item));
+            labels.put(item, isPermission ? protection(activity, item, dangerousText, normalText, signatureText) : exported(comps, item, exportedText, privateText));
         }
 
         String[] filters = isPermission
-                ? new String[]{"All", "Dangerous", "Normal", "Signature", "Other"}
-                : comps != null ? new String[]{"All", "Exported", "Private"} : null;
+                ? new String[]{allText, dangerousText, normalText, signatureText, otherText}
+                : comps != null ? new String[]{allText, exportedText, privateText} : null;
         int[] filter = {0};
 
         RecyclerView.Adapter<RecyclerView.ViewHolder> adapter = new RecyclerView.Adapter<RecyclerView.ViewHolder>() {
@@ -124,7 +132,7 @@ public final class ApkManifestDetailsDialog {
                 String label = labels.get(item);
                 badgeCard.setVisibility(label == null ? View.GONE : View.VISIBLE);
                 badge.setText(label);
-                boolean warn = "Dangerous".equals(label) || "Exported".equals(label);
+                boolean warn = dangerousText.equals(label) || exportedText.equals(label);
                 badge.setTextColor(MaterialColors.getColor(badge, warn
                         ? androidx.appcompat.R.attr.colorError
                         : com.google.android.material.R.attr.colorOnSurfaceVariant));
@@ -170,7 +178,7 @@ public final class ApkManifestDetailsDialog {
             for (String item : items) {
                 String label = labels.get(item);
                 boolean typeMatch = filter[0] == 0
-                        || filters[filter[0]].equals(label == null ? "Other" : label);
+                        || filters[filter[0]].equals(label == null ? otherText : label);
                 if (typeMatch && item.toLowerCase().contains(q)) shown.add(item);
             }
             adapter.notifyDataSetChanged();
@@ -198,23 +206,23 @@ public final class ApkManifestDetailsDialog {
         }
     }
 
-    private static String exported(ComponentInfo[] components, String item) {
+    private static String exported(ComponentInfo[] components, String item, String exportedText, String privateText) {
         if (components == null) return null;
         for (ComponentInfo c : components) {
             if (c.name.equals(item) || (item.startsWith(".") && c.name.endsWith(item))) {
-                return c.exported ? "Exported" : "Private";
+                return c.exported ? exportedText : privateText;
             }
         }
         return null;
     }
 
-    private static String protection(Context c, String permission) {
+    private static String protection(Context c, String permission, String dangerousText, String normalText, String signatureText) {
         try {
             int level = c.getPackageManager().getPermissionInfo(permission, 0).protectionLevel
                     & PermissionInfo.PROTECTION_MASK_BASE;
-            if (level == PermissionInfo.PROTECTION_NORMAL) return "Normal";
-            if (level == PermissionInfo.PROTECTION_DANGEROUS) return "Dangerous";
-            if (level == PermissionInfo.PROTECTION_SIGNATURE) return "Signature";
+            if (level == PermissionInfo.PROTECTION_NORMAL) return normalText;
+            if (level == PermissionInfo.PROTECTION_DANGEROUS) return dangerousText;
+            if (level == PermissionInfo.PROTECTION_SIGNATURE) return signatureText;
             return null;
         } catch (PackageManager.NameNotFoundException e) {
             return null;
@@ -224,6 +232,6 @@ public final class ApkManifestDetailsDialog {
     private static void copy(Context c, String text) {
         ClipboardManager cm = c.getSystemService(ClipboardManager.class);
         cm.setPrimaryClip(ClipData.newPlainText("details", text));
-        if (Build.VERSION.SDK_INT < 33) Utils.toast(c, "Copied");
+        if (Build.VERSION.SDK_INT < 33) Utils.toast(c, c.getString(R.string.copied));
     }
 }

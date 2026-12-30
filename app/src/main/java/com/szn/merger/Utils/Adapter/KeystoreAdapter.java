@@ -59,6 +59,7 @@ import com.szn.merger.Utils.Helpers.Utils;
 import java.io.File;
 import java.io.FileInputStream;
 import java.io.FileOutputStream;
+import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.nio.file.Files;
@@ -138,7 +139,7 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
 
             KeystoreManager.Item item1 = items.get(pos);
             if (KeystoreManager.isBuiltIn(item1))
-                Toast.makeText(context, "The built-in debug key can't be deleted", Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, context.getString(R.string.builtin_key_cant_be_deleted), Toast.LENGTH_SHORT).show();
             else confirmDelete(item1);
 
             return true;
@@ -219,14 +220,14 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
                 List<KeystoreManager.EntryEdit> loaded = manager.readEntries(item);
                 main.post(() -> openEditSheet(item, loaded));
             } catch (Exception e) {
-                main.post(() -> Toast.makeText(context, "Failed: " + e.getMessage(), Toast.LENGTH_LONG).show());
+                main.post(() -> Toast.makeText(context, context.getString(R.string.failed_with_message, e.getMessage()), Toast.LENGTH_LONG).show());
             }
         });
     }
 
     private void openEditSheet(KeystoreManager.Item item, List<KeystoreManager.EntryEdit> loaded) {
         if (!(context instanceof AppCompatActivity)) {
-            Toast.makeText(context, "Can't open the editor here", Toast.LENGTH_SHORT).show();
+            Toast.makeText(context, context.getString(R.string.cant_open_editor_here), Toast.LENGTH_SHORT).show();
             return;
         }
 
@@ -267,7 +268,7 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
         }
 
         editor.setEntries(drafts, selected);
-        editor.setOnEntryRemoved(() -> Toast.makeText(context, "Entry removed, press Save to apply", Toast.LENGTH_SHORT).show());
+        editor.setOnEntryRemoved(() -> Toast.makeText(context, context.getString(R.string.entry_removed_press_save), Toast.LENGTH_SHORT).show());
 
         final String[] targetType = {null};
 
@@ -291,25 +292,26 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
 
             if (targetType[0] == null) valConvertHint.setText(defaultHint);
             else {
-                String hint = "Converting " + item.type + " to " + targetType[0] + ". Key and certificate stay the same, so fingerprints do not change.";
+                String hint = context.getString(R.string.converting_type_info, item.type, targetType[0]);
                 if (!separate)
-                    hint += " " + targetType[0] + " uses one password for the whole file, so key passwords will be the same as the keystore password.";
+                    hint += context.getString(R.string.single_password_info, targetType[0]);
                 valConvertHint.setText(hint);
             }
         };
 
         String[] allFormat = context.getResources().getStringArray(R.array.keystore_types);
         List<String> convertOptions = new ArrayList<>();
-        convertOptions.add("Keep");
+        String keepText = context.getString(R.string.keep);
+        convertOptions.add(keepText);
         for (String s : allFormat) if (!s.equalsIgnoreCase(item.type)) convertOptions.add(s);
 
         CustomDropdownItem ddConvert = sheet.findViewById(R.id.rowConvert);
         ddConvert.setOptions(convertOptions.toArray(new String[0]));
-        ddConvert.setDefaultOption("Keep");
+        ddConvert.setDefaultOption(keepText);
         ddConvert.setOnDismissListener(() -> {
             String picked = ddConvert.getSelectedOption();
             if (picked == null) return;
-            targetType[0] = picked.equals("Keep") ? null : picked;
+            targetType[0] = picked.equals(keepText) ? null : picked;
             refreshFormat.run();
         });
 
@@ -329,23 +331,23 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
             String storePass = text(etStorePass);
 
             if (name.isEmpty()) {
-                showError(errName, etName, "Name can't be empty");
+                showError(errName, etName, context.getString(R.string.name_cant_be_empty));
                 return;
             }
             if (base.isEmpty()) {
-                showError(errFile, etFile, "File name can't be empty");
+                showError(errFile, etFile, context.getString(R.string.file_name_cant_be_empty));
                 return;
             }
             if (base.startsWith(".") || base.matches(".*[\\\\/:*?\"<>|].*")) {
-                showError(errFile, etFile, "File name contains invalid characters");
+                showError(errFile, etFile, context.getString(R.string.file_name_invalid_characters));
                 return;
             }
             if (manager.isFileNameTaken(item, base + manager.extensionOf(item, targetType[0]))) {
-                showError(errFile, etFile, "A file with this name already exists");
+                showError(errFile, etFile, context.getString(R.string.a_file_with_this_name_already_exists));
                 return;
             }
             if (storePass.length() < 6) {
-                showError(errStorePass, etStorePass, "At least 6 characters");
+                showError(errStorePass, etStorePass, context.getString(R.string.at_least_6_characters));
                 return;
             }
 
@@ -374,7 +376,7 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
                     main.post(() -> {
                         dialog.dismiss();
                         reload(manager.getListItems());
-                        Toast.makeText(context, "Keystore updated", Toast.LENGTH_SHORT).show();
+                        Toast.makeText(context, context.getString(R.string.keystore_updated), Toast.LENGTH_SHORT).show();
                     });
                 } catch (Exception e) {
                     main.post(() -> {
@@ -382,7 +384,7 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
                         btnCancel.setEnabled(true);
                         dialog.setCancelable(true);
                         String msg = e.getMessage() != null ? e.getMessage() : e.getClass().getSimpleName();
-                        Toast.makeText(context, "Failed: " + msg, Toast.LENGTH_LONG).show();
+                        Toast.makeText(context, context.getString(R.string.failed_with_message, msg), Toast.LENGTH_LONG).show();
                     });
                 }
             });
@@ -483,7 +485,7 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
             String storePass = item.password;
 
             if (!file.exists()) {
-                Toast.makeText(context, "Keystore file not found", Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, context.getString(R.string.keystore_file_not_found), Toast.LENGTH_SHORT).show();
                 return;
             }
 
@@ -506,7 +508,7 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
             }
 
             if (entries.isEmpty()) {
-                Toast.makeText(context, "No certificate found", Toast.LENGTH_SHORT).show();
+                Toast.makeText(context, context.getString(R.string.no_certificate_found), Toast.LENGTH_SHORT).show();
                 return;
             }
 
@@ -580,7 +582,7 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
 
             dialog.show();
         } catch (Exception e) {
-            Toast.makeText(context, "Failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+            Toast.makeText(context, context.getString(R.string.failed_with_message, e.getMessage()), Toast.LENGTH_LONG).show();
         }
     }
 
@@ -611,8 +613,8 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
             put(sheet, R.id.valSha1, fingerprint("SHA-1", cert, 10));
             put(sheet, R.id.valSha256, fingerprint("SHA-256", cert, 16));
 
-            put(sheet, R.id.valPrivateKey, e.hasPrivateKey ? "Available" : "Not available");
-            put(sheet, R.id.valPrivateKeyDetail, e.chainSize + (e.chainSize == 1 ? " cert" : " certs"));
+            put(sheet, R.id.valPrivateKey, e.hasPrivateKey ? context.getString(R.string.available) : context.getString(R.string.not_available));
+            put(sheet, R.id.valPrivateKeyDetail, e.chainSize == 1 ? context.getString(R.string.cert_single) : context.getString(R.string.cert_plural, e.chainSize));
             sheet.findViewById(R.id.privateKeyIcon).setAlpha(e.hasPrivateKey ? 1f : 0.4f);
             put(sheet, R.id.valPublicKey, hexSpaced(pub.getEncoded()));
             put(sheet, R.id.valCertSignature, hexSpaced(cert.getSignature()));
@@ -766,7 +768,7 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
     private void copyText(String label, String text) {
         ClipboardManager cm = (ClipboardManager) context.getSystemService(Context.CLIPBOARD_SERVICE);
         cm.setPrimaryClip(ClipData.newPlainText(label, text));
-        Toast.makeText(context, label + " copied", Toast.LENGTH_SHORT).show();
+        Toast.makeText(context, context.getString(R.string.label_copied, label), Toast.LENGTH_SHORT).show();
     }
 
     private String buildCopyAll(View s, List<String> sans) {
@@ -864,14 +866,14 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
         String outName = builtIn ? SigningManager.KEYSTORE_FILE : item.fileName;
 
         if (!src.exists()) {
-            Toast.makeText(context, "Keystore file not found!", Toast.LENGTH_SHORT).show();
+            Toast.makeText(context, context.getString(R.string.keystore_file_not_found_exclamation), Toast.LENGTH_SHORT).show();
             return;
         }
 
         try {
             File dir = new File(context.getCacheDir(), "shared_keystore");
             if (!dir.exists() && !dir.mkdirs())
-                throw new java.io.IOException("Can't create folder");
+                throw new IOException(context.getString(R.string.cant_create_folder));
 
             File[] old = dir.listFiles();
             if (old != null) for (File f : old) f.delete();
@@ -891,9 +893,9 @@ public class KeystoreAdapter extends RecyclerView.Adapter<KeystoreAdapter.ViewHo
             send.setClipData(ClipData.newRawUri(outName, uri));
             send.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION);
 
-            context.startActivity(Intent.createChooser(send, "Share keystore"));
+            context.startActivity(Intent.createChooser(send, context.getString(R.string.share_keystore)));
         } catch (Exception e) {
-            Toast.makeText(context, "Share failed: " + e.getMessage(), Toast.LENGTH_LONG).show();
+            Toast.makeText(context, context.getString(R.string.share_failed, e.getMessage()), Toast.LENGTH_LONG).show();
         }
     }
 

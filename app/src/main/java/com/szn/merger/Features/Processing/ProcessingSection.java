@@ -90,12 +90,10 @@ public class ProcessingSection {
         compressionLevel.setOnDismissListener(() -> ProcessingManager.saveCompressionLevel(activity,
                 Integer.parseInt(compressionLevel.getSelectedOption())));
 
-        root.findViewById(R.id.btnInfoOutput).setOnClickListener(v -> showInfo("Output",
-                "Output directory: where merged APKs are saved. Leave it empty to save next to the original file.\n\n"
-                        + "File name format: choose the prefix, suffix, and parts of the file name."));
-        root.findViewById(R.id.btnInfoOptions).setOnClickListener(v -> showInfo("Options",
-                "Extract Native Libs: native libraries are unpacked on install. The APK can be smaller, but the installed app takes more space.\n\n"
-                        + "Compression level: 1 is fastest, 9 gives the smallest file but is slower."));
+        root.findViewById(R.id.btnInfoOutput).setOnClickListener(v -> showInfo(activity.getString(R.string.output),
+                activity.getString(R.string.output_info_message)));
+        root.findViewById(R.id.btnInfoOptions).setOnClickListener(v -> showInfo(activity.getString(R.string.options),
+                activity.getString(R.string.options_info_message)));
     }
 
     private void showInfo(String title, String message) {
@@ -177,7 +175,7 @@ public class ProcessingSection {
 
     private void showPathError(TextView helper, MaterialCardView card, String error, int normalColor, int errorColor) {
         boolean invalid = error != null;
-        helper.setText(invalid ? error : "Leave empty to use the original path automatically.");
+        helper.setText(invalid ? error : activity.getString(R.string.leave_empty_original_path));
         helper.setTextColor(MaterialColors.getColor(helper, invalid
                 ? androidx.appcompat.R.attr.colorError
                 : com.google.android.material.R.attr.colorOnSurfaceVariant));
@@ -196,21 +194,21 @@ public class ProcessingSection {
                     break;
                 }
             }
-            if (!granted) return "Access revoked, pick again";
+            if (!granted) return activity.getString(R.string.path_error_access_revoked);
 
             DocumentFile doc = DocumentFile.fromTreeUri(activity, uri);
-            if (doc == null || !doc.exists()) return "Folder not found";
-            if (!doc.isDirectory()) return "Not a folder";
-            if (!doc.canWrite()) return "No write access";
+            if (doc == null || !doc.exists()) return activity.getString(R.string.path_error_folder_not_found);
+            if (!doc.isDirectory()) return activity.getString(R.string.path_error_not_a_folder);
+            if (!doc.canWrite()) return activity.getString(R.string.path_error_no_write_access);
             return null;
         }
 
-        if (!path.startsWith("/")) return "Path must start with /";
+        if (!path.startsWith("/")) return activity.getString(R.string.path_error_must_start_with_slash);
 
         File dir = new File(path);
-        if (!dir.exists()) return "Folder not found";
-        if (!dir.isDirectory()) return "Not a folder";
-        if (!dir.canWrite()) return "No write access";
+        if (!dir.exists()) return activity.getString(R.string.path_error_folder_not_found);
+        if (!dir.isDirectory()) return activity.getString(R.string.path_error_not_a_folder);
+        if (!dir.canWrite()) return activity.getString(R.string.path_error_no_write_access);
         return null;
     }
 

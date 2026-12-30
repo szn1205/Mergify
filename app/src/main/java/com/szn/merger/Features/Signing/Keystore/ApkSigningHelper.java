@@ -4,6 +4,7 @@ import android.content.Context;
 
 import com.android.apksig.ApkSigner;
 import com.szn.merger.Features.Signing.SigningManager;
+import com.szn.merger.R;
 
 import java.io.File;
 import java.io.IOException;
@@ -21,7 +22,7 @@ public final class ApkSigningHelper {
     public static void signInPlace(Context context, File apk, ApkSigner.SignerConfig config) throws Exception {
         File temp = new File(apk.getParentFile(), apk.getName() + ".signing.tmp");
         if (temp.exists() && !temp.delete())
-            throw new IOException("Cannot delete old temp file: " + temp);
+            throw new IOException(context.getString(R.string.cannot_delete_old_temp_file, temp));
 
         try {
             doSign(context, apk, temp, new File(apk.getPath() + ".idsig"), config);
@@ -32,16 +33,16 @@ public final class ApkSigningHelper {
 
         if (!apk.delete()) {
             temp.delete();
-            throw new IOException("Cannot replace " + apk);
+            throw new IOException(context.getString(R.string.cannot_replace_apk, apk));
         }
 
         if (!temp.renameTo(apk))
-            throw new IOException("Cannot move signed APK into place: " + temp);
+            throw new IOException(context.getString(R.string.cannot_move_signed_apk, temp));
     }
 
     private static void doSign(Context context, File input, File output, File v4File, ApkSigner.SignerConfig config) throws Exception {
         if (input.equals(output))
-            throw new IllegalArgumentException("Input and output APK must be different files");
+            throw new IllegalArgumentException(context.getString(R.string.input_output_must_be_different));
 
         boolean v1 = SigningManager.isV1Enabled(context);
         boolean v2 = SigningManager.isV2Enabled(context);
@@ -49,9 +50,9 @@ public final class ApkSigningHelper {
         boolean v4 = SigningManager.isV4Enabled(context);
 
         if (!v1 && !v2 && !v3 && !v4)
-            throw new IllegalStateException("No signing scheme enabled. Pick at least one in Signature schemes.");
+            throw new IllegalStateException(context.getString(R.string.no_signing_scheme_enabled));
         if (v4 && !v2 && !v3)
-            throw new IllegalStateException("V4 needs V2 or V3 to be enabled as well.");
+            throw new IllegalStateException(context.getString(R.string.v4_needs_v2_or_v3));
 
         ApkSigner.Builder builder = new ApkSigner.Builder(Collections.singletonList(config))
                 .setInputApk(input)

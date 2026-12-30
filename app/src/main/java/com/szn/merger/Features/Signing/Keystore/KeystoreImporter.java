@@ -5,6 +5,8 @@ import android.net.Uri;
 import android.text.TextUtils;
 import android.util.Log;
 
+import com.szn.merger.R;
+
 import java.io.DataInputStream;
 import java.io.File;
 import java.io.FileInputStream;
@@ -49,7 +51,7 @@ public final class KeystoreImporter {
 
     private void copy(Uri uri, File output) throws IOException {
         try (InputStream in = context.getContentResolver().openInputStream(uri); FileOutputStream out = new FileOutputStream(output)) {
-            if (in == null) throw new IOException("Cannot read the selected file");
+            if (in == null) throw new IOException(context.getString(R.string.cannot_read_selected_file));
 
             byte[] buffer = new byte[8192];
             int length;
@@ -128,7 +130,7 @@ public final class KeystoreImporter {
 
     public Inspected inspect(Uri uri, String storePassword, String typeHint) throws Exception {
         if (storePassword == null || storePassword.isEmpty())
-            throw new IllegalArgumentException("Keystore password required");
+            throw new IllegalArgumentException(context.getString(R.string.keystore_password_required));
 
         File tmp = new File(context.getCacheDir(), "inspect-" + System.nanoTime());
         try {
@@ -139,7 +141,7 @@ public final class KeystoreImporter {
             for (String a : listKeyAliases(opened.keyStore))
                 list.add(new EntryInfo(a, describe(opened.keyStore.getCertificate(a))));
             if (list.isEmpty())
-                throw new IllegalArgumentException("No private key entry found in this keystore");
+                throw new IllegalArgumentException(context.getString(R.string.no_private_key_entry_found));
 
             return new Inspected(opened.keyStore, opened.type, list);
         } finally {
@@ -149,7 +151,7 @@ public final class KeystoreImporter {
 
     public KeystoreManager.Item importKeystore(Uri uri, String displayName, String storePassword, Map<String, String> keyPasswords, String typeHint) throws Exception {
         if (storePassword == null || storePassword.isEmpty())
-            throw new IllegalArgumentException("Keystore password required");
+            throw new IllegalArgumentException(context.getString(R.string.keystore_password_required));
 
         KeystoreManager manager = new KeystoreManager(context);
         String safeName = sanitize(displayName);
@@ -161,7 +163,7 @@ public final class KeystoreImporter {
             Opened opened = open(output, storePassword.toCharArray(), typeHint);
             List<String> aliases = listKeyAliases(opened.keyStore);
             if (aliases.isEmpty())
-                throw new IllegalArgumentException("No private key entry found in this keystore");
+                throw new IllegalArgumentException(context.getString(R.string.no_private_key_entry_found));
 
             KeystoreManager.Item item = new KeystoreManager.Item();
             boolean separate = KeystoreManager.supportsSeparateKeyPassword(opened.type);
@@ -179,7 +181,7 @@ public final class KeystoreImporter {
             }
 
             if (signing == null)
-                throw new IllegalArgumentException("Unlock at least one key to import");
+                throw new IllegalArgumentException(context.getString(R.string.unlock_at_least_one_key));
 
             item.id = UUID.randomUUID().toString();
             item.name = stripExtension(safeName);

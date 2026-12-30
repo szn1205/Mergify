@@ -45,7 +45,7 @@ public class AppSupportManager {
 
     public void setupSettings() {
         TextView version = activity.findViewById(R.id.txtVersion);
-        version.setText("Version " + BuildConfig.VERSION_NAME + " (" + BuildConfig.VERSION_CODE + ")");
+        version.setText(activity.getString(R.string.version_format, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE));
         showLastChecked();
         activity.findViewById(R.id.btnCheckUpdate).setOnClickListener(v -> checkUpdate());
         activity.findViewById(R.id.btnInfo).setOnClickListener(v -> reportBug());
@@ -72,20 +72,20 @@ public class AppSupportManager {
                                 .replace("**", "")
                                 .replace("`", "");
                         text.append(release.getString("tag_name")).append('\n')
-                                .append(body.isEmpty() ? "No notes" : body).append("\n\n");
+                                .append(body.isEmpty() ? activity.getString(R.string.no_notes) : body).append("\n\n");
                     }
                 }
-                if (text.length() == 0) text.append("No releases yet");
+                if (text.length() == 0) text.append(activity.getString(R.string.no_releases_yet));
             } catch (Exception e) {
                 text.setLength(0);
-                text.append("Failed to load changelog. Check your connection.");
+                text.append(activity.getString(R.string.failed_load_changelog));
             }
 
             activity.runOnUiThread(() -> {
                 if (activity.isFinishing() || activity.isDestroyed()) return;
                 button.setEnabled(true);
                 new MaterialAlertDialogBuilder(activity)
-                        .setTitle("What's new")
+                        .setTitle(R.string.whats_new)
                         .setMessage(text.toString().trim())
                         .setPositiveButton(android.R.string.ok, null)
                         .show();
@@ -95,8 +95,8 @@ public class AppSupportManager {
     private void showLastChecked() {
         long time = activity.getPreferences(Context.MODE_PRIVATE).getLong("lastChecked", 0);
         TextView text = activity.findViewById(R.id.txtLastChecked);
-        text.setText("Last checked: " + (time == 0 ? "never"
-                : DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(new Date(time))));
+        text.setText(activity.getString(R.string.last_checked_format, (time == 0 ? activity.getString(R.string.never)
+                : DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT).format(new Date(time)))));
     }
 
     private void checkUpdate() {
@@ -138,7 +138,7 @@ public class AppSupportManager {
                 checking.setVisibility(View.GONE);
 
                 if (version == null) {
-                    button.setText("Check failed");
+                    button.setText(R.string.check_failed);
                     return;
                 }
                 activity.getPreferences(Context.MODE_PRIVATE).edit()
@@ -146,10 +146,10 @@ public class AppSupportManager {
                 showLastChecked();
 
                 if (isNewer(version, BuildConfig.VERSION_NAME)) {
-                    button.setText("Update available");
+                    button.setText(R.string.update_available);
                     showUpdateDialog(version, url, changes);
                 } else {
-                    button.setText("Up to date");
+                    button.setText(R.string.up_to_date);
                 }
             });
         }).start();
@@ -173,13 +173,13 @@ public class AppSupportManager {
 
     private void showUpdateDialog(String version, String url, String notes) {
         String message = BuildConfig.VERSION_NAME + " → " + version;
-        if (!notes.trim().isEmpty()) message += "\n\nWhat's new:\n" + notes.trim();
+        if (!notes.trim().isEmpty()) message += "\n\n" + activity.getString(R.string.whats_new_header) + notes.trim();
 
         MaterialAlertDialogBuilder builder = new MaterialAlertDialogBuilder(activity);
-        builder.setTitle("Update available")
+        builder.setTitle(R.string.update_available)
                 .setMessage(message)
-                .setNegativeButton("Cancel", null)
-                .setPositiveButton("Download now", (d, w) ->
+                .setNegativeButton(R.string.cancel_app, null)
+                .setPositiveButton(R.string.download_now, (d, w) ->
                         activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url))));
 
         ((MaterialShapeDrawable) builder.getBackground()).setCornerSize(Utils.dpToPx(activity, 28));
@@ -198,7 +198,7 @@ public class AppSupportManager {
         toolbar.setNavigationOnClickListener(v -> activity.finish());
 
         TextView version = activity.findViewById(R.id.txtAboutVersion);
-        version.setText("Version " + BuildConfig.VERSION_NAME + " (" + BuildConfig.VERSION_CODE + ")");
+        version.setText(activity.getString(R.string.version_format, BuildConfig.VERSION_NAME, BuildConfig.VERSION_CODE));
 
         activity.findViewById(R.id.rowDeveloper).setOnClickListener(v -> open(PROFILE));
         activity.findViewById(R.id.rowSource).setOnClickListener(v -> open(REPO));
@@ -210,7 +210,7 @@ public class AppSupportManager {
         try {
             activity.startActivity(new Intent(Intent.ACTION_VIEW, Uri.parse(url)));
         } catch (ActivityNotFoundException e) {
-            Toast.makeText(activity, "No browser found", Toast.LENGTH_SHORT).show();
+            Toast.makeText(activity, R.string.no_browser_found, Toast.LENGTH_SHORT).show();
         }
     }
 

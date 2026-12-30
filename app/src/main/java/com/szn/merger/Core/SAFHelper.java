@@ -7,6 +7,8 @@ import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.documentfile.provider.DocumentFile;
 
+import com.szn.merger.R;
+
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
@@ -55,7 +57,7 @@ public class SAFHelper {
                 tempFile = new File(activity.getCacheDir(), name);
                 try (InputStream is = activity.getContentResolver().openInputStream(uri);
                      FileOutputStream fos = new FileOutputStream(tempFile)) {
-                    if (is == null) throw new IOException("Can't open file");
+                    if (is == null) throw new IOException(activity.getString(R.string.cant_open_file));
                     byte[] buf = new byte[65536];
                     int r;
                     while ((r = is.read(buf)) != -1) fos.write(buf, 0, r);
