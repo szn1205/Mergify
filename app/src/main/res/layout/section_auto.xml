@@ -119,16 +119,6 @@
             app:subtitle="@string/mode_custom" />
     </com.google.android.material.card.MaterialCardView>
 
-    <TextView
-        android:id="@+id/infoCard"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:paddingHorizontal="16dp"
-        android:text="@string/desc_auto_detect"
-        android:textSize="12sp"
-        android:textColor="?attr/colorOnSurfaceVariant" />
-
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -204,13 +194,4 @@
             app:itemTitle="@string/switch_delete_output_apk"
             app:itemIcon="@drawable/ic_delete" />
     </com.google.android.material.card.MaterialCardView>
-
-    <TextView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="8dp"
-        android:paddingHorizontal="16dp"
-        android:text="@string/desc_auto_install"
-        android:textSize="12sp"
-        android:textColor="?attr/colorOnSurfaceVariant" />
 </LinearLayout>

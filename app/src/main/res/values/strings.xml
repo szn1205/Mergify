@@ -23,7 +23,7 @@
     <string name="signing_subheader">Signing</string>
 
     <string name="title_auto_detect">Auto Detect</string>
-    <string name="desc_auto_detect">Automatically adjust the app based on your device settings.</string>
+    <string name="desc_auto_detect">Auto Detect uses the APK splits that match your device. Auto Configuration lets you set a rule for ABI, DPI, and language: From Device matches your device, Custom lets you pick specific splits, and Disabled keeps them as they are.</string>
     <string name="select_mode">Select Mode</string>
     <string name="mode_disabled">Disabled</string>
     <string name="mode_from_device">From Device</string>
