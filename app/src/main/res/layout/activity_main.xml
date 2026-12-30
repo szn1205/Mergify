@@ -353,7 +353,7 @@
                         android:layout_marginStart="20dp"
                         android:text="@string/bullet"
                         android:textColor="#FF5F57"
-                        android:textSize="10sp"
+                        android:textSize="20sp"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toStartOf="parent"
                         app:layout_constraintTop_toTopOf="parent" />
@@ -365,7 +365,7 @@
                         android:layout_marginStart="3dp"
                         android:text="@string/bullet"
                         android:textColor="#FEBC2E"
-                        android:textSize="10sp"
+                        android:textSize="20sp"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toEndOf="@id/dotRed"
                         app:layout_constraintTop_toTopOf="parent" />
@@ -377,7 +377,7 @@
                         android:layout_marginStart="3dp"
                         android:text="@string/bullet"
                         android:textColor="#28C840"
-                        android:textSize="10sp"
+                        android:textSize="20sp"
                         app:layout_constraintBottom_toBottomOf="parent"
                         app:layout_constraintStart_toEndOf="@id/dotYellow"
                         app:layout_constraintTop_toTopOf="parent" />
