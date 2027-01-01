@@ -20,13 +20,12 @@
             android:paddingHorizontal="16dp"
             android:paddingBottom="96dp">
 
-            <!-- Ganti seluruh blok MaterialCardView @+id/cardApp pake ini -->
             <com.google.android.material.card.MaterialCardView
                 android:id="@+id/cardApp"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                app:cardBackgroundColor="?attr/colorPrimarySurface"
+                app:cardBackgroundColor="?attr/colorPrimary"
                 app:cardCornerRadius="28dp"
                 app:cardElevation="0dp"
                 app:strokeWidth="0dp">
