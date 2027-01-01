@@ -35,6 +35,11 @@ android {
         buildConfig = true
     }
 }
+androidComponents {
+    onVariants { variant ->
+        variant.signingConfig.enableV3Signing.set(true)
+    }
+}
 
 dependencies {
     implementation(libs.appcompat)
