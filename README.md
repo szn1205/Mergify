@@ -28,17 +28,17 @@ Turn **APKS, XAPK, and APKM** packages into a single APK, directly on your devic
 <table>
 <tr>
 <td align="center"><img src="screenshots/MainActivity.png" width="250" alt="Main"/><br><sub>Main</sub></td>
-<td align="center"><img src="screenshots/Logs.png" width="250" alt="Merge Log"/><br><sub>Merge Log</sub></td>
 <td align="center"><img src="screenshots/InstalledAppsUI.png" width="250" alt="Installed Apps"/><br><sub>Installed Apps</sub></td>
-</tr>
-<tr>
-<td align="center"><img src="screenshots/AutoActivity.png" width="250" alt="Auto Detect &amp; Install"/><br><sub>Auto Detect &amp; Install</sub></td>
-<td align="center"><img src="screenshots/SigningActivity.png" width="250" alt="Signing"/><br><sub>Signing</sub></td>
-<td align="center"><img src="screenshots/ProcessingActivity.png" width="250" alt="Processing"/><br><sub>Processing</sub></td>
+<td align="center"><img src="screenshots/Logs.png" width="250" alt="Merge Log"/><br><sub>Merge Log</sub></td>
 </tr>
 <tr>
 <td align="center"><img src="screenshots/SettingsActivity.png" width="250" alt="Settings"/><br><sub>Settings</sub></td>
 <td align="center"><img src="screenshots/AppearanceActivity.png" width="250" alt="Appearance"/><br><sub>Appearance</sub></td>
+<td align="center"><img src="screenshots/AutoActivity.png" width="250" alt="Device &amp; Installation"/><br><sub>Device &amp; Installation</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="screenshots/SigningActivity.png" width="250" alt="Signing"/><br><sub>Signing</sub></td>
+<td align="center"><img src="screenshots/ProcessingActivity.png" width="250" alt="Processing"/><br><sub>Processing</sub></td>
 <td align="center"><img src="screenshots/AboutActivity.png" width="250" alt="About"/><br><sub>About</sub></td>
 </tr>
 </table>
