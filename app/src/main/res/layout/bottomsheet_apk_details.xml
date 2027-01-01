@@ -128,7 +128,7 @@
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="8dp"
                 android:letterSpacing="0.08"
-                android:text="@string/section_app"
+                android:text="@string/app"
                 android:textColor="?attr/colorOnSurfaceVariant"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -201,7 +201,7 @@
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="8dp"
                 android:letterSpacing="0.08"
-                android:text="@string/section_output"
+                android:text="@string/output"
                 android:textColor="?attr/colorOnSurfaceVariant"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -320,7 +320,7 @@
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="8dp"
                 android:letterSpacing="0.08"
-                android:text="@string/section_manifest"
+                android:text="@string/manifest"
                 android:textColor="?attr/colorOnSurfaceVariant"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -408,7 +408,7 @@
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="8dp"
                 android:letterSpacing="0.08"
-                android:text="@string/section_security"
+                android:text="@string/security"
                 android:textColor="?attr/colorOnSurfaceVariant"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -519,7 +519,7 @@
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="8dp"
                 android:letterSpacing="0.08"
-                android:text="@string/section_flags"
+                android:text="@string/flags"
                 android:textColor="?attr/colorOnSurfaceVariant"
                 android:textSize="12sp"
                 android:textStyle="bold" />
@@ -624,7 +624,7 @@
                 android:layout_marginTop="16dp"
                 android:layout_marginBottom="8dp"
                 android:letterSpacing="0.08"
-                android:text="@string/section_installed_info"
+                android:text="@string/installed_info"
                 android:textColor="?attr/colorOnSurfaceVariant"
                 android:textSize="12sp"
                 android:textStyle="bold" />

@@ -1,178 +1,784 @@
-<resources>
-    <!--  App  -->
-    <string name="app_header" translatable="false">Mergify</string>
-    <string name="paste_path">पथ यहाँ पेस्ट करें</string>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <string name="paste_path">पाथ यहाँ पेस्ट करें</string>
     <string name="merge_button">मर्ज करें</string>
-    <string name="extract_from_apps_installed">एप्स से निकालें</string>
+    <string name="extract_from_apps_installed">ऐप्स से निकालें</string>
     <string name="select_app">ऐप चुनें</string>
-    <string name="search_app">ऐप खोजें...</string>
     <string name="confirm_app">पुष्टि करें</string>
     <string name="cancel_app">रद्द करें</string>
-    <string name="logs_hint">लॉग यहाँ दिखाई देंगे...</string>
     <string name="built_by">szn द्वारा 🤍 के साथ निर्मित</string>
-
-    <!--  Theme  -->
     <string name="theme_system">सिस्टम (डिफ़ॉल्ट)</string>
     <string name="theme_light">लाइट</string>
     <string name="theme_dark">डार्क</string>
     <string name="theme_mode">थीम मोड</string>
-    <string name="material_you_switch">Material You</string>
-    <string name="pure_black_switch">प्योर ब्लैक</string>
-
-    <!--  Settings  -->
     <string name="setting_header">सेटिंग्स</string>
-    <string name="general_subheader">सामान्य</string>
-    <string name="automation_subheader">ऑटोमेशन</string>
-    <string name="signing_subheader">साइनिंग</string>
-
-    <!--  Auto Detect  -->
+    <string name="general">सामान्य</string>
     <string name="title_auto_detect">ऑटो डिटेक्ट</string>
-    <string name="desc_auto_detect">अपने डिवाइस की सेटिंग्स के आधार पर ऐप को स्वचालित रूप से समायोजित करें।</string>
+    <string name="desc_auto_detect">ऑटो डिटेक्ट आपके डिवाइस से मेल खाने वाले APK स्प्लिट्स का उपयोग करता है।</string>
     <string name="select_mode">मोड चुनें</string>
     <string name="mode_disabled">अक्षम</string>
     <string name="mode_from_device">डिवाइस से</string>
-    <string name="mode_custom">कस्टम</string>
-
-    <!--  Detection Rules  -->
-    <string name="header_detection_rules">डिटेक्शन रूल्स</string>
-    <string name="desc_detection_rules">चुनें कि क्या डिटेक्ट करना है और प्रत्येक सेटिंग को कैसे लागू करना है।</string>
-
-    <!--  Auto Configuration  -->
     <string name="title_auto_config">ऑटो कॉन्फ़िगरेशन</string>
-    <string name="label_abi">ABI</string>
-    <string name="label_dpi">DPI</string>
-    <string name="label_language">भाषा</string>
-    <string name="info_auto_config">ऑटो कॉन्फ़िगरेशन APK स्प्लिट्स को स्वचालित रूप से चुनने के लिए ऊपर दिए गए नियमों का उपयोग करता है। मर्जिंग के दौरान मैन्युअल रूप से APK स्प्लिट्स चुनने के लिए इसे अक्षम करें। केवल "डिवाइस से" या "कस्टम" पर सेट नियम लागू होंगे।</string>
-
-    <!--  Picker  -->
     <string name="select_picker">%1$s चुनें</string>
     <string name="search_picker">%1$s खोजें</string>
-    <string name="custom_mode">कस्टम : %1$s</string>
     <string name="search_language_hint">भाषा खोजें...</string>
-
-    <!--  Auto Install  -->
     <string name="title_auto_install">ऑटो इंस्टॉल</string>
     <string name="desc_auto_install">मर्ज प्रक्रिया पूरी होने के बाद मर्ज किए गए APK को स्वचालित रूप से इंस्टॉल करें।</string>
-    <string name="header_installation_options">इंस्टॉलेशन विकल्प</string>
-    <string name="desc_installation_options">चुनें कि इंस्टॉलेशन से पहले और बाद में क्या होना चाहिए।</string>
     <string name="switch_enable_auto_install">ऑटो इंस्टॉल सक्षम करें</string>
     <string name="switch_remove_existing_app">मौजूदा ऐप हटाएं</string>
     <string name="switch_delete_output_apk">आउटपुट APK हटाएं</string>
-    <string name="info_auto_install">ऑटो इंस्टॉल के लिए अज्ञात स्रोतों से एप्लिकेशन इंस्टॉल करने की अनुमति की आवश्यकता होती है। "मौजूदा ऐप हटाएं" इंस्टॉलेशन से पहले वर्तमान संस्करण को अनइंस्टॉल कर देगा, जबकि "आउटपुट APK हटाएं" केवल सफल इंस्टॉलेशन के बाद मर्ज किए गए APK को हटाता है।</string>
-
-    <!--  Splits  -->
     <string name="select_splits">स्प्लिट्स चुनें</string>
     <string name="select_splits_subtitle">चुनें कि किन स्प्लिट्स को मर्ज करना है</string>
     <string name="selected_count">%1$d/%2$d चयनित</string>
     <string name="select_all">सभी चुनें</string>
-
-    <!--  Signing  -->
     <string name="title_signing">साइनिंग</string>
-    <string name="desc_signing">मर्ज किए गए APKs पर हस्ताक्षर करें और साइनिंग विकल्प कॉन्फ़िगर करें।</string>
-    <string name="signing_switch">मर्ज के बाद साइन करें</string>
     <string name="sign_switch">APK फ़ाइल साइन करें</string>
     <string name="signing_schemes">साइनिंग स्कीम्स</string>
-    <string name="signing_desc">चुनें कि साइनिंग प्रक्रिया पर कौन सी स्कीम्स लागू करनी हैं।</string>
     <string name="desc_signing_schemes">V1, V2, V3, V4</string>
-
-    <!--  Signature Schemes Dialog  -->
-    <string name="desc_signing_schemes_dialog">चुनें कि कौन सी सिग्नेचर स्कीम्स जेनरेट करनी हैं।</string>
+    <string name="desc_signing_schemes_dialog">जनरेट करने के लिए सिग्नेचर स्कीम्स चुनें।</string>
     <string name="scheme_v1_title">V1 (JAR सिग्नेचर)</string>
     <string name="scheme_v1_desc">Android 1.6 और उच्चतर के साथ संगत।</string>
     <string name="scheme_v2_title">V2 (APK सिग्नेचर स्कीम v2)</string>
     <string name="scheme_v2_desc">Android 7.0 और उच्चतर के लिए आवश्यक।</string>
     <string name="scheme_v3_title">V3 (APK सिग्नेचर स्कीम v3)</string>
     <string name="scheme_v3_desc">साइनिंग सर्टिफिकेट रोटेशन का समर्थन करता है।</string>
+    <string name="scheme_v31_title">APK Signature Scheme v3.1</string>
+    <string name="scheme_v31_desc">Enhanced key rotation supported on Android 13+</string>
     <string name="scheme_v4_title">V4 (APK सिग्नेचर स्कीम v4)</string>
     <string name="scheme_v4_desc">इंक्रीमेंटल इंस्टॉलेशन के लिए अनुकूलित।</string>
-
-    <!--  Keystore  -->
-    <string name="title_keystore">कीस्टोर (Keystore)</string>
-    <string name="desc_keystore">एक नया कीस्टोर बनाएं या मौजूदा कीस्टोर आयात करें।</string>
-    <string name="info_keystore">चयनित कीस्टोर का उपयोग मर्ज किए गए APKs पर हस्ताक्षर करने के लिए किया जाएगा। जब तक आप सिग्नेचर सत्यापन अक्षम के साथ रूट किए गए डिवाइस का उपयोग नहीं कर रहे हों, तब तक APKs को इंस्टॉल करने से पहले साइन किया जाना चाहिए।</string>
-
-    <!--  Generate Keystore  -->
-    <string name="title_generate_keystore">कीस्टोर जेनरेट करें</string>
-    <string name="desc_generate_keystore">मर्ज किए गए APKs को साइन करने के लिए नया कीस्टोर बनाएं।</string>
+    <string name="title_keystore">कीस्टोर</string>
+    <string name="title_generate_keystore">कीस्टोर जनरेट करें</string>
+    <string name="desc_generate_keystore">APKs पर हस्ताक्षर करने के लिए एक नया कीस्टोर बनाएं।</string>
     <string name="keystore_name">कीस्टोर नाम</string>
-    <string name="hint_keystore_name">my-release</string>
-    <string name="alias">एलियास (Alias)</string>
-    <string name="hint_alias">release</string>
-    <string name="password">पासवर्ड</string>
-    <string name="hint_password">एक पासवर्ड बनाएं</string>
-    <string name="confirm_password">पासवर्ड की पुष्टि करें</string>
-    <string name="hint_confirm_password">अपना पासवर्ड दोहराएं</string>
-    <string name="btn_generate">जेनरेट करें</string>
-
-    <!--  Import Keystore  -->
-    <string name="title_import_keystore">कीस्टोर आयात करें</string>
-    <string name="desc_import_keystore">मर्ज किए गए APKs को साइन करने के लिए मौजूदा कीस्टोर चुनें।</string>
+    <string name="alias">उपनाम (Alias)</string>
+    <string name="btn_generate">जनरेट करें</string>
+    <string name="title_import_keystore">कीस्टोर इम्पोर्ट करें</string>
+    <string name="desc_import_keystore">साइन करने के लिए एक मौजूदा कीस्टोर चुनें।</string>
     <string name="select_keystore_file">कीस्टोर फ़ाइल चुनें</string>
-    <string name="select_keystore_file_desc">.jks और .p12 फ़ाइलों का समर्थन करता है</string>
     <string name="keystore_password">कीस्टोर पासवर्ड</string>
     <string name="hint_keystore_password">अपना पासवर्ड दर्ज करें</string>
-    <string name="btn_import">आयात करें</string>
-
-    <!--  Processing  -->
+    <string name="btn_import">इम्पोर्ट करें</string>
     <string name="processing">प्रोसेसिंग</string>
-    <string name="desc_processing">मर्ज करने से पहले प्रोसेसिंग विकल्प कॉन्फ़िगर करें।</string>
-    <string name="title_output_directory">आउटपुट डायरेक्टरी</string>
     <string name="desc_output_directory">मर्ज की गई फ़ाइलों को सहेजने के लिए डायरेक्टरी चुनें</string>
     <string name="output_directory">आउटपुट डायरेक्टरी</string>
     <string name="output_directory_default">storage/emulated/0/Download</string>
-    <string name="info_processing">ये विकल्प नियंत्रित करते हैं कि मर्ज किया गया APK कैसे जेनरेट और प्रोसेस किया जाता है।</string>
-
-    <!--  Output Name  -->
-    <string name="output_name_format_title">फ़ाइल नाम फ़ॉर्मैट</string>
-    <string name="output_name_format_subtitle">प्रीफ़िक्स और सफ़िक्स का उपयोग करके अपने मर्ज किए गए APK का नाम कस्टमाइज़ करें।</string>
-    <string name="output_prefix_hint">प्रीफ़िक्स</string>
-    <string name="output_prefix_helper">ऐप नाम से पहले जोड़ा गया टेक्स्ट</string>
-    <string name="output_app_name_hint">ऐप नाम</string>
-    <string name="output_suffix_hint">सफ़िक्स</string>
-    <string name="output_suffix_helper">ऐप नाम के बाद जोड़ा गया टेक्स्ट</string>
-    <string name="output_preview_label">पूर्वावलोकन</string>
-    <string name="output_preview_default">MyApp.apk</string>
-    <string name="file_name_prefix_suffix">फ़ाइल नाम प्रीफ़िक्स और सफ़िक्स</string>
-    <string name="file_name_prefix_suffix_default">डिफ़ॉल्ट</string>
-    <string name="append_timestamps">टाइमस्टैम्प जोड़ें</string>
-    <string name="append_version_name">वर्ज़न नाम जोड़ें</string>
-
-    <!--  Compression  -->
-    <string name="compression_level">कंप्रेशन लेवल</string>
-    <string name="compression_level_desc">आउटपुट फ़ाइल के लिए कंप्रेशन लेवल चुनें।</string>
-    <string name="compression_level_default">डिफ़ॉल्ट लेवल</string>
-
-    <!--  Logs  -->
-    <string name="log_type">लॉग लेवल</string>
-    <string name="default_value">डिफ़ॉल्ट</string>
-    <string name="log_type_default">डिफ़ॉल्ट</string>
-    <string name="log_type_simple">सिंपल</string>
-
-    <!--  General UI Controls  -->
-    <string name="done">हो गया</string>
+    <string name="compression_level">कंप्रेशन स्तर</string>
+    <string name="compression_level_default">डिफ़ॉल्ट स्तर</string>
     <string name="btn_save">सहेजें</string>
-    <string name="features">विशेषताएं</string>
     <string name="selected">चयनित</string>
     <string name="splits">स्प्लिट्स</string>
-    <string name="release_key">Release Key</string>
+    <string name="release_key">रिलीज़ की</string>
     <string name="release_jks">release.jks</string>
     <string name="size_default">100 MB</string>
-    <string name="version_default">1.0.0</string>
     <string name="bullet">•</string>
     <string name="select_language">भाषा चुनें</string>
     <string name="language">भाषा</string>
-    <string name="language_default">सिस्टम</string>
-
-    <!--  Arrays  -->
-    <string-array name="compression_levels">
-        <item>लेवल 1</item>
-        <item>लेवल 2</item>
-        <item>लेवल 3</item>
-        <item>लेवल 4</item>
-        <item>लेवल 5</item>
-        <item>लेवल 6</item>
-        <item>लेवल 7</item>
-        <item>लेवल 8</item>
-        <item>लेवल 9</item>
+    <string name="mergify">Mergify</string>
+    <string name="path_invalid">पाथ अमान्य है</string>
+    <string name="splits_found">%1$d स्प्लिट्स मिले</string>
+    <string name="or">या</string>
+    <string name="clear_logs">लॉग साफ़ करें</string>
+    <string name="logs_will_appear_here">लॉग्स यहाँ दिखाई देंगे</string>
+    <string name="loading_percent">0%</string>
+    <string name="loading_time">0s</string>
+    <string name="browse">ब्राउज़ करें</string>
+    <string name="share">शेयर करें</string>
+    <string name="details">विवरण</string>
+    <string name="copy_log">लॉग</string>
+    <string name="merge_details">मर्ज विवरण</string>
+    <string-array name="abi_list">
+        <item>armeabi</item>
+        <item>armeabi-v7a</item>
+        <item>arm64-v8a</item>
+        <item>x86</item>
+        <item>x86_64</item>
+        <item>mips</item>
+        <item>mips64</item>
     </string-array>
+    <string-array name="dpi_list">
+        <item>ldpi</item>
+        <item>mdpi</item>
+        <item>tvdpi</item>
+        <item>hdpi</item>
+        <item>xhdpi</item>
+        <item>xxhdpi</item>
+        <item>xxxhdpi</item>
+        <item>nodpi</item>
+        <item>anydpi</item>
+    </string-array>
+    <string-array name="language_list">
+        <item>Abkhazian (ab)</item>
+        <item>Afar (aa)</item>
+        <item>Afrikaans (af)</item>
+        <item>Akan (ak)</item>
+        <item>Albanian (sq)</item>
+        <item>Amharic (am)</item>
+        <item>Arabic (ar)</item>
+        <item>Aragonese (an)</item>
+        <item>Armenian (hy)</item>
+        <item>Assamese (as)</item>
+        <item>Avaric (av)</item>
+        <item>Avestan (ae)</item>
+        <item>Aymara (ay)</item>
+        <item>Azerbaijani (az)</item>
+        <item>Bambara (bm)</item>
+        <item>Bashkir (ba)</item>
+        <item>Basque (eu)</item>
+        <item>Belarusian (be)</item>
+        <item>Bengali (bn)</item>
+        <item>Bihari languages (bh)</item>
+        <item>Bislama (bi)</item>
+        <item>Bosnian (bs)</item>
+        <item>Breton (br)</item>
+        <item>Bulgarian (bg)</item>
+        <item>Burmese (my)</item>
+        <item>Catalan (ca)</item>
+        <item>Chamorro (ch)</item>
+        <item>Chechen (ce)</item>
+        <item>Chinese (zh)</item>
+        <item>Church Slavic (cu)</item>
+        <item>Chuvash (cv)</item>
+        <item>Cornish (kw)</item>
+        <item>Corsican (co)</item>
+        <item>Cree (cr)</item>
+        <item>Croatian (hr)</item>
+        <item>Czech (cs)</item>
+        <item>Danish (da)</item>
+        <item>Divehi (dv)</item>
+        <item>Dutch (nl)</item>
+        <item>Dzongkha (dz)</item>
+        <item>English (en)</item>
+        <item>Esperanto (eo)</item>
+        <item>Estonian (et)</item>
+        <item>Ewe (ee)</item>
+        <item>Faroese (fo)</item>
+        <item>Fijian (fj)</item>
+        <item>Finnish (fi)</item>
+        <item>French (fr)</item>
+        <item>Fulah (ff)</item>
+        <item>Galician (gl)</item>
+        <item>Georgian (ka)</item>
+        <item>German (de)</item>
+        <item>Greek (el)</item>
+        <item>Guarani (gn)</item>
+        <item>Gujarati (gu)</item>
+        <item>Haitian (ht)</item>
+        <item>Hausa (ha)</item>
+        <item>Hebrew (he)</item>
+        <item>Herero (hz)</item>
+        <item>Hindi (hi)</item>
+        <item>Hiri Motu (ho)</item>
+        <item>Hungarian (hu)</item>
+        <item>Interlingua (ia)</item>
+        <item>Indonesian (id)</item>
+        <item>Interlingue (ie)</item>
+        <item>Irish (ga)</item>
+        <item>Igbo (ig)</item>
+        <item>Inupiaq (ik)</item>
+        <item>Ido (io)</item>
+        <item>Icelandic (is)</item>
+        <item>Italian (it)</item>
+        <item>Inuktitut (iu)</item>
+        <item>Japanese (ja)</item>
+        <item>Javanese (jv)</item>
+        <item>Kalaallisut (kl)</item>
+        <item>Kannada (kn)</item>
+        <item>Kanuri (kr)</item>
+        <item>Kashmiri (ks)</item>
+        <item>Kazakh (kk)</item>
+        <item>Central Khmer (km)</item>
+        <item>Kikuyu (ki)</item>
+        <item>Kinyarwanda (rw)</item>
+        <item>Kirghiz (ky)</item>
+        <item>Komi (kv)</item>
+        <item>Kongo (kg)</item>
+        <item>Korean (ko)</item>
+        <item>Kuanyama (kj)</item>
+        <item>Kurdish (ku)</item>
+        <item>Lao (lo)</item>
+        <item>Latin (la)</item>
+        <item>Latvian (lv)</item>
+        <item>Limburgan (li)</item>
+        <item>Lingala (ln)</item>
+        <item>Lithuanian (lt)</item>
+        <item>Luxembourgish (lb)</item>
+        <item>Luba-Katanga (lu)</item>
+        <item>Macedonian (mk)</item>
+        <item>Malagasy (mg)</item>
+        <item>Malay (ms)</item>
+        <item>Malayalam (ml)</item>
+        <item>Maltese (mt)</item>
+        <item>Manx (gv)</item>
+        <item>Maori (mi)</item>
+        <item>Marathi (mr)</item>
+        <item>Marshallese (mh)</item>
+        <item>Mongolian (mn)</item>
+        <item>Nauru (na)</item>
+        <item>Navajo (nv)</item>
+        <item>Ndonga (ng)</item>
+        <item>Nepali (ne)</item>
+        <item>North Ndebele (nd)</item>
+        <item>Norwegian Bokmål (nb)</item>
+        <item>Norwegian Nynorsk (nn)</item>
+        <item>Norwegian (no)</item>
+        <item>Occitan (oc)</item>
+        <item>Ojibwa (oj)</item>
+        <item>Oromo (om)</item>
+        <item>Oriya (or)</item>
+        <item>Ossetian (os)</item>
+        <item>Panjabi (pa)</item>
+        <item>Pali (pi)</item>
+        <item>Persian (fa)</item>
+        <item>Polish (pl)</item>
+        <item>Portuguese (pt)</item>
+        <item>Pushto (ps)</item>
+        <item>Quechua (qu)</item>
+        <item>Romansh (rm)</item>
+        <item>Romanian (ro)</item>
+        <item>Rundi (rn)</item>
+        <item>Russian (ru)</item>
+        <item>Sango (sg)</item>
+        <item>Sanskrit (sa)</item>
+        <item>Sinhala (si)</item>
+        <item>Slovak (sk)</item>
+        <item>Slovenian (sl)</item>
+        <item>Samoan (sm)</item>
+        <item>Shona (sn)</item>
+        <item>Somali (so)</item>
+        <item>Southern Sotho (st)</item>
+        <item>Spanish (es)</item>
+        <item>Serbian (sr)</item>
+        <item>Swati (ss)</item>
+        <item>Sundanese (su)</item>
+        <item>Swedish (sv)</item>
+        <item>Tahitian (ty)</item>
+        <item>Tamil (ta)</item>
+        <item>Tatar (tt)</item>
+        <item>Telugu (te)</item>
+        <item>Tajik (tg)</item>
+        <item>Tagalog (tl)</item>
+        <item>Thai (th)</item>
+        <item>Tibetan (bo)</item>
+        <item>Tigrinya (ti)</item>
+        <item>Tonga (to)</item>
+        <item>Tsonga (ts)</item>
+        <item>Turkish (tr)</item>
+        <item>Turkmen (tk)</item>
+        <item>Twi (tw)</item>
+        <item>Uighur (ug)</item>
+        <item>Ukrainian (uk)</item>
+        <item>Urdu (ur)</item>
+        <item>Uzbek (uz)</item>
+        <item>Venda (ve)</item>
+        <item>Vietnamese (vi)</item>
+        <item>Volapük (vo)</item>
+        <item>Walloon (wa)</item>
+        <item>Welsh (cy)</item>
+        <item>Western Frisian (fy)</item>
+        <item>Wolof (wo)</item>
+        <item>Xhosa (xh)</item>
+        <item>Yiddish (yi)</item>
+        <item>Yoruba (yo)</item>
+        <item>Zhuang (za)</item>
+        <item>Zulu (zu)</item>
+    </string-array>
+    <string-array name="languages">
+        <item>सिस्टम</item>
+        <item>English</item>
+        <item>العربية</item>
+        <item>Deutsch</item>
+        <item>Español</item>
+        <item>Français</item>
+        <item>हिन्दी</item>
+        <item>Indonesia</item>
+        <item>Italiano</item>
+        <item>日本語</item>
+        <item>한국어</item>
+        <item>Bahasa Melayu</item>
+        <item>Português</item>
+        <item>Русский</item>
+        <item>Türkçe</item>
+        <item>Tiếng Việt</item>
+        <item>中文</item>
+    </string-array>
+    <string-array name="language_codes">
+        <item>system</item>
+        <item>en</item>
+        <item>ar</item>
+        <item>de</item>
+        <item>es</item>
+        <item>fr</item>
+        <item>hi</item>
+        <item>id</item>
+        <item>it</item>
+        <item>ja</item>
+        <item>ko</item>
+        <item>ms</item>
+        <item>pt</item>
+        <item>ru</item>
+        <item>tr</item>
+        <item>vi</item>
+        <item>zh</item>
+    </string-array>
+    <string name="yes">हाँ</string>
+    <string name="no">नहीं</string>
+    <string name="unknown">अज्ञात</string>
+    <string name="not_signed">हस्ताक्षरित नहीं</string>
+    <string name="not_installed">इंस्टॉल नहीं है</string>
+    <string name="none">कोई नहीं</string>
+    <string name="not_available">उपलब्ध नहीं</string>
+    <string name="signature_scheme_v1">V1</string>
+    <string name="signature_scheme_v2">V2</string>
+    <string name="signature_scheme_v3">V3</string>
+    <string name="signature_scheme_v31">V3.1</string>
+    <string name="signature_scheme_v4">V4</string>
+    <string name="app">ऐप</string>
+    <string name="output">आउटपुट</string>
+    <string name="manifest">मैनिफेस्ट</string>
+    <string name="security">सुरक्षा</string>
+    <string name="flags">फ्लैग्स</string>
+    <string name="installed_info">इंस्टॉल की गई जानकारी</string>
+    <string name="app_name">ऐप का नाम</string>
+    <string name="package_name">पैकेज का नाम</string>
+    <string name="version_name">संस्करण नाम</string>
+    <string name="version_code">संस्करण कोड</string>
+    <string name="min_sdk">Min SDK</string>
+    <string name="target_sdk">Target SDK</string>
+    <string name="file_name">फ़ाइल का नाम</string>
+    <string name="file_path">फ़ाइल पाथ</string>
+    <string name="file_size">फ़ाइल का आकार</string>
+    <string name="abi">ABI</string>
+    <string name="dpi">DPI</string>
+    <string name="splits_count">स्प्लिट्स की संख्या</string>
+    <string name="dex_count">डैक्स की संख्या</string>
+    <string name="resources_merged">संसाधन मर्ज किए गए</string>
+    <string name="permission">अनुमति</string>
+    <string name="receivers">रिसीवर</string>
+    <string name="providers">प्रदाता</string>
+    <string name="activities">गतिविधियाँ</string>
+    <string name="services">सेवाएँ</string>
+    <string name="signed">हस्ताक्षरित</string>
+    <string name="signed_source_stamp">साइन किया गया स्रोत स्टाम्प</string>
+    <string name="signer">हस्ताक्षरकर्ता</string>
+    <string name="sha256">SHA-256</string>
+    <string name="sha1">SHA-1</string>
+    <string name="md5">MD5</string>
+    <string name="subject">विषय</string>
+    <string name="issuer">जारीकर्ता</string>
+    <string name="valid_from">से मान्य</string>
+    <string name="valid_until">तक मान्य</string>
+    <string name="system_app">सिस्टम ऐप</string>
+    <string name="updated_system_app">अद्यतन सिस्टम ऐप</string>
+    <string name="debuggable">डिफ़ॉल्ट डिबगेबल</string>
+    <string name="allow_backups">बैकअप की अनुमति दें</string>
+    <string name="extract_native_libs">नेटिव लाइब्रेरी निकालें</string>
+    <string name="supports_rtl">RTL का समर्थन करता है</string>
+    <string name="has_code">कोड मौजूद है</string>
+    <string name="large_heap">बड़ा हीप</string>
+    <string name="main_activity">मुख्य गतिविधि</string>
+    <string name="data_path">डेटा पाथ</string>
+    <string name="dir_path">डायरेक्टरी पाथ</string>
+    <string name="apk_path">APK पाथ</string>
+    <string name="uid">UID</string>
+    <string name="installed_time">इंस्टॉल का समय</string>
+    <string name="last_updated">अंतिम अपडेट</string>
+    <string name="package_installer">पैकेज इंस्टॉलर</string>
+    <string name="share_apk">APK शेयर करें</string>
+    <string name="browse_with">इसके साथ खोलें</string>
+    <string name="selected_file">चयनित फ़ाइल: %1$s</string>
+    <string name="failed_to_extract">निकालने में विफल: %1$s</string>
+    <string name="failed_to_process_file">फ़ाइल प्रोसेस करने में विफल: %1$s</string>
+    <string name="android">एंड्रॉइड</string>
+    <string name="info_package_default">Package: com.example.app</string>
+    <string name="info_version_default">Version: 1.0</string>
+    <string name="info_version_code_default">Version Code: 1</string>
+    <string name="info_min_sdk_default">Min SDK: 26</string>
+    <string name="info_target_sdk_default">Target SDK: 35</string>
+    <string name="unknown_extraction_error">अज्ञात निष्कर्षण त्रुटि</string>
+    <string name="apk_file_not_found">APK फ़ाइल नहीं मिली: %1$s</string>
+    <string name="output_name_format_title">आउटपुट नाम प्रारूप</string>
+    <string name="keep_file_original_name">मूल फ़ाइल नाम बनाए रखें</string>
+    <string name="format_name_title">प्रारूप नाम</string>
+    <string name="format_name_subtitle">आउटपुट फ़ाइल नाम कस्टमाइज़ करें</string>
+    <string name="prefix_suffix">उपसर्ग &amp; प्रत्यय</string>
+    <string name="output_prefix_hint">उपसर्ग</string>
+    <string name="output_prefix_helper">फ़ाइल नाम से पहले जोड़ा गया पाठ।</string>
+    <string name="output_suffix_hint">प्रत्यय</string>
+    <string name="output_suffix_helper">फ़ाइल नाम के बाद जोड़ा गया पाठ।</string>
+    <string name="append_signing_schemes">साइनिंग स्कीम्स जोड़ें</string>
+    <string name="signing_status">साइनिंग स्थिति</string>
+    <string name="timestamp">टाइमस्टैम्प</string>
+    <string name="sdk_versions">SDK संस्करण</string>
+    <string name="preview_format">पूर्वावलोकन</string>
+    <string name="preview_package_name">&lt;Package Name&gt;</string>
+    <string name="preview_version_name">&lt;Version Name&gt;</string>
+    <string name="preview_version_code">&lt;Version Code&gt;</string>
+    <string name="preview_abi">&lt;ABI&gt;</string>
+    <string name="preview_dpi">&lt;DPI&gt;</string>
+    <string name="preview_language">&lt;Language&gt;</string>
+    <string name="preview_signing_status">&lt;Signing Status&gt;</string>
+    <string name="preview_signing_schemes">&lt;Signing Schemes&gt;</string>
+    <string name="preview_timestamp">&lt;Timestamp&gt;</string>
+    <string name="preview_sdk_versions">&lt;SDK Versions&gt;</string>
+    <string name="save_to_original_path_preview">मूल फ़ाइल स्थान के समान</string>
+    <string name="custom_directory_path">कस्टम डायरेक्टरी पाथ</string>
+    <string name="reorder">पुनर्रूपित करें</string>
+    <string name="fallback_option">फॉलबैक विकल्प</string>
+    <string name="choose_whether_to_use_any_remaining_compatible_splits_as_a_fallback_or_show_the_split_selector_dialog">चुनें कि शेष संगत स्प्लिट्स का उपयोग फॉलबैक के रूप में करना है या संवाद दिखाना है।</string>
+    <string name="use_available_split">उपलब्ध स्प्लिट का उपयोग करें</string>
+    <string name="show_split_selector">स्प्लिट सेलेक्टर दिखाएं</string>
+    <string name="deselect_all">सभी अनचयनित करें</string>
+    <string name="missing_abi">अनुपलब्ध ABI</string>
+    <string name="missing_dpi">अनुपलब्ध DPI</string>
+    <string name="missing_language">अनुपलब्ध भाषा</string>
+    <string name="no_matching_abi_was_found_select_a_split_instead">कोई मेल खाता ABI नहीं मिला, इसके बजाय एक स्प्लिट चुनें।</string>
+    <string name="no_matching_dpi_was_found_select_a_split_instead">कोई मेल खाता DPI नहीं मिला, इसके बजाय एक स्प्लिट चुनें।</string>
+    <string name="no_matching_language_was_found_select_a_split_instead">कोई मेल खाती भाषा नहीं मिली, इसके बजाय एक स्प्लिट चुनें।</string>
+    <string name="select_at_least_one_file">कम से कम एक फ़ाइल चुनें</string>
+    <string name="basic_information">मूल जानकारी</string>
+    <string name="required_fields_to_create_your_keystore">कीस्टोर बनाने के लिए आवश्यक फ़ील्ड</string>
+    <string name="keystore_hint">जैसे MyApp</string>
+    <string name="the_name_of_the_keystore_file">कीस्टोर फ़ाइल का नाम।</string>
+    <string name="password_hint">12345678</string>
+    <string name="the_password_used_to_protect_the_keystore">कीस्टोर की सुरक्षा के लिए उपयोग किया जाने वाला पासवर्ड।</string>
+    <string name="repeat_password">पासवर्ड दोहराएं</string>
+    <string name="re_enter_the_password_to_confirm_it">पुष्टि करने के लिए पासवर्ड पुनः दर्ज करें।</string>
+    <string name="keystore_type">कीस्टोर प्रकार</string>
+    <string name="select_the_keystore_type_of_your_keystore">अपने कीस्टोर का प्रकार चुनें</string>
+    <string name="advanced_options">उन्नत विकल्प</string>
+    <string name="key_algorithm">की एल्गोरिदम</string>
+    <string name="key_size">की का आकार</string>
+    <string name="signature_algorithm">सिग्नेचर एल्गोरिदम</string>
+    <string name="certificate_information">प्रमाणपत्र जानकारी</string>
+    <string name="subject_details_for_the_certificate">प्रमाणपत्र के लिए विषय विवरण।</string>
+    <string name="common_name">सामान्य नाम (CN)</string>
+    <string name="organization">संगठन</string>
+    <string name="organizational_unit">संगठनात्मक इकाई</string>
+    <string name="locality">स्थान</string>
+    <string name="state_province">राज्य/प्रांत</string>
+    <string name="country">देश</string>
+    <string name="validity">वैधता</string>
+    <string name="ec_curve_title">EC कर्व</string>
+    <string-array name="rsa_key_sizes">
+        <item>1024</item>
+        <item>2048</item>
+        <item>3072</item>
+        <item>4096</item>
+    </string-array>
+    <string-array name="rsa_signature_algorithms">
+        <item>SHA256withRSA</item>
+        <item>SHA384withRSA</item>
+        <item>SHA512withRSA</item>
+    </string-array>
+    <string-array name="ec_signature_algorithms">
+        <item>SHA256withECDSA</item>
+        <item>SHA384withECDSA</item>
+        <item>SHA512withECDSA</item>
+    </string-array>
+    <string-array name="ec_key_sizes">
+        <item>secp256r1</item>
+        <item>secp384r1</item>
+        <item>secp521r1</item>
+    </string-array>
+    <string-array name="keystore_types">
+        <item>JKS</item>
+        <item>PKCS12</item>
+        <item>JCEKS</item>
+        <item>BKS</item>
+        <item>BKS-V1</item>
+        <item>UBER</item>
+        <item>BCFKS</item>
+    </string-array>
+    <string-array name="validity_options">
+        <item>1 महीना</item>
+        <item>3 महीने</item>
+        <item>6 महीने</item>
+        <item>1 वर्ष</item>
+        <item>2 वर्ष</item>
+        <item>3 वर्ष</item>
+        <item>5 वर्ष</item>
+        <item>10 वर्ष</item>
+        <item>15 वर्ष</item>
+        <item>20 वर्ष</item>
+        <item>30 वर्ष</item>
+        <item>50 वर्ष</item>
+    </string-array>
+    <string name="keystore_password_helper">कीस्टोर खोलने के लिए उपयोग किया जाने वाला पासवर्ड।</string>
+    <string name="keystore_edit">संपादित करें</string>
+    <string name="keystore_info">जानकारी</string>
+    <string name="keystore_export">निर्यात करें</string>
+    <string name="keystore_delete">हटाएं</string>
+    <string name="entries">प्रविष्टियाँ</string>
+    <string name="entries_subtitle">इस कीस्टोर में कुंजियों को प्रबंधित करें।</string>
+    <string name="add_entry">प्रविष्टि जोड़ें</string>
+    <string name="delete_entry">प्रविष्टि हटाएं</string>
+    <string name="key_password">की पासवर्ड</string>
+    <string name="key_password_helper">कीस्टोर पासवर्ड का उपयोग करने के लिए खाली छोड़ें। न्यूनतम 6 अक्षर।</string>
+    <string name="alias_helper">एक की उपनाम चुनें या टाइप करें।</string>
+    <string name="about_version_default">Version 1.0.0 (1)</string>
+    <string name="about_description">Mergify स्प्लिट APKs को एक एकल APK में जोड़ता है जिसे बैकअप लेना, स्थानांतरित करना और इंस्टॉल करना आसान होता.
+
+ऐप्स अक्सर कई भागों में दिए जाते हैं। Mergify उन भागों को एक साथ रखता है, परिणाम पर हस्ताक्षर करता है और आपके डिवाइस पर इंस्टॉल करने में मदद करता है।</string>
+    <string name="about">के बारे में</string>
+    <string name="developer_name">szn1205</string>
+    <string name="developer_subtitle">Mergify के निर्माता</string>
+    <string name="source_code">स्रोत कोड</string>
+    <string name="view_repository">रिपॉजिटरी देखें</string>
+    <string name="donate">दान करें</string>
+    <string name="donate_subtitle">SociaBuzz के माध्यम से Mergify का समर्थन करें</string>
+    <string name="license">लाइसेंस</string>
+    <string name="license_subtitle">Apache License 2.0</string>
+    <string name="disclaimer">अस्वीकरण</string>
+    <string name="disclaimer_description">Mergify व्यक्तिगत उपयोग के लिए स्प्लिट APKs को मर्ज करने का एक उपकरण है। अपनी स्वामित्व वाली ऐप्स पर ही इसका उपयोग करें।</string>
+    <string name="title_appearance">उपस्थिति</string>
+    <string name="title_device_installation">डिवाइस &amp; इन्स्टॉलेशन</string>
+    <string name="last_checked_never">अंतिम बार जांचा गया: कभी नहीं</string>
+    <string name="whats_new">नया क्या है</string>
+    <string name="check_updates">अपडेट जांचें</string>
+    <string name="checking">जांच हो रही है...</string>
+    <string name="about_mergify">Mergify के बारे में</string>
+    <string name="credits_and_more">क्रेडिट और अन्य</string>
+    <string name="preferences">प्राथमिकताएं</string>
+    <string name="general_subtitle">भाषा, व्यवहार और अधिक</string>
+    <string name="appearance_subtitle">थीम, रंग और इंटरफ़ेस</string>
+    <string name="merging">मर्जिंग</string>
+    <string name="device_installation_subtitle">ऑटो डिटेक्ट, इन्स्टॉलेशन सेटिंग्स</string>
+    <string name="apk_signing">APK साइनिंग</string>
+    <string name="apk_signing_subtitle">कीस्टोर और सिग्नेचर विकल्प</string>
+    <string name="processing_subtitle">कंप्रेशन, निष्कर्षण और अधिक</string>
+    <string name="files_and_storage">फ़ाइलें &amp; स्टोरेज</string>
+    <string name="files_and_storage_subtitle">आउटपुट डायरेक्टरी, अस्थायी फ़ाइलें</string>
+    <string name="history">इतिहास</string>
+    <string name="history_subtitle">इतिहास और लॉग्स प्रबंधित करें</string>
+    <string name="back">वापस</string>
+    <string name="report_a_bug">बग की रिपोर्ट करें</string>
+    <string name="search_settings">सेटिंग्स खोजें</string>
+    <string name="accent_color">एकसेंट रंग</string>
+    <string name="use_system_color">सिस्टम रंग का उपयोग करें</string>
+    <string-array name="accent_names">
+        <item>डिफ़ॉल्ट</item>
+        <item>नीला</item>
+        <item>टीअल</item>
+        <item>हरा</item>
+        <item>पीला</item>
+        <item>नारंगी</item>
+        <item>लाल</item>
+        <item>गुलाबी</item>
+        <item>बैंगनी</item>
+        <item>इंडिगो</item>
+        <item>स्यान</item>
+        <item>भूरा</item>
+    </string-array>
+    <string name="tap_copy_info">कॉपी करने के लिए किसी मान पर टैप करें, या विशिष्ट टेक्स्ट को चुनने और कॉपी करने के लिए दबाकर रखें।</string>
+    <string name="permissions">अनुमतियां</string>
+    <string name="metadata">मेटाडेटा</string>
+    <string name="close">बंद करें</string>
+    <string name="copy_all">सभी कॉपी करें</string>
+    <string name="at_least_1_option_selected">कम से कम 1 विकल्प चुना गया</string>
+    <string name="reorder_helper">शामिल करने के लिए चेक करें, पुनर्रूपित करने के लिए खींचें</string>
+    <string name="reset_order">क्रम रीसेट करें</string>
+    <string name="edit_keystore">कीस्टोर संपादित करें</string>
+    <string name="section_format">प्रारूप</string>
+    <string name="current">वर्तमान</string>
+    <string name="convert_to">इसमें परिवर्तित करें</string>
+    <string name="keep">बनाए रखें</string>
+    <string name="convert_format_info">फ़ाइल को परिवर्तित करने के लिए एक प्रारूप चुनें।</string>
+    <string name="keystore_edit_info">उपनाम या पासवर्ड बदलने से कीस्टोर फ़ाइल फिर से लिखी जाती है।</string>
+    <string name="tap_to_change">बदलने के लिए टैप करें</string>
+    <string name="import_entries_info">सभी प्रविष्टियाँ इम्पोर्ट की जाएँगी।</string>
+    <string name="type">प्रकार</string>
+    <string name="next_expiry">अगली समाप्ति तिथि</string>
+    <string name="date_added">जोड़ने की तिथि</string>
+    <string name="last_modified">अंतिम संशोधन</string>
+    <string name="section_entry">प्रविष्टि</string>
+    <string name="section_key">की (Key)</string>
+    <string name="section_issued_to">को जारी किया गया (विषय)</string>
+    <string name="common_name_cn">सामान्य नाम (CN)</string>
+    <string name="organization_o">संगठन (O)</string>
+    <string name="org_unit_ou">संगठनात्मक इकाई (OU)</string>
+    <string name="locality_l">स्थान (L)</string>
+    <string name="state_st">राज्य (ST)</string>
+    <string name="country_c">देश (C)</string>
+    <string name="section_issued_by">द्वारा जारी किया गया (जारीकर्ता)</string>
+    <string name="validity_status">वैधता स्थिति</string>
+    <string name="certificate_version">प्रमाणपत्र संस्करण</string>
+    <string name="serial_number">क्रम संख्या</string>
+    <string name="section_fingerprints">फिंगरप्रिंट्स</string>
+    <string name="sha1_fingerprint">SHA-1 Fingerprint</string>
+    <string name="sha256_fingerprint">SHA-256 Fingerprint</string>
+    <string name="section_additional">अतिरिक्त</string>
+    <string name="private_key_availability">प्राइवेट की की उपलब्धता</string>
+    <string name="public_key">पब्लिक की</string>
+    <string name="certificate_signature">प्रमाणपत्र हस्ताक्षर</string>
+    <string name="subject_alternative_names">विषय के वैकल्पिक नाम (SAN)</string>
+    <string name="copy">कॉपी करें</string>
+    <string name="clear">साफ़ करें</string>
+    <string name="sort">सॉर्ट करें</string>
+    <string name="delete_keystore_title">कीस्टोर हटाएं?</string>
+    <string name="delete_keystore_message">इसे पूर्ववत नहीं किया जा सकता।</string>
+    <string name="browse_directory">डायरेक्टरी ब्राउज़ करें</string>
+    <string name="leave_empty_original_path">स्वचालित रूप से मूल पाथ का उपयोग करने के लिए खाली छोड़ दें।</string>
+    <string name="custom_validity">कस्टम वैधता</string>
+    <string name="set_validity_start_expiry">प्रमाणपत्र का प्रारंभ और समाप्ति समय निर्धारित करें।</string>
+    <string name="start">प्रारंभ</string>
+    <string name="date">तिथि</string>
+    <string name="select_date">तिथि चुनें</string>
+    <string name="time">समय</string>
+    <string name="select_time">समय चुनें</string>
+    <string name="expiry">समाप्ति</string>
+    <string name="selected_alias_used_for_signing">यह चयनित उपनाम साइनिंग के लिए उपयोग किया जाएगा</string>
+    <string name="drag_to_reorder">पुनर्रूपित करने के लिए खींचें</string>
+    <string name="locked">लॉक किया गया</string>
+    <string name="leave_empty_use_keystore_password">कीस्टोर पासवर्ड का उपयोग करने के लिए खाली छोड़ें</string>
+    <string name="section_install">इन्स्टॉलेशन</string>
+    <string name="more_options">अधिक विकल्प</string>
+    <string name="theme">थीम</string>
+    <string name="system_default">सिस्टम डिफ़ॉल्ट</string>
+    <string name="options">विकल्प</string>
+    <string name="stop">रोकें</string>
+    <string name="extracting_please_wait">निकाल रहा है, कृपया प्रतीक्षा करें...</string>
+    <string name="path_field_is_empty">पाथ फ़ील्ड खाली है!</string>
+    <string name="path_valid_toast">पाथ मान्य है</string>
+    <string name="search_apps_count">%1$d %2$s खोजें</string>
+    <string name="apps_plural">ऐप्स</string>
+    <string name="sort_name_asc">नाम (A–Z)</string>
+    <string name="sort_name_desc">नाम (Z–A)</string>
+    <string name="sort_size_desc">आकार (सबसे बड़ा)</string>
+    <string name="sort_size_asc">आकार (सबसे छोटा)</string>
+    <string name="sort_splits_desc">सर्वाधिक स्प्लिट्स</string>
+    <string name="sort_updated_desc">हाल ही में अपडेट किया गया</string>
+    <string name="splits_meta_format">%1$d स्प्लिट्स · %2$s</string>
+    <string name="output_file_not_found">आउटपुट फ़ाइल नहीं मिली</string>
+    <string name="failed_with_message">विफल: %1$s</string>
+    <string name="no_logs_to_copy">कॉपी करने के लिए कोई लॉग्स नहीं हैं</string>
+    <string name="logs_copied">लॉग्स कॉपी किए गए</string>
+    <string name="merge_in_progress">मर्ज की प्रक्रिया जारी है, कृपया प्रतीक्षा करें।</string>
+    <string name="failed_create_output_file">आउटपुट फ़ाइल बनाने में विफल</string>
+    <string name="failed_open_output_stream">आउटपुट स्ट्रीम खोलने में विफल</string>
+    <string name="success_with_name">सफलता: %1$s</string>
+    <string name="out_of_memory">मेमोरी समाप्त (फ़ाइल बहुत बड़ी है)</string>
+    <string name="cant_open_file">फ़ाइल नहीं खोली जा सकती</string>
+    <string name="theme_mode_pure_black">गहरा काला</string>
+    <string name="theme_info_message">एकसेंट रंग: बटन और स्विच के लिए उपयोग किया जाता है।</string>
+    <string name="custom_selected_count">कस्टम: %1$d चयनित</string>
+    <string name="output_info_message">आउटपुट डायरेक्टरी: जहाँ मर्ज की गई APKs सहेजी जाती हैं।</string>
+    <string name="options_info_message">नेटिव लाइब्रेरी निकालें: इंस्टाल करने पर नेटिव लाइब्रेरी अनपैक की जाती हैं।</string>
+    <string name="path_error_access_revoked">पहुँच रद्द की गई, पुनः चुनें</string>
+    <string name="path_error_folder_not_found">फ़ोल्डर नहीं मिला</string>
+    <string name="path_error_not_a_folder">फ़ोल्डर नहीं है</string>
+    <string name="path_error_no_write_access">कोई राइट एक्सेस नहीं</string>
+    <string name="path_error_must_start_with_slash">पाथ / से शुरू होना चाहिए</string>
+    <string name="at_least_1_option_must_be_selected">कम से कम 1 विकल्प चुना जाना चाहिए</string>
+    <string name="signing_failed_with_message">साइनिंग विफल: %1$s</string>
+    <string name="private_key_not_found_debug">debug.keystore में PrivateKey या सर्टिफिकेट नहीं मिला!</string>
+    <string name="signing_info_message">साइनिंग मर्ज किए गए APK पर आपका हस्ताक्षर लगाती है।</string>
+    <string name="keystore_info_message">एक कीस्टोर आपकी साइनिंग कीज़ को पासवर्ड से सुरक्षित रखता है।</string>
+    <string name="required">आवश्यक</string>
+    <string name="contains_invalid_characters">अमान्य वर्ण शामिल हैं</string>
+    <string name="at_least_6_characters">कम से कम 6 अक्षर</string>
+    <string name="password_doesnt_match">पासवर्ड मेल नहीं खाता</string>
+    <string name="keystore_created">कीस्टोर बनाया गया: %1$s</string>
+    <string name="alias_already_used">उपनाम पहले से उपयोग में है</string>
+    <string name="use_2_letters_country">2 अक्षरों का प्रयोग करें (जैसे IN, US)</string>
+    <string name="country_must_be_2_letters">"%1$s": देश 2 अक्षरों का होना चाहिए</string>
+    <string name="invalid_validity_period">"%1$s": अमान्य वैधता अवधि</string>
+    <string name="select_keystore_first">पहले कीस्टोर चुनें</string>
+    <string name="password_required">पासवर्ड आवश्यक है</string>
+    <string name="imported_type">इम्पोर्ट किया गया (%1$s)</string>
+    <string name="import_failed">इम्पोर्ट विफल</string>
+    <string name="entries_count">%1$d प्रविष्टियाँ</string>
+    <string name="ready">तैयार</string>
+    <string name="wrong_key_password">गलत की पासवर्ड</string>
+    <string name="cannot_delete_old_temp_file">पुरानी अस्थायी फ़ाइल नहीं हटाई जा सकी: %1$s</string>
+    <string name="cannot_replace_apk">%1$s को बदला नहीं जा सका</string>
+    <string name="cannot_move_signed_apk">हस्ताक्षरित APK को स्थानांतरित नहीं किया जा सका: %1$s</string>
+    <string name="input_output_must_be_different">इनपुट और आउटपुट APK फ़ाइलें अलग-अलग होनी चाहिए</string>
+    <string name="no_signing_scheme_enabled">कोई साइनिंग स्कीम सक्षम नहीं है।</string>
+    <string name="v4_needs_v2_or_v3">V4 के लिए V2 या V3 भी सक्षम होना चाहिए।</string>
+    <string name="max_entries_reached">अधिकतम %1$d प्रविष्टियाँ</string>
+    <string name="entry_removed_press_save">प्रविष्टि हटाई गई, लागू करने के लिए सहेजें दबाएं</string>
+    <string name="custom">कस्टम</string>
+    <string name="select_start_date">प्रारंभ तिथि चुनें</string>
+    <string name="select_start_time">प्रारंभ समय चुनें</string>
+    <string name="select_expiry_date">समाप्ति तिथि चुनें</string>
+    <string name="select_expiry_time">समाप्ति समय चुनें</string>
+    <string name="expiry_must_be_after_start">समाप्ति प्रारंभ के बाद होनी चाहिए</string>
+    <string name="until_date">%1$s तक</string>
+    <string name="at_least_one_entry_required">कम से कम एक प्रविष्टि आवश्यक है</string>
+    <string name="alias_required">उपनाम आवश्यक है</string>
+    <string name="duplicate_alias">डुप्लिकेट उपनाम: %1$s</string>
+    <string name="cannot_create_directory">डायरेक्टरी नहीं बनाई जा सकी</string>
+    <string name="file_already_exists">"%1$s" पहले से मौजूद है</string>
+    <string name="cannot_read_selected_file">चयनित फ़ाइल नहीं पढ़ी जा सकी</string>
+    <string name="keystore_password_required">कीस्टोर पासवर्ड आवश्यक है</string>
+    <string name="no_private_key_entry_found">इस कीस्टोर में कोई प्राइवेट की प्रविष्टि नहीं मिली</string>
+    <string name="unlock_at_least_one_key">इम्पोर्ट करने के लिए कम से कम एक की अनलॉक करें</string>
+    <string name="this_key_is_locked">यह की लॉक है</string>
+    <string name="builtin_key_cant_be_edited">बिल्ट-इन की को संपादित नहीं किया जा सकता</string>
+    <string name="keystore_needs_at_least_one_entry">एक कीस्टोर में कम से कम एक प्रविष्टि होनी चाहिए</string>
+    <string name="unlock_first_or_remove">पहले "%1$s" अनलॉक करें, या इसे हटाएं</string>
+    <string name="a_file_with_this_name_already_exists">इस नाम की फ़ाइल पहले से मौजूद है</string>
+    <string name="keystore_has_no_key_entries">इस कीस्टोर में कोई की प्रविष्टियां नहीं हैं</string>
+    <string name="cant_unlock_key_with_saved_password">सहेजे गए पासवर्ड से की "%1$s" अनलॉक नहीं की जा सकती</string>
+    <string name="verification_failed_nothing_changed">सत्यापन विफल रहा, कुछ भी नहीं बदला गया</string>
+    <string name="cant_write_keystore_file">कीस्टोर फ़ाइल नहीं लिखी जा सकी</string>
+    <string name="extracting_app_name">%1$s निकाला जा रहा है…</string>
+    <string name="builtin_key_cant_be_deleted">बिल्ट-इन डिबग की को हटाया नहीं जा सकता</string>
+    <string name="cant_open_editor_here">यहाँ एडिटर नहीं खोला जा सकता</string>
+    <string name="converting_type_info">%1$s को %2$s में परिवर्तित किया जा रहा है।</string>
+    <string name="single_password_info">%1$s पूरी फ़ाइल के लिए एक ही पासवर्ड का उपयोग करता है।</string>
+    <string name="name_cant_be_empty">नाम खाली नहीं हो सकता</string>
+    <string name="file_name_cant_be_empty">फ़ाइल का नाम खाली नहीं हो सकता</string>
+    <string name="file_name_invalid_characters">फ़ाइल नाम में अमान्य वर्ण हैं</string>
+    <string name="keystore_updated">कीस्टोर अपडेट किया गया</string>
+    <string name="keystore_file_not_found">कीस्टोर फ़ाइल नहीं मिली</string>
+    <string name="no_certificate_found">कोई प्रमाणपत्र नहीं मिला</string>
+    <string name="available">उपलब्ध</string>
+    <string name="cert_single">1 प्रमाणपत्र</string>
+    <string name="cert_plural">%1$d प्रमाणपत्र</string>
+    <string name="label_copied">%1$s कॉपी किया गया</string>
+    <string name="keystore_file_not_found_exclamation">कीस्टोर फ़ाइल नहीं मिली!</string>
+    <string name="cant_create_folder">फ़ोल्डर नहीं बनाया जा सका</string>
+    <string name="share_keystore">कीस्टोर शेयर करें</string>
+    <string name="share_failed">शेयर करना विफल: %1$s</string>
+    <string name="copied">कॉपी किया गया</string>
+    <string name="permissions_help">खतरनाक अनुमतियों के लिए उपयोगकर्ता की स्वीकृति आवश्यक है।</string>
+    <string name="receivers_help">निर्यातित रिसीवर अन्य ऐप्स से प्रसारण प्राप्त कर सकते हैं।</string>
+    <string name="providers_help">अन्य ऐप्स द्वारा निर्यातित प्रदाताओं तक पहुँचा जा सकता है।</string>
+    <string name="activities_help">अन्य ऐप्स द्वारा निर्यातित गतिविधियों को खोला जा सकता है।</string>
+    <string name="services_help">अन्य ऐप्स द्वारा निर्यातित सेवाओं को शुरू किया जा सकता है।</string>
+    <string name="metadata_help">मैनिफेस्ट से एप्लिकेशन मेटाडेटा।</string>
+    <string name="search_permissions">अनुमतियां खोजें</string>
+    <string name="search_receivers">रिसीवर खोजें</string>
+    <string name="search_providers">प्रदाता खोजें</string>
+    <string name="search_activities">गतिविधियाँ खोजें</string>
+    <string name="search_services">सेवाएँ खोजें</string>
+    <string name="search_metadata">मेटाडेटा खोजें</string>
+    <string name="dangerous">खतरनाक</string>
+    <string name="normal">सामान्य</string>
+    <string name="signature">हस्ताक्षर</string>
+    <string name="other_filter">अन्य</string>
+    <string name="all">सभी</string>
+    <string name="exported">निर्यातित</string>
+    <string name="private_visibility">निजी</string>
+    <string name="version_format">संस्करण %1$s (%2$d)</string>
+    <string name="no_notes">कोई नोट्स नहीं</string>
+    <string name="no_releases_yet">अभी तक कोई रिलीज़ नहीं</string>
+    <string name="failed_load_changelog">परिवर्तन लॉग लोड करने में विफल।</string>
+    <string name="last_checked_format">अंतिम बार जांचा गया: %1$s</string>
+    <string name="never">कभी नहीं</string>
+    <string name="check_failed">जांच विफल रही</string>
+    <string name="update_available">अपडेट उपलब्ध है</string>
+    <string name="up_to_date">अद्यतन है</string>
+    <string name="whats_new_header">नया क्या है:
+</string>
+    <string name="download_now">अभी डाउनलोड करें</string>
+    <string name="no_browser_found">कोई ब्राउज़र नहीं मिला</string>
+    <string name="please_allow_storage_access">कृपया स्टोरेज एक्सेस की अनुमति दें।</string>
+    <string name="count_format">%1$d %2$s</string>
+    <string name="splits_header_format">स्प्लिट्स · %1$d</string>
+    <string name="label_package">पैकेज</string>
+    <string name="label_version">संस्करण</string>
+    <string name="label_build">बिल्ड</string>
+    <string name="label_installed">इंस्टॉल किया गया</string>
+    <string name="label_updated">अपडेट किया गया</string>
 </resources>

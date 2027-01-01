@@ -1,178 +1,808 @@
-<resources>
-    <!--  App  -->
-    <string name="app_header" translatable="false">Mergify</string>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="paste_path">Tempel jalur di sini</string>
     <string name="merge_button">Gabungkan</string>
     <string name="extract_from_apps_installed">Ekstrak dari Aplikasi</string>
     <string name="select_app">Pilih Aplikasi</string>
-    <string name="search_app">Cari Aplikasi...</string>
     <string name="confirm_app">Konfirmasi</string>
     <string name="cancel_app">Batal</string>
-    <string name="logs_hint">Log akan muncul di sini...</string>
     <string name="built_by">Dibuat dengan 🤍 oleh szn</string>
-
-    <!--  Theme  -->
     <string name="theme_system">Sistem (Bawaan)</string>
     <string name="theme_light">Terang</string>
     <string name="theme_dark">Gelap</string>
     <string name="theme_mode">Mode Tema</string>
-    <string name="material_you_switch">Material You</string>
-    <string name="pure_black_switch">Hitam Pekat</string>
-
-    <!--  Settings  -->
     <string name="setting_header">Pengaturan</string>
-    <string name="general_subheader">Umum</string>
-    <string name="automation_subheader">Otomatisasi</string>
-    <string name="signing_subheader">Penandatanganan</string>
-
-    <!--  Auto Detect  -->
+    <string name="general">Umum</string>
     <string name="title_auto_detect">Deteksi Otomatis</string>
-    <string name="desc_auto_detect">Sesuaikan aplikasi secara otomatis berdasarkan pengaturan perangkat Anda.</string>
+    <string name="desc_auto_detect">Deteksi Otomatis menggunakan split APK yang cocok dengan perangkat Anda. Konfigurasi Otomatis memungkinkan Anda mengatur aturan untuk ABI, DPI, dan bahasa: Dari Perangkat mencocokkan perangkat Anda, Kustom memungkinkan Anda memilih split tertentu, dan Nonaktifkan mempertahankan seperti apa adanya.</string>
     <string name="select_mode">Pilih Mode</string>
     <string name="mode_disabled">Nonaktif</string>
     <string name="mode_from_device">Dari Perangkat</string>
-    <string name="mode_custom">Kustom</string>
-
-    <!--  Detection Rules  -->
-    <string name="header_detection_rules">Aturan Deteksi</string>
-    <string name="desc_detection_rules">Pilih apa yang ingin dideteksi dan bagaimana setiap pengaturan diterapkan.</string>
-
-    <!--  Auto Configuration  -->
     <string name="title_auto_config">Konfigurasi Otomatis</string>
-    <string name="label_abi">ABI</string>
-    <string name="label_dpi">DPI</string>
-    <string name="label_language">Bahasa</string>
-    <string name="info_auto_config">Konfigurasi Otomatis menggunakan aturan di atas untuk memilih split APK secara otomatis. Nonaktifkan untuk memilih split APK secara manual saat penggabungan. Hanya aturan yang diatur ke Dari Perangkat atau Kustom yang akan diterapkan.</string>
-
-    <!--  Picker  -->
     <string name="select_picker">Pilih %1$s</string>
     <string name="search_picker">Cari %1$s</string>
-    <string name="custom_mode">Kustom : %1$s</string>
     <string name="search_language_hint">Cari Bahasa...</string>
-
-    <!--  Auto Install  -->
     <string name="title_auto_install">Instal Otomatis</string>
-    <string name="desc_auto_install">Instal APK hasil gabungan secara otomatis setelah proses penggabungan selesai.</string>
-    <string name="header_installation_options">Opsi Instalasi</string>
-    <string name="desc_installation_options">Pilih apa yang terjadi sebelum dan sesudah instalasi.</string>
+    <string name="desc_auto_install">Pasang APK hasil penggabungan secara otomatis setelah proses selesai.</string>
     <string name="switch_enable_auto_install">Aktifkan Instal Otomatis</string>
-    <string name="switch_remove_existing_app">Copot Aplikasi yang Ada</string>
+    <string name="switch_remove_existing_app">Hapus Aplikasi yang Ada</string>
     <string name="switch_delete_output_apk">Hapus APK Output</string>
-    <string name="info_auto_install">Instal Otomatis memerlukan izin untuk menginstal aplikasi dari sumber tidak dikenal. Copot Aplikasi yang Ada akan mencopot versi saat ini sebelum instalasi, sedangkan Hapus APK Output hanya akan menghapus APK hasil gabungan setelah instalasi berhasil.</string>
-
-    <!--  Splits  -->
     <string name="select_splits">Pilih Split</string>
     <string name="select_splits_subtitle">Pilih split mana yang akan digabungkan</string>
     <string name="selected_count">%1$d/%2$d dipilih</string>
     <string name="select_all">Pilih Semua</string>
-
-    <!--  Signing  -->
     <string name="title_signing">Penandatanganan</string>
-    <string name="desc_signing">Tandatangani APK hasil gabungan dan konfigurasikan opsi penandatanganan.</string>
-    <string name="signing_switch">Tandatangani Setelah Penggabungan</string>
     <string name="sign_switch">Tandatangani Berkas APK</string>
     <string name="signing_schemes">Skema Penandatanganan</string>
-    <string name="signing_desc">Pilih skema mana yang akan diterapkan pada proses penandatanganan.</string>
     <string name="desc_signing_schemes">V1, V2, V3, V4</string>
-
-    <!--  Signature Schemes Dialog  -->
     <string name="desc_signing_schemes_dialog">Pilih skema tanda tangan yang ingin dibuat.</string>
-    <string name="scheme_v1_title">V1 (Tanda Tangan JAR)</string>
-    <string name="scheme_v1_desc">Kompatibel dengan Android 1.6 ke atas.</string>
-    <string name="scheme_v2_title">V2 (Skema Tanda Tangan APK v2)</string>
-    <string name="scheme_v2_desc">Diperlukan untuk Android 7.0 ke atas.</string>
-    <string name="scheme_v3_title">V3 (Skema Tanda Tangan APK v3)</string>
-    <string name="scheme_v3_desc">Mendukung rotasi sertifikat tanda tangan.</string>
-    <string name="scheme_v4_title">V4 (Skema Tanda Tangan APK v4)</string>
-    <string name="scheme_v4_desc">Dioptimalkan untuk instalasi inkremental.</string>
-
-    <!--  Keystore  -->
+    <string name="scheme_v1_title">APK Signature Scheme v1</string>
+    <string name="scheme_v1_desc">Penandatanganan berbasis JAR yang didukung pada Android 1.0+</string>
+    <string name="scheme_v2_title">APK Signature Scheme v2</string>
+    <string name="scheme_v2_desc">Penandatanganan seluruh berkas yang didukung pada Android 7.0+</string>
+    <string name="scheme_v3_title">APK Signature Scheme v3</string>
+    <string name="scheme_v3_desc">Dukungan rotasi kunci tersedia pada Android 9.0+</string>
+    <string name="scheme_v31_title">APK Signature Scheme v3.1</string>
+    <string name="scheme_v31_desc">Rotasi kunci yang ditingkatkan didukung pada Android 13+</string>
+    <string name="scheme_v4_title">APK Signature Scheme v4</string>
+    <string name="scheme_v4_desc">Instalasi inkremental didukung pada Android 11+</string>
     <string name="title_keystore">Keystore</string>
-    <string name="desc_keystore">Buat keystore baru atau impor yang sudah ada.</string>
-    <string name="info_keystore">Keystore yang dipilih akan digunakan untuk menandatangani APK hasil gabungan. APK harus ditandatangani sebelum diinstal kecuali Anda menggunakan perangkat root dengan verifikasi tanda tangan dinonaktifkan.</string>
-
-    <!--  Generate Keystore  -->
     <string name="title_generate_keystore">Buat Keystore</string>
-    <string name="desc_generate_keystore">Buat keystore baru untuk menandatangani APK hasil gabungan.</string>
+    <string name="desc_generate_keystore">Buat keystore baru untuk menandatangani APK gabungan.</string>
     <string name="keystore_name">Nama Keystore</string>
-    <string name="hint_keystore_name">my-release</string>
     <string name="alias">Alias</string>
-    <string name="hint_alias">release</string>
-    <string name="password">Kata Sandi</string>
-    <string name="hint_password">Buat kata sandi</string>
-    <string name="confirm_password">Konfirmasi Kata Sandi</string>
-    <string name="hint_confirm_password">Ulangi kata sandi Anda</string>
     <string name="btn_generate">Buat</string>
-
-    <!--  Import Keystore  -->
     <string name="title_import_keystore">Impor Keystore</string>
-    <string name="desc_import_keystore">Pilih keystore yang ada untuk menandatangani APK hasil gabungan.</string>
+    <string name="desc_import_keystore">Pilih keystore yang ada untuk menandatangani APK gabungan.</string>
     <string name="select_keystore_file">Pilih Berkas Keystore</string>
-    <string name="select_keystore_file_desc">Mendukung berkas .jks dan .p12</string>
     <string name="keystore_password">Kata Sandi Keystore</string>
     <string name="hint_keystore_password">Masukkan kata sandi Anda</string>
     <string name="btn_import">Impor</string>
-
-    <!--  Processing  -->
     <string name="processing">Pemrosesan</string>
-    <string name="desc_processing">Konfigurasikan opsi pemrosesan sebelum menggabungkan.</string>
-    <string name="title_output_directory">Direktori Output</string>
-    <string name="desc_output_directory">Pilih direktori untuk menyimpan berkas hasil gabungan</string>
+    <string name="desc_output_directory">Pilih direktori untuk menyimpan berkas gabungan</string>
     <string name="output_directory">Direktori Output</string>
     <string name="output_directory_default">storage/emulated/0/Download</string>
-    <string name="info_processing">Opsi ini mengontrol bagaimana APK hasil gabungan dibuat dan diproses.</string>
-
-    <!--  Output Name  -->
-    <string name="output_name_format_title">Format Nama Berkas</string>
-    <string name="output_name_format_subtitle">Sesuaikan nama APK hasil gabungan menggunakan awalan (prefix) dan akhiran (suffix).</string>
-    <string name="output_prefix_hint">Awalan (Prefix)</string>
-    <string name="output_prefix_helper">Teks yang ditambahkan sebelum nama aplikasi</string>
-    <string name="output_app_name_hint">Nama Aplikasi</string>
-    <string name="output_suffix_hint">Akhiran (Suffix)</string>
-    <string name="output_suffix_helper">Teks yang ditambahkan setelah nama aplikasi</string>
-    <string name="output_preview_label">Pratinjau</string>
-    <string name="output_preview_default">Aplikasiku.apk</string>
-    <string name="file_name_prefix_suffix">Awalan &amp; Akhiran Nama Berkas</string>
-    <string name="file_name_prefix_suffix_default">Bawaan</string>
-    <string name="append_timestamps">Tambahkan Cap Waktu</string>
-    <string name="append_version_name">Tambahkan Nama Versi</string>
-
-    <!--  Compression  -->
     <string name="compression_level">Tingkat Kompresi</string>
-    <string name="compression_level_desc">Pilih tingkat kompresi untuk berkas output.</string>
     <string name="compression_level_default">Tingkat Bawaan</string>
-
-    <!--  Logs  -->
-    <string name="log_type">Tingkat Log</string>
-    <string name="default_value">Bawaan</string>
-    <string name="log_type_default">Bawaan</string>
-    <string name="log_type_simple">Sederhana</string>
-
-    <!--  General UI Controls  -->
-    <string name="done">Selesai</string>
     <string name="btn_save">Simpan</string>
-    <string name="features">Fitur</string>
     <string name="selected">Dipilih</string>
     <string name="splits">Split</string>
-    <string name="release_key">Release Key</string>
+    <string name="release_key">Kunci Rilis</string>
     <string name="release_jks">release.jks</string>
     <string name="size_default">100 MB</string>
-    <string name="version_default">1.0.0</string>
     <string name="bullet">•</string>
     <string name="select_language">Pilih Bahasa</string>
     <string name="language">Bahasa</string>
-    <string name="language_default">Sistem</string>
-
-    <!--  Arrays  -->
-    <string-array name="compression_levels">
-        <item>Tingkat 1</item>
-        <item>Tingkat 2</item>
-        <item>Tingkat 3</item>
-        <item>Tingkat 4</item>
-        <item>Tingkat 5</item>
-        <item>Tingkat 6</item>
-        <item>Tingkat 7</item>
-        <item>Tingkat 8</item>
-        <item>Tingkat 9</item>
+    <string name="mergify">Mergify</string>
+    <string name="path_invalid">Jalur Tidak Valid</string>
+    <string name="splits_found">%1$d Split Ditemukan</string>
+    <string name="or">ATAU</string>
+    <string name="clear_logs">Hapus log</string>
+    <string name="logs_will_appear_here">Log akan muncul di sini</string>
+    <string name="loading_percent">0%</string>
+    <string name="loading_time">0s</string>
+    <string name="browse">Telusuri</string>
+    <string name="share">Bagikan</string>
+    <string name="details">Rincian</string>
+    <string name="copy_log">Log</string>
+    <string name="merge_details">Rincian Penggabungan</string>
+    <string-array name="abi_list">
+        <item>armeabi</item>
+        <item>armeabi-v7a</item>
+        <item>arm64-v8a</item>
+        <item>x86</item>
+        <item>x86_64</item>
+        <item>mips</item>
+        <item>mips64</item>
     </string-array>
+    <string-array name="dpi_list">
+        <item>ldpi</item>
+        <item>mdpi</item>
+        <item>tvdpi</item>
+        <item>hdpi</item>
+        <item>xhdpi</item>
+        <item>xxhdpi</item>
+        <item>xxxhdpi</item>
+        <item>nodpi</item>
+        <item>anydpi</item>
+    </string-array>
+    <string-array name="language_list">
+        <item>Abkhazian (ab)</item>
+        <item>Afar (aa)</item>
+        <item>Afrikaans (af)</item>
+        <item>Akan (ak)</item>
+        <item>Albanian (sq)</item>
+        <item>Amharic (am)</item>
+        <item>Arabic (ar)</item>
+        <item>Aragonese (an)</item>
+        <item>Armenian (hy)</item>
+        <item>Assamese (as)</item>
+        <item>Avaric (av)</item>
+        <item>Avestan (ae)</item>
+        <item>Aymara (ay)</item>
+        <item>Azerbaijani (az)</item>
+        <item>Bambara (bm)</item>
+        <item>Bashkir (ba)</item>
+        <item>Basque (eu)</item>
+        <item>Belarusian (be)</item>
+        <item>Bengali (bn)</item>
+        <item>Bihari languages (bh)</item>
+        <item>Bislama (bi)</item>
+        <item>Bosnian (bs)</item>
+        <item>Breton (br)</item>
+        <item>Bulgarian (bg)</item>
+        <item>Burmese (my)</item>
+        <item>Catalan (ca)</item>
+        <item>Chamorro (ch)</item>
+        <item>Chechen (ce)</item>
+        <item>Chinese (zh)</item>
+        <item>Church Slavic (cu)</item>
+        <item>Chuvash (cv)</item>
+        <item>Cornish (kw)</item>
+        <item>Corsican (co)</item>
+        <item>Cree (cr)</item>
+        <item>Croatian (hr)</item>
+        <item>Czech (cs)</item>
+        <item>Danish (da)</item>
+        <item>Divehi (dv)</item>
+        <item>Dutch (nl)</item>
+        <item>Dzongkha (dz)</item>
+        <item>English (en)</item>
+        <item>Esperanto (eo)</item>
+        <item>Estonian (et)</item>
+        <item>Ewe (ee)</item>
+        <item>Faroese (fo)</item>
+        <item>Fijian (fj)</item>
+        <item>Finnish (fi)</item>
+        <item>French (fr)</item>
+        <item>Fulah (ff)</item>
+        <item>Galician (gl)</item>
+        <item>Georgian (ka)</item>
+        <item>German (de)</item>
+        <item>Greek (el)</item>
+        <item>Guarani (gn)</item>
+        <item>Gujarati (gu)</item>
+        <item>Haitian (ht)</item>
+        <item>Hausa (ha)</item>
+        <item>Hebrew (he)</item>
+        <item>Herero (hz)</item>
+        <item>Hindi (hi)</item>
+        <item>Hiri Motu (ho)</item>
+        <item>Hungarian (hu)</item>
+        <item>Interlingua (ia)</item>
+        <item>Indonesian (id)</item>
+        <item>Interlingue (ie)</item>
+        <item>Irish (ga)</item>
+        <item>Igbo (ig)</item>
+        <item>Inupiaq (ik)</item>
+        <item>Ido (io)</item>
+        <item>Icelandic (is)</item>
+        <item>Italian (it)</item>
+        <item>Inuktitut (iu)</item>
+        <item>Japanese (ja)</item>
+        <item>Javanese (jv)</item>
+        <item>Kalaallisut (kl)</item>
+        <item>Kannada (kn)</item>
+        <item>Kanuri (kr)</item>
+        <item>Kashmiri (ks)</item>
+        <item>Kazakh (kk)</item>
+        <item>Central Khmer (km)</item>
+        <item>Kikuyu (ki)</item>
+        <item>Kinyarwanda (rw)</item>
+        <item>Kirghiz (ky)</item>
+        <item>Komi (kv)</item>
+        <item>Kongo (kg)</item>
+        <item>Korean (ko)</item>
+        <item>Kuanyama (kj)</item>
+        <item>Kurdish (ku)</item>
+        <item>Lao (lo)</item>
+        <item>Latin (la)</item>
+        <item>Latvian (lv)</item>
+        <item>Limburgan (li)</item>
+        <item>Lingala (ln)</item>
+        <item>Lithuanian (lt)</item>
+        <item>Luxembourgish (lb)</item>
+        <item>Luba-Katanga (lu)</item>
+        <item>Macedonian (mk)</item>
+        <item>Malagasy (mg)</item>
+        <item>Malay (ms)</item>
+        <item>Malayalam (ml)</item>
+        <item>Maltese (mt)</item>
+        <item>Manx (gv)</item>
+        <item>Maori (mi)</item>
+        <item>Marathi (mr)</item>
+        <item>Marshallese (mh)</item>
+        <item>Mongolian (mn)</item>
+        <item>Nauru (na)</item>
+        <item>Navajo (nv)</item>
+        <item>Ndonga (ng)</item>
+        <item>Nepali (ne)</item>
+        <item>North Ndebele (nd)</item>
+        <item>Norwegian Bokmål (nb)</item>
+        <item>Norwegian Nynorsk (nn)</item>
+        <item>Norwegian (no)</item>
+        <item>Occitan (oc)</item>
+        <item>Ojibwa (oj)</item>
+        <item>Oromo (om)</item>
+        <item>Oriya (or)</item>
+        <item>Ossetian (os)</item>
+        <item>Panjabi (pa)</item>
+        <item>Pali (pi)</item>
+        <item>Persian (fa)</item>
+        <item>Polish (pl)</item>
+        <item>Portuguese (pt)</item>
+        <item>Pushto (ps)</item>
+        <item>Quechua (qu)</item>
+        <item>Romansh (rm)</item>
+        <item>Romanian (ro)</item>
+        <item>Rundi (rn)</item>
+        <item>Russian (ru)</item>
+        <item>Sango (sg)</item>
+        <item>Sanskrit (sa)</item>
+        <item>Sinhala (si)</item>
+        <item>Slovak (sk)</item>
+        <item>Slovenian (sl)</item>
+        <item>Samoan (sm)</item>
+        <item>Shona (sn)</item>
+        <item>Somali (so)</item>
+        <item>Southern Sotho (st)</item>
+        <item>Spanish (es)</item>
+        <item>Serbian (sr)</item>
+        <item>Swati (ss)</item>
+        <item>Sundanese (su)</item>
+        <item>Swedish (sv)</item>
+        <item>Tahitian (ty)</item>
+        <item>Tamil (ta)</item>
+        <item>Tatar (tt)</item>
+        <item>Telugu (te)</item>
+        <item>Tajik (tg)</item>
+        <item>Tagalog (tl)</item>
+        <item>Thai (th)</item>
+        <item>Tibetan (bo)</item>
+        <item>Tigrinya (ti)</item>
+        <item>Tonga (to)</item>
+        <item>Tsonga (ts)</item>
+        <item>Turkish (tr)</item>
+        <item>Turkmen (tk)</item>
+        <item>Twi (tw)</item>
+        <item>Uighur (ug)</item>
+        <item>Ukrainian (uk)</item>
+        <item>Urdu (ur)</item>
+        <item>Uzbek (uz)</item>
+        <item>Venda (ve)</item>
+        <item>Vietnamese (vi)</item>
+        <item>Volapük (vo)</item>
+        <item>Walloon (wa)</item>
+        <item>Welsh (cy)</item>
+        <item>Western Frisian (fy)</item>
+        <item>Wolof (wo)</item>
+        <item>Xhosa (xh)</item>
+        <item>Yiddish (yi)</item>
+        <item>Yoruba (yo)</item>
+        <item>Zhuang (za)</item>
+        <item>Zulu (zu)</item>
+    </string-array>
+    <string-array name="languages">
+        <item>Sistem</item>
+        <item>English</item>
+        <item>العربية</item>
+        <item>Deutsch</item>
+        <item>Español</item>
+        <item>Français</item>
+        <item>हिन्दी</item>
+        <item>Indonesia</item>
+        <item>Italiano</item>
+        <item>日本語</item>
+        <item>한국어</item>
+        <item>Bahasa Melayu</item>
+        <item>Português</item>
+        <item>Русский</item>
+        <item>Türkçe</item>
+        <item>Tiếng Việt</item>
+        <item>中文</item>
+    </string-array>
+    <string-array name="language_codes">
+        <item>system</item>
+        <item>en</item>
+        <item>ar</item>
+        <item>de</item>
+        <item>es</item>
+        <item>fr</item>
+        <item>hi</item>
+        <item>id</item>
+        <item>it</item>
+        <item>ja</item>
+        <item>ko</item>
+        <item>ms</item>
+        <item>pt</item>
+        <item>ru</item>
+        <item>tr</item>
+        <item>vi</item>
+        <item>zh</item>
+    </string-array>
+    <string name="yes">Ya</string>
+    <string name="no">Tidak</string>
+    <string name="unknown">Tidak Diketahui</string>
+    <string name="not_signed">Belum Ditandatangani</string>
+    <string name="not_installed">Belum Terinstal</string>
+    <string name="none">Tidak Ada</string>
+    <string name="not_available">Tidak Tersedia</string>
+    <string name="signature_scheme_v1">V1</string>
+    <string name="signature_scheme_v2">V2</string>
+    <string name="signature_scheme_v3">V3</string>
+    <string name="signature_scheme_v31">V3.1</string>
+    <string name="signature_scheme_v4">V4</string>
+    <string name="app">Aplikasi</string>
+    <string name="output">Output</string>
+    <string name="manifest">Manifes</string>
+    <string name="security">Keamanan</string>
+    <string name="flags">Bendera</string>
+    <string name="installed_info">Info Terpasang</string>
+    <string name="app_name">Nama Aplikasi</string>
+    <string name="package_name">Nama Paket</string>
+    <string name="version_name">Nama Versi</string>
+    <string name="version_code">Kode Versi</string>
+    <string name="min_sdk">Min SDK</string>
+    <string name="target_sdk">Target SDK</string>
+    <string name="file_name">Nama Berkas</string>
+    <string name="file_path">Jalur Berkas</string>
+    <string name="file_size">Ukuran Berkas</string>
+    <string name="abi">ABI</string>
+    <string name="dpi">DPI</string>
+    <string name="splits_count">Jumlah Split</string>
+    <string name="dex_count">Jumlah Dex</string>
+    <string name="resources_merged">Sumber Daya Digabungkan</string>
+    <string name="permission">Izin</string>
+    <string name="receivers">Penerima</string>
+    <string name="providers">Penyedia</string>
+    <string name="activities">Aktivitas</string>
+    <string name="services">Layanan</string>
+    <string name="signed">Ditandatangani</string>
+    <string name="signed_source_stamp">Cap Sumber Ditandatangani</string>
+    <string name="signer">Penandatangan</string>
+    <string name="sha256">SHA-256</string>
+    <string name="sha1">SHA-1</string>
+    <string name="md5">MD5</string>
+    <string name="subject">Subjek</string>
+    <string name="issuer">Penerbit</string>
+    <string name="valid_from">Berlaku Dari</string>
+    <string name="valid_until">Berlaku Hingga</string>
+    <string name="system_app">Aplikasi Sistem</string>
+    <string name="updated_system_app">Aplikasi Sistem Diperbarui</string>
+    <string name="debuggable">Dapat Didapur (Debuggable)</string>
+    <string name="allow_backups">Izinkan Cadangan</string>
+    <string name="extract_native_libs">Ekstrak Pustaka Asli</string>
+    <string name="supports_rtl">Mendukung RTL</string>
+    <string name="has_code">Memiliki Kode</string>
+    <string name="large_heap">Heap Besar</string>
+    <string name="main_activity">Aktivitas Utama</string>
+    <string name="data_path">Jalur Data</string>
+    <string name="dir_path">Jalur Direktori</string>
+    <string name="apk_path">Jalur APK</string>
+    <string name="uid">UID</string>
+    <string name="installed_time">Waktu Diinstal</string>
+    <string name="last_updated">Terakhir Diperbarui</string>
+    <string name="package_installer">Pemasang Paket</string>
+    <string name="share_apk">Bagikan APK</string>
+    <string name="browse_with">Buka dengan</string>
+    <string name="selected_file">Berkas dipilih: %1$s</string>
+    <string name="failed_to_extract">Gagal mengekstrak: %1$s</string>
+    <string name="failed_to_process_file">Gagal memproses berkas: %1$s</string>
+    <string name="android">ANDROID</string>
+    <string name="info_package_default">Package: com.example.app</string>
+    <string name="info_version_default">Version: 1.0</string>
+    <string name="info_version_code_default">Version Code: 1</string>
+    <string name="info_min_sdk_default">Min SDK: 26</string>
+    <string name="info_target_sdk_default">Target SDK: 35</string>
+    <string name="unknown_extraction_error">Kesalahan ekstraksi tidak diketahui</string>
+    <string name="apk_file_not_found">Berkas APK tidak ditemukan: %1$s</string>
+    <string name="output_name_format_title">Format Nama Output</string>
+    <string name="keep_file_original_name">Pertahankan Nama Asli Berkas</string>
+    <string name="format_name_title">Format Nama</string>
+    <string name="format_name_subtitle">Sesuaikan Nama Berkas Output</string>
+    <string name="prefix_suffix">Awalan &amp; Akhiran</string>
+    <string name="output_prefix_hint">Awalan</string>
+    <string name="output_prefix_helper">Teks yang ditambahkan sebelum nama berkas.</string>
+    <string name="output_suffix_hint">Akhiran</string>
+    <string name="output_suffix_helper">Teks yang ditambahkan setelah nama berkas.</string>
+    <string name="append_signing_schemes">Tambahkan Skema Penandatanganan</string>
+    <string name="signing_status">Status Penandatanganan</string>
+    <string name="timestamp">Stempel Waktu</string>
+    <string name="sdk_versions">Versi SDK</string>
+    <string name="preview_format">Pratinjau</string>
+    <string name="preview_package_name">&lt;Package Name&gt;</string>
+    <string name="preview_version_name">&lt;Version Name&gt;</string>
+    <string name="preview_version_code">&lt;Version Code&gt;</string>
+    <string name="preview_abi">&lt;ABI&gt;</string>
+    <string name="preview_dpi">&lt;DPI&gt;</string>
+    <string name="preview_language">&lt;Language&gt;</string>
+    <string name="preview_signing_status">&lt;Signing Status&gt;</string>
+    <string name="preview_signing_schemes">&lt;Signing Schemes&gt;</string>
+    <string name="preview_timestamp">&lt;Timestamp&gt;</string>
+    <string name="preview_sdk_versions">&lt;SDK Versions&gt;</string>
+    <string name="save_to_original_path_preview">Sama seperti lokasi berkas asli</string>
+    <string name="custom_directory_path">Jalur Direktori Kustom</string>
+    <string name="reorder">Urutkan Ulang</string>
+    <string name="fallback_option">Opsi Cadangan</string>
+    <string name="choose_whether_to_use_any_remaining_compatible_splits_as_a_fallback_or_show_the_split_selector_dialog">Pilih apakah ingin menggunakan sisa split yang kompatibel sebagai cadangan atau menampilkan dialog pemilih split.</string>
+    <string name="use_available_split">Gunakan Split yang Tersedia</string>
+    <string name="show_split_selector">Tampilkan Pemilih Split</string>
+    <string name="deselect_all">Batal Pilih Semua</string>
+    <string name="missing_abi">ABI Hilang</string>
+    <string name="missing_dpi">DPI Hilang</string>
+    <string name="missing_language">Bahasa Hilang</string>
+    <string name="no_matching_abi_was_found_select_a_split_instead">Tidak ditemukan ABI yang cocok, pilih split sebagai gantinya.</string>
+    <string name="no_matching_dpi_was_found_select_a_split_instead">Tidak ditemukan DPI yang cocok, pilih split sebagai gantinya.</string>
+    <string name="no_matching_language_was_found_select_a_split_instead">Tidak ditemukan Bahasa yang cocok, pilih split sebagai gantinya.</string>
+    <string name="select_at_least_one_file">Pilih setidaknya satu berkas</string>
+    <string name="basic_information">Informasi Dasar</string>
+    <string name="required_fields_to_create_your_keystore">Bidang yang diperlukan untuk membuat keystore Anda</string>
+    <string name="keystore_hint">e.g. AplikasiSaya</string>
+    <string name="the_name_of_the_keystore_file">Nama berkas keystore.</string>
+    <string name="password_hint">12345678</string>
+    <string name="the_password_used_to_protect_the_keystore">Kata sandi yang digunakan untuk melindungi keystore.</string>
+    <string name="repeat_password">Ulangi Kata Sandi</string>
+    <string name="re_enter_the_password_to_confirm_it">Masukkan kembali kata sandi untuk mengonfirmasinya.</string>
+    <string name="keystore_type">Tipe Keystore</string>
+    <string name="select_the_keystore_type_of_your_keystore">Pilih tipe keystore dari keystore Anda</string>
+    <string name="advanced_options">Opsi Lanjutan</string>
+    <string name="key_algorithm">Algoritma Kunci</string>
+    <string name="key_size">Ukuran Kunci</string>
+    <string name="signature_algorithm">Algoritma Tanda Tangan</string>
+    <string name="certificate_information">Informasi Sertifikat</string>
+    <string name="subject_details_for_the_certificate">Rincian subjek untuk sertifikat.</string>
+    <string name="common_name">Nama Umum (Common Name)</string>
+    <string name="organization">Organisasi</string>
+    <string name="organizational_unit">Unit Organisasi</string>
+    <string name="locality">Lokalitas</string>
+    <string name="state_province">Negara Bagian/Provinsi</string>
+    <string name="country">Negara</string>
+    <string name="validity">Masa Berlaku</string>
+    <string name="ec_curve_title">Kurva EC</string>
+    <string-array name="rsa_key_sizes">
+        <item>1024</item>
+        <item>2048</item>
+        <item>3072</item>
+        <item>4096</item>
+    </string-array>
+    <string-array name="rsa_signature_algorithms">
+        <item>SHA256withRSA</item>
+        <item>SHA384withRSA</item>
+        <item>SHA512withRSA</item>
+    </string-array>
+    <string-array name="ec_signature_algorithms">
+        <item>SHA256withECDSA</item>
+        <item>SHA384withECDSA</item>
+        <item>SHA512withECDSA</item>
+    </string-array>
+    <string-array name="ec_key_sizes">
+        <item>secp256r1</item>
+        <item>secp384r1</item>
+        <item>secp521r1</item>
+    </string-array>
+    <string-array name="keystore_types">
+        <item>JKS</item>
+        <item>PKCS12</item>
+        <item>JCEKS</item>
+        <item>BKS</item>
+        <item>BKS-V1</item>
+        <item>UBER</item>
+        <item>BCFKS</item>
+    </string-array>
+    <string-array name="validity_options">
+        <item>1 Bulan</item>
+        <item>3 Bulan</item>
+        <item>6 Bulan</item>
+        <item>1 Tahun</item>
+        <item>2 Tahun</item>
+        <item>3 Tahun</item>
+        <item>5 Tahun</item>
+        <item>10 Tahun</item>
+        <item>15 Tahun</item>
+        <item>20 Tahun</item>
+        <item>30 Tahun</item>
+        <item>50 Tahun</item>
+    </string-array>
+    <string name="keystore_password_helper">Kata sandi yang digunakan untuk membuka keystore.</string>
+    <string name="keystore_edit">Edit</string>
+    <string name="keystore_info">Info</string>
+    <string name="keystore_export">Ekspor</string>
+    <string name="keystore_delete">Hapus</string>
+    <string name="entries">Entri</string>
+    <string name="entries_subtitle">Kelola kunci dalam keystore ini.</string>
+    <string name="add_entry">Tambah entri</string>
+    <string name="delete_entry">Hapus entri</string>
+    <string name="key_password">Kata Sandi Kunci</string>
+    <string name="key_password_helper">Biarkan kosong untuk menggunakan kata sandi keystore. Minimum 6 karakter.</string>
+    <string name="alias_helper">Pilih atau ketik alias kunci.</string>
+    <string name="about_version_default">Version 1.0.0 (1)</string>
+    <string name="about_description">Mergify menggabungkan split APK menjadi satu APK yang lebih mudah dibackup, dipindahkan, dan diinstal.
+
+Aplikasi sering kali dikirimkan dalam beberapa bagian, seperti APK dasar ditambah berkas ekstra untuk arsitektur, kepadatan layar, dan bahasa perangkat Anda. Mergify menggabungkan bagian-bagian tersebut, menandatangani hasilnya, dan membantu Anda menginstalnya, semuanya di perangkat Anda sendiri.</string>
+    <string name="about">Tentang</string>
+    <string name="developer_name">szn1205</string>
+    <string name="developer_subtitle">Pembuat Mergify</string>
+    <string name="source_code">Kode sumber</string>
+    <string name="view_repository">Lihat repositori</string>
+    <string name="donate">Donasi</string>
+    <string name="donate_subtitle">Dukung Mergify melalui SociaBuzz</string>
+    <string name="license">Lisensi</string>
+    <string name="license_subtitle">Apache License 2.0</string>
+    <string name="disclaimer">Penafian</string>
+    <string name="disclaimer_description">Mergify adalah alat untuk menggabungkan split APK menjadi satu APK untuk penggunaan pribadi, seperti cadangan, pengujian, dan menginstal pada perangkat Anda sendiri.
+
+Hanya gunakan pada aplikasi yang Anda miliki atau memiliki izin untuk diubah. Jangan menggunakannya untuk pembajakan, mendistribusikan ulang aplikasi orang lain, atau aktivitas ilegal apa pun.
+
+Anda bertanggung jawab atas cara Anda menggunakan Mergify. Pengembang tidak mendukung penyalahgunaan dan, sejauh yang diizinkan oleh hukum, tidak bertanggung jawab atasnya. Aplikasi ini disediakan apa adanya, tanpa garansi.</string>
+    <string name="title_appearance">Tampilan</string>
+    <string name="title_device_installation">Perangkat &amp; Instalasi</string>
+    <string name="last_checked_never">Terakhir diperiksa: tidak pernah</string>
+    <string name="whats_new">Apa yang baru</string>
+    <string name="check_updates">Periksa pembaruan</string>
+    <string name="checking">Memeriksa...</string>
+    <string name="about_mergify">Tentang Mergify</string>
+    <string name="credits_and_more">Kredit dan lainnya</string>
+    <string name="preferences">Preferensi</string>
+    <string name="general_subtitle">Bahasa, perilaku, dan lainnya</string>
+    <string name="appearance_subtitle">Tema, warna, dan antarmuka</string>
+    <string name="merging">Penggabungan</string>
+    <string name="device_installation_subtitle">Deteksi otomatis, pengaturan instalasi</string>
+    <string name="apk_signing">Penandatanganan APK</string>
+    <string name="apk_signing_subtitle">Opsi keystore dan tanda tangan</string>
+    <string name="processing_subtitle">Kompresi, ekstraksi, dan lainnya</string>
+    <string name="files_and_storage">Berkas &amp; Penyimpanan</string>
+    <string name="files_and_storage_subtitle">Direktori output, berkas sementara</string>
+    <string name="history">Riwayat</string>
+    <string name="history_subtitle">Kelola riwayat dan log Anda</string>
+    <string name="back">Kembali</string>
+    <string name="report_a_bug">Laporkan Bug</string>
+    <string name="search_settings">Cari pengaturan</string>
+    <string name="accent_color">Warna aksen</string>
+    <string name="use_system_color">Gunakan warna sistem</string>
+    <string-array name="accent_names">
+        <item>Bawaan</item>
+        <item>Biru</item>
+        <item>Teal</item>
+        <item>Hijau</item>
+        <item>Kuning</item>
+        <item>Jingga</item>
+        <item>Merah</item>
+        <item>Merah Muda</item>
+        <item>Ungu</item>
+        <item>Nila</item>
+        <item>Sian</item>
+        <item>Cokelat</item>
+    </string-array>
+    <string name="tap_copy_info">Ketuk nilai untuk menyalinnya, atau tekan lama untuk memilih dan menyalin teks tertentu.</string>
+    <string name="permissions">Izin</string>
+    <string name="metadata">Metadata</string>
+    <string name="close">Tutup</string>
+    <string name="copy_all">Salin semua</string>
+    <string name="at_least_1_option_selected">Setidaknya 1 opsi dipilih</string>
+    <string name="reorder_helper">Centang untuk menyertakan, seret untuk mengurutkan ulang</string>
+    <string name="reset_order">Atur ulang urutan</string>
+    <string name="edit_keystore">Edit Keystore</string>
+    <string name="section_format">FORMAT</string>
+    <string name="current">Saat ini</string>
+    <string name="convert_to">Konversi ke</string>
+    <string name="keep">Pertahankan</string>
+    <string name="convert_format_info">Pilih format untuk mengonversi berkas. Kunci dan sertifikat tetap sama, sehingga sidik jari tidak berubah.</string>
+    <string name="keystore_edit_info">Mengubah alias atau kata sandi akan menulis ulang berkas keystore.</string>
+    <string name="tap_to_change">Ketuk untuk mengubah</string>
+    <string name="import_entries_info">Semua entri akan diimpor. Entri tanpa kata sandi yang benar tetap disimpan tetapi tidak dapat digunakan untuk penandatanganan.</string>
+    <string name="type">Tipe</string>
+    <string name="next_expiry">Kadaluarsa berikutnya</string>
+    <string name="date_added">Tanggal Ditambahkan</string>
+    <string name="last_modified">Terakhir Diubah</string>
+    <string name="section_entry">ENTRI</string>
+    <string name="section_key">KUNCI</string>
+    <string name="section_issued_to">DITERBITKAN UNTUK (SUBJEK)</string>
+    <string name="common_name_cn">Nama Umum (CN)</string>
+    <string name="organization_o">Organisasi (O)</string>
+    <string name="org_unit_ou">Unit Org (OU)</string>
+    <string name="locality_l">Lokalitas (L)</string>
+    <string name="state_st">Negara Bagian (ST)</string>
+    <string name="country_c">Negara (C)</string>
+    <string name="section_issued_by">DITERBITKAN OLEH (PENERBIT)</string>
+    <string name="validity_status">Status Masa Berlaku</string>
+    <string name="certificate_version">Versi Sertifikat</string>
+    <string name="serial_number">Nomor Seri</string>
+    <string name="section_fingerprints">SIDIK JARI</string>
+    <string name="sha1_fingerprint">SHA-1 Fingerprint</string>
+    <string name="sha256_fingerprint">SHA-256 Fingerprint</string>
+    <string name="section_additional">TAMBAHAN</string>
+    <string name="private_key_availability">Ketersediaan Kunci Privat</string>
+    <string name="public_key">Kunci Publik</string>
+    <string name="certificate_signature">Tanda Tangan Sertifikat</string>
+    <string name="subject_alternative_names">Nama Alternatif Subjek (SAN)</string>
+    <string name="copy">Salin</string>
+    <string name="clear">Bersihkan</string>
+    <string name="sort">Urutkan</string>
+    <string name="delete_keystore_title">Hapus keystore?</string>
+    <string name="delete_keystore_message">Ini tidak dapat dibatalkan. Aplikasi yang ditandatangani dengan kunci ini tidak dapat diperbarui menggunakan kunci yang berbeda.</string>
+    <string name="browse_directory">Jelajahi direktori</string>
+    <string name="leave_empty_original_path">Biarkan kosong untuk menggunakan jalur asli secara otomatis.</string>
+    <string name="custom_validity">Masa Berlaku Kustom</string>
+    <string name="set_validity_start_expiry">Atur kapan sertifikat dimulai dan kadaluarsa.</string>
+    <string name="start">MULAI</string>
+    <string name="date">Tanggal</string>
+    <string name="select_date">Pilih tanggal</string>
+    <string name="time">Waktu</string>
+    <string name="select_time">Pilih waktu</string>
+    <string name="expiry">KADALUARSA</string>
+    <string name="selected_alias_used_for_signing">Alias yang dipilih ini akan digunakan untuk penandatanganan</string>
+    <string name="drag_to_reorder">Seret untuk mengurutkan ulang</string>
+    <string name="locked">Terkunci</string>
+    <string name="leave_empty_use_keystore_password">Biarkan kosong untuk menggunakan kata sandi keystore</string>
+    <string name="section_install">INSTAL</string>
+    <string name="more_options">Opsi lainnya</string>
+    <string name="theme">Tema</string>
+    <string name="system_default">Default sistem</string>
+    <string name="options">Opsi</string>
+    <string name="stop">Hentikan</string>
+    <string name="extracting_please_wait">Mengestrak, mohon tunggu...</string>
+    <string name="path_field_is_empty">Kolom jalur kosong!</string>
+    <string name="path_valid_toast">Jalur valid</string>
+    <string name="search_apps_count">Cari %1$d %2$s</string>
+    <string name="apps_plural">aplikasi</string>
+    <string name="sort_name_asc">Nama (A–Z)</string>
+    <string name="sort_name_desc">Nama (Z–A)</string>
+    <string name="sort_size_desc">Ukuran (terbesar)</string>
+    <string name="sort_size_asc">Ukuran (terkecil)</string>
+    <string name="sort_splits_desc">Split terbanyak</string>
+    <string name="sort_updated_desc">Baru diperbarui</string>
+    <string name="splits_meta_format">%1$d split · %2$s</string>
+    <string name="output_file_not_found">Berkas output tidak ditemukan</string>
+    <string name="failed_with_message">Gagal: %1$s</string>
+    <string name="no_logs_to_copy">Tidak ada log untuk disalin</string>
+    <string name="logs_copied">Log disalin</string>
+    <string name="merge_in_progress">Penggabungan masih berlangsung, mohon tunggu sebentar.</string>
+    <string name="failed_create_output_file">Gagal membuat berkas output</string>
+    <string name="failed_open_output_stream">Gagal membuka aliran output</string>
+    <string name="success_with_name">Berhasil: %1$s</string>
+    <string name="out_of_memory">Kehabisan memori (berkas terlalu besar)</string>
+    <string name="cant_open_file">Tidak dapat membuka berkas</string>
+    <string name="theme_mode_pure_black">Hitam pekat</string>
+    <string name="theme_info_message">Warna aksen: digunakan untuk tombol, sakelar, dan sorotan.
+
+Gunakan warna sistem: mengambil warna aksen dari wallpaper Anda alih-alih prasetel.
+
+Material You: juga mewarnai latar belakang dan kartu dengan warna aksen. Saat mati, mereka tetap netral.
+
+Ini memerlukan Android 12 atau yang lebih baru.</string>
+    <string name="custom_selected_count">Kustom: %1$d dipilih</string>
+    <string name="output_info_message">Direktori output: tempat APK gabungan disimpan. Biarkan kosong untuk menyimpan di samping berkas asli.
+
+Format nama berkas: pilih awalan, akhiran, dan bagian dari nama berkas.</string>
+    <string name="options_info_message">Ekstrak Pustaka Asli: pustaka asli dibongkar saat instalasi. Ukuran APK bisa lebih kecil, tetapi aplikasi yang terpasang memakan lebih banyak ruang.
+
+Tingkat kompresi: 1 adalah yang tercepat, 9 memberikan berkas terkecil tetapi lebih lambat.</string>
+    <string name="path_error_access_revoked">Akses dicabut, pilih lagi</string>
+    <string name="path_error_folder_not_found">Folder tidak ditemukan</string>
+    <string name="path_error_not_a_folder">Bukan folder</string>
+    <string name="path_error_no_write_access">Tidak ada akses tulis</string>
+    <string name="path_error_must_start_with_slash">Jalur harus dimulai dengan /</string>
+    <string name="at_least_1_option_must_be_selected">Setidaknya 1 opsi harus dipilih</string>
+    <string name="signing_failed_with_message">Penandatanganan gagal: %1$s</string>
+    <string name="private_key_not_found_debug">PrivateKey atau Sertifikat tidak ditemukan di dalam debug.keystore!</string>
+    <string name="signing_info_message">Penandatanganan menempatkan tanda tangan Anda pada APK gabungan. Android tidak akan menginstal APK yang tidak ditandatangani.
+
+• V1: diperlukan untuk Android 6.0 ke bawah
+• V2: Android 7.0+
+• V3 / V3.1: Android 9+ / 13+, mendukung rotasi kunci
+• V4: Android 11+, instalasi inkremental</string>
+    <string name="keystore_info_message">Keystore menyimpan kunci penandatanganan Anda, dilindungi oleh kata sandi.
+
+• Buat: buat yang baru
+• Impor: gunakan yang sudah Anda miliki
+
+Cadangkan. Jika Anda kehilangan berkas atau kata sandi, Anda tidak dapat menandatangani pembaruan dengan kunci yang sama.</string>
+    <string name="required">Wajib</string>
+    <string name="contains_invalid_characters">Mengandung karakter yang tidak valid</string>
+    <string name="at_least_6_characters">Minimum 6 karakter</string>
+    <string name="password_doesnt_match">Kata sandi tidak cocok</string>
+    <string name="keystore_created">Keystore dibuat: %1$s</string>
+    <string name="alias_already_used">Alias sudah digunakan</string>
+    <string name="use_2_letters_country">Gunakan 2 huruf (mis. ID, US)</string>
+    <string name="country_must_be_2_letters">"%1$s": negara harus 2 huruf</string>
+    <string name="invalid_validity_period">"%1$s": periode masa berlaku tidak valid</string>
+    <string name="select_keystore_first">Pilih keystore terlebih dahulu</string>
+    <string name="password_required">Kata sandi diperlukan</string>
+    <string name="imported_type">Diimpor (%1$s)</string>
+    <string name="import_failed">Impor gagal</string>
+    <string name="entries_count">%1$d entri</string>
+    <string name="ready">Siap</string>
+    <string name="wrong_key_password">Kata sandi kunci salah</string>
+    <string name="cannot_delete_old_temp_file">Tidak dapat menghapus berkas sementara lama: %1$s</string>
+    <string name="cannot_replace_apk">Tidak dapat mengganti %1$s</string>
+    <string name="cannot_move_signed_apk">Tidak dapat memindahkan APK yang ditandatangani ke tempatnya: %1$s</string>
+    <string name="input_output_must_be_different">Berkas APK input dan output harus berbeda</string>
+    <string name="no_signing_scheme_enabled">Tidak ada skema penandatanganan yang diaktifkan. Pilih setidaknya satu di Skema tanda tangan.</string>
+    <string name="v4_needs_v2_or_v3">V4 memerlukan V2 atau V3 untuk diaktifkan juga.</string>
+    <string name="max_entries_reached">Maksimum %1$d entri</string>
+    <string name="entry_removed_press_save">Entri dihapus, tekan Simpan untuk menerapkan</string>
+    <string name="custom">Kustom</string>
+    <string name="select_start_date">Pilih tanggal mulai</string>
+    <string name="select_start_time">Pilih waktu mulai</string>
+    <string name="select_expiry_date">Pilih tanggal kadaluarsa</string>
+    <string name="select_expiry_time">Pilih waktu kadaluarsa</string>
+    <string name="expiry_must_be_after_start">Kadaluarsa harus setelah mulai</string>
+    <string name="until_date">Hingga %1$s</string>
+    <string name="at_least_one_entry_required">Setidaknya satu entri diperlukan</string>
+    <string name="alias_required">Alias diperlukan</string>
+    <string name="duplicate_alias">Alias duplikat: %1$s</string>
+    <string name="cannot_create_directory">Tidak dapat membuat direktori</string>
+    <string name="file_already_exists">"%1$s" sudah ada</string>
+    <string name="cannot_read_selected_file">Tidak dapat membaca berkas yang dipilih</string>
+    <string name="keystore_password_required">Kata sandi keystore diperlukan</string>
+    <string name="no_private_key_entry_found">Tidak ada entri kunci privat yang ditemukan di keystore ini</string>
+    <string name="unlock_at_least_one_key">Buka kunci setidaknya satu kunci untuk mengimpor</string>
+    <string name="this_key_is_locked">Kunci ini terkunci</string>
+    <string name="builtin_key_cant_be_edited">Kunci bawaan tidak dapat diedit</string>
+    <string name="keystore_needs_at_least_one_entry">Keystore memerlukan setidaknya satu entri</string>
+    <string name="unlock_first_or_remove">Buka kunci "%1$s" terlebih dahulu, atau hapus</string>
+    <string name="a_file_with_this_name_already_exists">Berkas dengan nama ini sudah ada</string>
+    <string name="keystore_has_no_key_entries">Keystore ini tidak memiliki entri kunci</string>
+    <string name="cant_unlock_key_with_saved_password">Tidak dapat membuka kunci "%1$s" dengan kata sandi yang tersimpan</string>
+    <string name="verification_failed_nothing_changed">Verifikasi gagal, tidak ada yang diubah</string>
+    <string name="cant_write_keystore_file">Tidak dapat menulis berkas keystore</string>
+    <string name="extracting_app_name">Mengestrak %1$s…</string>
+    <string name="builtin_key_cant_be_deleted">Kunci debug bawaan tidak dapat dihapus</string>
+    <string name="cant_open_editor_here">Tidak dapat membuka editor di sini</string>
+    <string name="converting_type_info">Mengonversi %1$s ke %2$s. Kunci dan sertifikat tetap sama, sehingga sidik jari tidak berubah.</string>
+    <string name="single_password_info">%1$s menggunakan satu kata sandi untuk seluruh berkas, jadi kata sandi kunci akan sama dengan kata sandi keystore.</string>
+    <string name="name_cant_be_empty">Nama tidak boleh kosong</string>
+    <string name="file_name_cant_be_empty">Nama berkas tidak boleh kosong</string>
+    <string name="file_name_invalid_characters">Nama berkas mengandung karakter yang tidak valid</string>
+    <string name="keystore_updated">Keystore diperbarui</string>
+    <string name="keystore_file_not_found">Berkas keystore tidak ditemukan</string>
+    <string name="no_certificate_found">Sertifikat tidak ditemukan</string>
+    <string name="available">Tersedia</string>
+    <string name="cert_single">1 sertifikat</string>
+    <string name="cert_plural">%1$d sertifikat</string>
+    <string name="label_copied">%1$s disalin</string>
+    <string name="keystore_file_not_found_exclamation">Berkas keystore tidak ditemukan!</string>
+    <string name="cant_create_folder">Tidak dapat membuat folder</string>
+    <string name="share_keystore">Bagikan keystore</string>
+    <string name="share_failed">Berbagi gagal: %1$s</string>
+    <string name="copied">Disalin</string>
+    <string name="permissions_help">Izin berbahaya memerlukan persetujuan pengguna. Ketuk untuk menyalin, tekan lama untuk memilih.</string>
+    <string name="receivers_help">Penerima yang diekspor dapat menerima siaran dari aplikasi lain. Ketuk untuk menyalin, tekan lama untuk memilih.</string>
+    <string name="providers_help">Penyedia yang diekspor dapat diakses oleh aplikasi lain. Ketuk untuk menyalin, tekan lama untuk memilih.</string>
+    <string name="activities_help">Aktivitas yang diekspor dapat dibuka oleh aplikasi lain. Ketuk untuk menyalin, tekan lama untuk memilih.</string>
+    <string name="services_help">Layanan yang diekspor dapat dimulai oleh aplikasi lain. Ketuk untuk menyalin, tekan lama untuk memilih.</string>
+    <string name="metadata_help">Metadata aplikasi dari manifes. Ketuk untuk menyalin, tekan lama untuk memilih.</string>
+    <string name="search_permissions">Cari izin</string>
+    <string name="search_receivers">Cari penerima</string>
+    <string name="search_providers">Cari penyedia</string>
+    <string name="search_activities">Cari aktivitas</string>
+    <string name="search_services">Cari layanan</string>
+    <string name="search_metadata">Cari metadata</string>
+    <string name="dangerous">Berbahaya</string>
+    <string name="normal">Normal</string>
+    <string name="signature">Tanda tangan</string>
+    <string name="other_filter">Lainnya</string>
+    <string name="all">Semua</string>
+    <string name="exported">Diekspor</string>
+    <string name="private_visibility">Privat</string>
+    <string name="version_format">Versi %1$s (%2$d)</string>
+    <string name="no_notes">Tidak ada catatan</string>
+    <string name="no_releases_yet">Belum ada rilis</string>
+    <string name="failed_load_changelog">Gagal memuat log perubahan. Periksa koneksi Anda.</string>
+    <string name="last_checked_format">Terakhir diperiksa: %1$s</string>
+    <string name="never">tidak pernah</string>
+    <string name="check_failed">Pemeriksaan gagal</string>
+    <string name="update_available">Pembaruan tersedia</string>
+    <string name="up_to_date">Sudah terbaru</string>
+    <string name="whats_new_header">Apa yang baru:
+</string>
+    <string name="download_now">Unduh sekarang</string>
+    <string name="no_browser_found">Peramban tidak ditemukan</string>
+    <string name="please_allow_storage_access">Mohon izinkan akses penyimpanan.</string>
+    <string name="count_format">%1$d %2$s</string>
+    <string name="splits_header_format">SPLIT · %1$d</string>
+    <string name="label_package">Paket</string>
+    <string name="label_version">Versi</string>
+    <string name="label_build">Build</string>
+    <string name="label_installed">Terpasang</string>
+    <string name="label_updated">Diperbarui</string>
 </resources>

@@ -76,7 +76,7 @@ public final class ApkManifestDetailsDialog {
             hint = activity.getString(R.string.search_services);
             help = activity.getString(R.string.services_help);
         } else {
-            title = activity.getString(R.string.metadata_title);
+            title = activity.getString(R.string.metadata);
             items = ApkInfo.getMetadata();
             iconRes = R.drawable.ic_file;
             hint = activity.getString(R.string.search_metadata);
@@ -87,7 +87,7 @@ public final class ApkManifestDetailsDialog {
         ((ImageView) view.findViewById(R.id.placeholderIcon)).setImageResource(iconRes);
         ((TextView) view.findViewById(R.id.placeholder)).setText(title);
         ((TextView) view.findViewById(R.id.placeholderCount))
-                .setText(activity.getString(R.string.details_count, items.length, title));
+                .setText(activity.getString(R.string.count_format, items.length, title));
         ((TextView) view.findViewById(R.id.infoText)).setText(help);
 
         boolean isPermission = cardId == R.id.cardPermissions;
@@ -183,7 +183,7 @@ public final class ApkManifestDetailsDialog {
             }
             adapter.notifyDataSetChanged();
             ((TextView) view.findViewById(R.id.placeholderCount))
-                    .setText(activity.getString(R.string.details_count, shown.size(), title));
+                    .setText(activity.getString(R.string.count_format, shown.size(), title));
         };
 
         searchBar.setSortOptions(filters, 0, index -> {

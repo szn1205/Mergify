@@ -79,7 +79,7 @@
             android:layout_height="wrap_content"
             app:icon="@drawable/ic_cpu"
             app:showIconBackground="false"
-            app:title="@string/label_abi"
+            app:title="@string/abi"
             app:subtitle="@string/mode_disabled" />
     </com.google.android.material.card.MaterialCardView>
 
@@ -97,7 +97,7 @@
             android:layout_height="wrap_content"
             app:icon="@drawable/ic_dpi"
             app:showIconBackground="false"
-            app:title="@string/label_dpi"
+            app:title="@string/dpi"
             app:subtitle="@string/mode_from_device" />
     </com.google.android.material.card.MaterialCardView>
 
@@ -115,8 +115,8 @@
             android:layout_height="wrap_content"
             app:icon="@drawable/ic_language"
             app:showIconBackground="false"
-            app:title="@string/label_language"
-            app:subtitle="@string/mode_custom" />
+            app:title="@string/language"
+            app:subtitle="@string/custom" />
     </com.google.android.material.card.MaterialCardView>
 
     <LinearLayout

@@ -214,7 +214,7 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
                 return;
             }
             if (inputState == INPUT_INVALID) {
-                Utils.toast(this, getString(R.string.path_invalid_toast));
+                Utils.toast(this, getString(R.string.path_invalid));
                 return;
             }
 
@@ -300,7 +300,7 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
 
         List<ApplicationInfo> apps = InstalledAppsManager.getInstalledApps(this);
 
-        searchBar.setHint(getString(R.string.search_apps_count, apps.size(), apps.size() == 1 ? getString(R.string.app_single) : getString(R.string.apps_plural)));
+        searchBar.setHint(getString(R.string.search_apps_count, apps.size(), apps.size() == 1 ? getString(R.string.app) : getString(R.string.apps_plural)));
 
         skeletonListView.setLayoutManager(new LinearLayoutManager(this));
         appListView.setLayoutManager(new LinearLayoutManager(this));
@@ -647,7 +647,7 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
                 } else {
                     setInputState(INPUT_INVALID);
                     showInfo(false, ContextCompat.getDrawable(this, R.drawable.ic_cancel),
-                            true, true, getString(R.string.path_invalid_toast), null);
+                            true, true, getString(R.string.path_invalid), null);
                 }
             });
         }).start();
@@ -732,7 +732,7 @@ public class MainActivity extends AppCompatActivity implements SAFHelper.OnFileP
     }
     public void onAppExtractionProgress(int done, int total) {
         inputInfoMeta.setVisibility(View.VISIBLE);
-        inputInfoMeta.setText(done + "/" + total);
+        inputInfoMeta.setText(getString(R.string.selected_count, done, total));
     }
 
     public void onAppExtractionSuccess(File file, String fileName, int splitCount) {

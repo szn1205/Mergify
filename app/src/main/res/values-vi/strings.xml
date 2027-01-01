@@ -1,178 +1,784 @@
-<resources>
-    <!--  App  -->
-    <string name="app_header" translatable="false">Mergify</string>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="paste_path">Dán đường dẫn vào đây</string>
-    <string name="merge_button">Gộp APK</string>
-    <string name="extract_from_apps_installed">Trích xuất từ ứng dụng đã cài</string>
+    <string name="merge_button">Hợp nhất</string>
+    <string name="extract_from_apps_installed">Trích xuất từ ứng dụng</string>
     <string name="select_app">Chọn ứng dụng</string>
-    <string name="search_app">Tìm kiếm ứng dụng...</string>
     <string name="confirm_app">Xác nhận</string>
     <string name="cancel_app">Hủy</string>
-    <string name="logs_hint">Nhật ký hiển thị tại đây...</string>
-    <string name="built_by">Được tạo với 🤍 bởi szn</string>
-
-    <!--  Theme  -->
+    <string name="built_by">Mit 🤍 erstellt von szn</string>
     <string name="theme_system">Hệ thống (Mặc định)</string>
     <string name="theme_light">Sáng</string>
     <string name="theme_dark">Tối</string>
     <string name="theme_mode">Chế độ giao diện</string>
-    <string name="material_you_switch">Material You</string>
-    <string name="pure_black_switch">Đen tuyền</string>
-
-    <!--  Settings  -->
     <string name="setting_header">Cài đặt</string>
-    <string name="general_subheader">Chung</string>
-    <string name="automation_subheader">Tự động hóa</string>
-    <string name="signing_subheader">Chữ ký APK</string>
-
-    <!--  Auto Detect  -->
+    <string name="general">Chung</string>
     <string name="title_auto_detect">Tự động phát hiện</string>
-    <string name="desc_auto_detect">Tự động điều chỉnh ứng dụng dựa trên cài đặt thiết bị của bạn.</string>
+    <string name="desc_auto_detect">Tự động phát hiện sử dụng các phân đoạn APK phù hợp với thiết bị của bạn.</string>
     <string name="select_mode">Chọn chế độ</string>
     <string name="mode_disabled">Đã tắt</string>
     <string name="mode_from_device">Từ thiết bị</string>
-    <string name="mode_custom">Tùy chỉnh</string>
-
-    <!--  Detection Rules  -->
-    <string name="header_detection_rules">Quy tắc phát hiện</string>
-    <string name="desc_detection_rules">Chọn nội dung cần phát hiện và cách áp dụng từng cài đặt.</string>
-
-    <!--  Auto Configuration  -->
-    <string name="title_auto_config">Cấu hình tự động</string>
-    <string name="label_abi">ABI</string>
-    <string name="label_dpi">DPI</string>
-    <string name="label_language">Ngôn ngữ</string>
-    <string name="info_auto_config">Cấu hình tự động sử dụng các quy tắc trên để tự động chọn các tệp APK phân đoạn (splits). Tắt tùy chọn này để chọn APK phân đoạn thủ công khi gộp. Chỉ các quy tắc được đặt thành \"Từ thiết bị\" hoặc \"Tùy chỉnh\" mới được áp dụng.</string>
-
-    <!--  Picker  -->
+    <string name="title_auto_config">Tự động cấu hình</string>
     <string name="select_picker">Chọn %1$s</string>
     <string name="search_picker">Tìm kiếm %1$s</string>
-    <string name="custom_mode">Tùy chỉnh : %1$s</string>
     <string name="search_language_hint">Tìm kiếm ngôn ngữ...</string>
-
-    <!--  Auto Install  -->
     <string name="title_auto_install">Tự động cài đặt</string>
-    <string name="desc_auto_install">Tự động cài đặt APK đã gộp sau khi quá trình hoàn tất.</string>
-    <string name="header_installation_options">Tùy chọn cài đặt</string>
-    <string name="desc_installation_options">Chọn thao tác thực hiện trước và sau khi cài đặt.</string>
+    <string name="desc_auto_install">Tự động cài đặt APK đã hợp nhất sau khi hoàn tất.</string>
     <string name="switch_enable_auto_install">Bật tự động cài đặt</string>
-    <string name="switch_remove_existing_app">Gỡ cài đặt ứng dụng hiện có</string>
+    <string name="switch_remove_existing_app">Xóa ứng dụng hiện có</string>
     <string name="switch_delete_output_apk">Xóa APK đầu ra</string>
-    <string name="info_auto_install">Tự động cài đặt yêu cầu quyền cài đặt ứng dụng từ nguồn không xác định. \"Gỡ cài đặt ứng dụng hiện có\" sẽ xóa phiên bản hiện tại trước khi cài đặt, trong khi \"Xóa APK đầu ra\" chỉ xóa tệp APK đã gộp sau khi cài đặt thành công.</string>
-
-    <!--  Splits  -->
-    <string name="select_splits">Chọn APK phân đoạn</string>
-    <string name="select_splits_subtitle">Chọn các APK phân đoạn bạn muốn gộp</string>
+    <string name="select_splits">Chọn các phân đoạn</string>
+    <string name="select_splits_subtitle">Chọn các phân đoạn cần hợp nhất</string>
     <string name="selected_count">Đã chọn %1$d/%2$d</string>
     <string name="select_all">Chọn tất cả</string>
-
-    <!--  Signing  -->
-    <string name="title_signing">Chữ ký APK</string>
-    <string name="desc_signing">Ký tên cho APK đã gộp và cấu hình các tùy chọn chữ ký.</string>
-    <string name="signing_switch">Ký tên sau khi gộp</string>
+    <string name="title_signing">Ký tên</string>
     <string name="sign_switch">Ký tệp APK</string>
-    <string name="signing_schemes">Sơ đồ chữ ký</string>
-    <string name="signing_desc">Chọn sơ đồ chữ ký áp dụng trong quá trình ký.</string>
+    <string name="signing_schemes">Sơ đồ ký tên</string>
     <string name="desc_signing_schemes">V1, V2, V3, V4</string>
-
-    <!--  Signature Schemes Dialog  -->
-    <string name="desc_signing_schemes_dialog">Chọn các sơ đồ chữ ký bạn muốn tạo.</string>
+    <string name="desc_signing_schemes_dialog">Chọn các sơ đồ chữ ký cần tạo.</string>
     <string name="scheme_v1_title">V1 (Chữ ký JAR)</string>
     <string name="scheme_v1_desc">Tương thích với Android 1.6 trở lên.</string>
     <string name="scheme_v2_title">V2 (Sơ đồ chữ ký APK v2)</string>
     <string name="scheme_v2_desc">Yêu cầu cho Android 7.0 trở lên.</string>
     <string name="scheme_v3_title">V3 (Sơ đồ chữ ký APK v3)</string>
     <string name="scheme_v3_desc">Hỗ trợ xoay vòng chứng chỉ chữ ký.</string>
+    <string name="scheme_v31_title">APK Signature Scheme v3.1</string>
+    <string name="scheme_v31_desc">Enhanced key rotation supported on Android 13+</string>
     <string name="scheme_v4_title">V4 (Sơ đồ chữ ký APK v4)</string>
     <string name="scheme_v4_desc">Tối ưu hóa cho cài đặt tăng dần (incremental).</string>
-
-    <!--  Keystore  -->
-    <string name="title_keystore">Kho khóa (Keystore)</string>
-    <string name="desc_keystore">Tạo kho khóa mới hoặc nhập kho khóa hiện có.</string>
-    <string name="info_keystore">Kho khóa được chọn sẽ được sử dụng để ký APK đã gộp. APK phải được ký trước khi cài đặt trừ khi bạn đang sử dụng thiết bị đã root và tắt xác minh chữ ký.</string>
-
-    <!--  Generate Keystore  -->
+    <string name="title_keystore">Keystore</string>
     <string name="title_generate_keystore">Tạo Keystore</string>
-    <string name="desc_generate_keystore">Tạo kho khóa mới để ký APK đã gộp.</string>
+    <string name="desc_generate_keystore">Tạo keystore mới để ký tên APK.</string>
     <string name="keystore_name">Tên Keystore</string>
-    <string name="hint_keystore_name">my-release</string>
-    <string name="alias">Tên thay thế (Alias)</string>
-    <string name="hint_alias">release</string>
-    <string name="password">Mật khẩu</string>
-    <string name="hint_password">Tạo mật khẩu</string>
-    <string name="confirm_password">Xác nhận mật khẩu</string>
-    <string name="hint_confirm_password">Nhập lại mật khẩu</string>
+    <string name="alias">Bí danh (Alias)</string>
     <string name="btn_generate">Tạo</string>
-
-    <!--  Import Keystore  -->
     <string name="title_import_keystore">Nhập Keystore</string>
-    <string name="desc_import_keystore">Chọn kho khóa hiện có để ký APK đã gộp.</string>
+    <string name="desc_import_keystore">Chọn keystore hiện có để ký tên.</string>
     <string name="select_keystore_file">Chọn tệp Keystore</string>
-    <string name="select_keystore_file_desc">Hỗ trợ các tệp .jks và .p12</string>
     <string name="keystore_password">Mật khẩu Keystore</string>
     <string name="hint_keystore_password">Nhập mật khẩu của bạn</string>
     <string name="btn_import">Nhập</string>
-
-    <!--  Processing  -->
     <string name="processing">Xử lý</string>
-    <string name="desc_processing">Cấu hình các tùy chọn xử lý trước khi gộp.</string>
-    <string name="title_output_directory">Thư mục đầu ra</string>
-    <string name="desc_output_directory">Chọn thư mục để lưu các tệp đã gộp</string>
+    <string name="desc_output_directory">Chọn thư mục để lưu các tệp đã hợp nhất</string>
     <string name="output_directory">Thư mục đầu ra</string>
     <string name="output_directory_default">storage/emulated/0/Download</string>
-    <string name="info_processing">Các tùy chọn này kiểm soát cách tệp APK đã gộp được tạo và xử lý.</string>
-
-    <!--  Output Name  -->
-    <string name="output_name_format_title">Định dạng tên tệp</string>
-    <string name="output_name_format_subtitle">Tùy chỉnh tên APK đã gộp bằng tiền tố (prefix) và hậu tố (suffix).</string>
-    <string name="output_prefix_hint">Tiền tố (Prefix)</string>
-    <string name="output_prefix_helper">Văn bản thêm vào trước tên ứng dụng</string>
-    <string name="output_app_name_hint">Tên ứng dụng</string>
-    <string name="output_suffix_hint">Hậu tố (Suffix)</string>
-    <string name="output_suffix_helper">Văn bản thêm vào sau tên ứng dụng</string>
-    <string name="output_preview_label">Xem trước</string>
-    <string name="output_preview_default">UngDungCuaToi.apk</string>
-    <string name="file_name_prefix_suffix">Tiền tố &amp; Hậu tố tên tệp</string>
-    <string name="file_name_prefix_suffix_default">Mặc định</string>
-    <string name="append_timestamps">Thêm dấu thời gian</string>
-    <string name="append_version_name">Thêm tên phiên bản</string>
-
-    <!--  Compression  -->
-    <string name="compression_level">Mức độ nén</string>
-    <string name="compression_level_desc">Chọn mức độ nén cho tệp đầu ra.</string>
+    <string name="compression_level">Mức nén</string>
     <string name="compression_level_default">Mức mặc định</string>
-
-    <!--  Logs  -->
-    <string name="log_type">Mức độ nhật ký</string>
-    <string name="default_value">Mặc định</string>
-    <string name="log_type_default">Mặc định</string>
-    <string name="log_type_simple">Đơn giản</string>
-
-    <!--  General UI Controls  -->
-    <string name="done">Hoàn tất</string>
     <string name="btn_save">Lưu</string>
-    <string name="features">Tính năng</string>
     <string name="selected">Đã chọn</string>
     <string name="splits">Phân đoạn</string>
-    <string name="release_key">Release Key</string>
+    <string name="release_key">Khóa phát hành</string>
     <string name="release_jks">release.jks</string>
     <string name="size_default">100 MB</string>
-    <string name="version_default">1.0.0</string>
     <string name="bullet">•</string>
     <string name="select_language">Chọn ngôn ngữ</string>
     <string name="language">Ngôn ngữ</string>
-    <string name="language_default">Hệ thống</string>
-
-    <!--  Arrays  -->
-    <string-array name="compression_levels">
-        <item>Mức 1</item>
-        <item>Mức 2</item>
-        <item>Mức 3</item>
-        <item>Mức 4</item>
-        <item>Mức 5</item>
-        <item>Mức 6</item>
-        <item>Mức 7</item>
-        <item>Mức 8</item>
-        <item>Mức 9</item>
+    <string name="mergify">Mergify</string>
+    <string name="path_invalid">Đường dẫn không hợp lệ</string>
+    <string name="splits_found">Tìm thấy %1$d phân đoạn</string>
+    <string name="or">HOẶC</string>
+    <string name="clear_logs">Xóa nhật ký</string>
+    <string name="logs_will_appear_here">Nhật ký sẽ xuất hiện ở đây</string>
+    <string name="loading_percent">0%</string>
+    <string name="loading_time">0s</string>
+    <string name="browse">Duyệt</string>
+    <string name="share">Chia sẻ</string>
+    <string name="details">Chi tiết</string>
+    <string name="copy_log">Nhật ký</string>
+    <string name="merge_details">Chi tiết hợp nhất</string>
+    <string-array name="abi_list">
+        <item>armeabi</item>
+        <item>armeabi-v7a</item>
+        <item>arm64-v8a</item>
+        <item>x86</item>
+        <item>x86_64</item>
+        <item>mips</item>
+        <item>mips64</item>
     </string-array>
+    <string-array name="dpi_list">
+        <item>ldpi</item>
+        <item>mdpi</item>
+        <item>tvdpi</item>
+        <item>hdpi</item>
+        <item>xhdpi</item>
+        <item>xxhdpi</item>
+        <item>xxxhdpi</item>
+        <item>nodpi</item>
+        <item>anydpi</item>
+    </string-array>
+    <string-array name="language_list">
+        <item>Abkhazian (ab)</item>
+        <item>Afar (aa)</item>
+        <item>Afrikaans (af)</item>
+        <item>Akan (ak)</item>
+        <item>Albanian (sq)</item>
+        <item>Amharic (am)</item>
+        <item>Arabic (ar)</item>
+        <item>Aragonese (an)</item>
+        <item>Armenian (hy)</item>
+        <item>Assamese (as)</item>
+        <item>Avaric (av)</item>
+        <item>Avestan (ae)</item>
+        <item>Aymara (ay)</item>
+        <item>Azerbaijani (az)</item>
+        <item>Bambara (bm)</item>
+        <item>Bashkir (ba)</item>
+        <item>Basque (eu)</item>
+        <item>Belarusian (be)</item>
+        <item>Bengali (bn)</item>
+        <item>Bihari languages (bh)</item>
+        <item>Bislama (bi)</item>
+        <item>Bosnian (bs)</item>
+        <item>Breton (br)</item>
+        <item>Bulgarian (bg)</item>
+        <item>Burmese (my)</item>
+        <item>Catalan (ca)</item>
+        <item>Chamorro (ch)</item>
+        <item>Chechen (ce)</item>
+        <item>Chinese (zh)</item>
+        <item>Church Slavic (cu)</item>
+        <item>Chuvash (cv)</item>
+        <item>Cornish (kw)</item>
+        <item>Corsican (co)</item>
+        <item>Cree (cr)</item>
+        <item>Croatian (hr)</item>
+        <item>Czech (cs)</item>
+        <item>Danish (da)</item>
+        <item>Divehi (dv)</item>
+        <item>Dutch (nl)</item>
+        <item>Dzongkha (dz)</item>
+        <item>English (en)</item>
+        <item>Esperanto (eo)</item>
+        <item>Estonian (et)</item>
+        <item>Ewe (ee)</item>
+        <item>Faroese (fo)</item>
+        <item>Fijian (fj)</item>
+        <item>Finnish (fi)</item>
+        <item>French (fr)</item>
+        <item>Fulah (ff)</item>
+        <item>Galician (gl)</item>
+        <item>Georgian (ka)</item>
+        <item>German (de)</item>
+        <item>Greek (el)</item>
+        <item>Guarani (gn)</item>
+        <item>Gujarati (gu)</item>
+        <item>Haitian (ht)</item>
+        <item>Hausa (ha)</item>
+        <item>Hebrew (he)</item>
+        <item>Herero (hz)</item>
+        <item>Hindi (hi)</item>
+        <item>Hiri Motu (ho)</item>
+        <item>Hungarian (hu)</item>
+        <item>Interlingua (ia)</item>
+        <item>Indonesian (id)</item>
+        <item>Interlingue (ie)</item>
+        <item>Irish (ga)</item>
+        <item>Igbo (ig)</item>
+        <item>Inupiaq (ik)</item>
+        <item>Ido (io)</item>
+        <item>Icelandic (is)</item>
+        <item>Italian (it)</item>
+        <item>Inuktitut (iu)</item>
+        <item>Japanese (ja)</item>
+        <item>Javanese (jv)</item>
+        <item>Kalaallisut (kl)</item>
+        <item>Kannada (kn)</item>
+        <item>Kanuri (kr)</item>
+        <item>Kashmiri (ks)</item>
+        <item>Kazakh (kk)</item>
+        <item>Central Khmer (km)</item>
+        <item>Kikuyu (ki)</item>
+        <item>Kinyarwanda (rw)</item>
+        <item>Kirghiz (ky)</item>
+        <item>Komi (kv)</item>
+        <item>Kongo (kg)</item>
+        <item>Korean (ko)</item>
+        <item>Kuanyama (kj)</item>
+        <item>Kurdish (ku)</item>
+        <item>Lao (lo)</item>
+        <item>Latin (la)</item>
+        <item>Latvian (lv)</item>
+        <item>Limburgan (li)</item>
+        <item>Lingala (ln)</item>
+        <item>Lithuanian (lt)</item>
+        <item>Luxembourgish (lb)</item>
+        <item>Luba-Katanga (lu)</item>
+        <item>Macedonian (mk)</item>
+        <item>Malagasy (mg)</item>
+        <item>Malay (ms)</item>
+        <item>Malayalam (ml)</item>
+        <item>Maltese (mt)</item>
+        <item>Manx (gv)</item>
+        <item>Maori (mi)</item>
+        <item>Marathi (mr)</item>
+        <item>Marshallese (mh)</item>
+        <item>Mongolian (mn)</item>
+        <item>Nauru (na)</item>
+        <item>Navajo (nv)</item>
+        <item>Ndonga (ng)</item>
+        <item>Nepali (ne)</item>
+        <item>North Ndebele (nd)</item>
+        <item>Norwegian Bokmål (nb)</item>
+        <item>Norwegian Nynorsk (nn)</item>
+        <item>Norwegian (no)</item>
+        <item>Occitan (oc)</item>
+        <item>Ojibwa (oj)</item>
+        <item>Oromo (om)</item>
+        <item>Oriya (or)</item>
+        <item>Ossetian (os)</item>
+        <item>Panjabi (pa)</item>
+        <item>Pali (pi)</item>
+        <item>Persian (fa)</item>
+        <item>Polish (pl)</item>
+        <item>Portuguese (pt)</item>
+        <item>Pushto (ps)</item>
+        <item>Quechua (qu)</item>
+        <item>Romansh (rm)</item>
+        <item>Romanian (ro)</item>
+        <item>Rundi (rn)</item>
+        <item>Russian (ru)</item>
+        <item>Sango (sg)</item>
+        <item>Sanskrit (sa)</item>
+        <item>Sinhala (si)</item>
+        <item>Slovak (sk)</item>
+        <item>Slovenian (sl)</item>
+        <item>Samoan (sm)</item>
+        <item>Shona (sn)</item>
+        <item>Somali (so)</item>
+        <item>Southern Sotho (st)</item>
+        <item>Spanish (es)</item>
+        <item>Serbian (sr)</item>
+        <item>Swati (ss)</item>
+        <item>Sundanese (su)</item>
+        <item>Swedish (sv)</item>
+        <item>Tahitian (ty)</item>
+        <item>Tamil (ta)</item>
+        <item>Tatar (tt)</item>
+        <item>Telugu (te)</item>
+        <item>Tajik (tg)</item>
+        <item>Tagalog (tl)</item>
+        <item>Thai (th)</item>
+        <item>Tibetan (bo)</item>
+        <item>Tigrinya (ti)</item>
+        <item>Tonga (to)</item>
+        <item>Tsonga (ts)</item>
+        <item>Turkish (tr)</item>
+        <item>Turkmen (tk)</item>
+        <item>Twi (tw)</item>
+        <item>Uighur (ug)</item>
+        <item>Ukrainian (uk)</item>
+        <item>Urdu (ur)</item>
+        <item>Uzbek (uz)</item>
+        <item>Venda (ve)</item>
+        <item>Vietnamese (vi)</item>
+        <item>Volapük (vo)</item>
+        <item>Walloon (wa)</item>
+        <item>Welsh (cy)</item>
+        <item>Western Frisian (fy)</item>
+        <item>Wolof (wo)</item>
+        <item>Xhosa (xh)</item>
+        <item>Yiddish (yi)</item>
+        <item>Yoruba (yo)</item>
+        <item>Zhuang (za)</item>
+        <item>Zulu (zu)</item>
+    </string-array>
+    <string-array name="languages">
+        <item>Hệ thống</item>
+        <item>English</item>
+        <item>العربية</item>
+        <item>Deutsch</item>
+        <item>Español</item>
+        <item>Français</item>
+        <item>हिन्दी</item>
+        <item>Indonesia</item>
+        <item>Italiano</item>
+        <item>日本語</item>
+        <item>한국어</item>
+        <item>Bahasa Melayu</item>
+        <item>Português</item>
+        <item>Русский</item>
+        <item>Türkçe</item>
+        <item>Tiếng Việt</item>
+        <item>中文</item>
+    </string-array>
+    <string-array name="language_codes">
+        <item>system</item>
+        <item>en</item>
+        <item>ar</item>
+        <item>de</item>
+        <item>es</item>
+        <item>fr</item>
+        <item>hi</item>
+        <item>id</item>
+        <item>it</item>
+        <item>ja</item>
+        <item>ko</item>
+        <item>ms</item>
+        <item>pt</item>
+        <item>ru</item>
+        <item>tr</item>
+        <item>vi</item>
+        <item>zh</item>
+    </string-array>
+    <string name="yes">Có</string>
+    <string name="no">Không</string>
+    <string name="unknown">Không xác định</string>
+    <string name="not_signed">Chưa ký</string>
+    <string name="not_installed">Chưa cài đặt</string>
+    <string name="none">Không có</string>
+    <string name="not_available">Không khả dụng</string>
+    <string name="signature_scheme_v1">V1</string>
+    <string name="signature_scheme_v2">V2</string>
+    <string name="signature_scheme_v3">V3</string>
+    <string name="signature_scheme_v31">V3.1</string>
+    <string name="signature_scheme_v4">V4</string>
+    <string name="app">Ứng dụng</string>
+    <string name="output">Đầu ra</string>
+    <string name="manifest">Manifest</string>
+    <string name="security">Bảo mật</string>
+    <string name="flags">Cờ</string>
+    <string name="installed_info">Thông tin cài đặt</string>
+    <string name="app_name">Tên ứng dụng</string>
+    <string name="package_name">Tên gói</string>
+    <string name="version_name">Tên phiên bản</string>
+    <string name="version_code">Mã phiên bản</string>
+    <string name="min_sdk">Min SDK</string>
+    <string name="target_sdk">Target SDK</string>
+    <string name="file_name">Tên tệp</string>
+    <string name="file_path">Đường dẫn tệp</string>
+    <string name="file_size">Kích thước tệp</string>
+    <string name="abi">ABI</string>
+    <string name="dpi">DPI</string>
+    <string name="splits_count">Số phân đoạn</string>
+    <string name="dex_count">Số Dex</string>
+    <string name="resources_merged">Tài nguyên đã hợp nhất</string>
+    <string name="permission">Quyền</string>
+    <string name="receivers">Bộ thu</string>
+    <string name="providers">Nhà cung cấp</string>
+    <string name="activities">Hoạt động</string>
+    <string name="services">Dịch vụ</string>
+    <string name="signed">Đã ký</string>
+    <string name="signed_source_stamp">Tem nguồn đã ký</string>
+    <string name="signer">Người ký</string>
+    <string name="sha256">SHA-256</string>
+    <string name="sha1">SHA-1</string>
+    <string name="md5">MD5</string>
+    <string name="subject">Chủ thể</string>
+    <string name="issuer">Bên phát hành</string>
+    <string name="valid_from">Có hiệu lực từ</string>
+    <string name="valid_until">Có hiệu lực đến</string>
+    <string name="system_app">Ứng dụng hệ thống</string>
+    <string name="updated_system_app">Ứng dụng hệ thống đã cập nhật</string>
+    <string name="debuggable">Có thể gỡ lỗi</string>
+    <string name="allow_backups">Cho phép sao lưu</string>
+    <string name="extract_native_libs">Trích xuất thư viện gốc</string>
+    <string name="supports_rtl">Hỗ trợ RTL</string>
+    <string name="has_code">Có mã nguồn</string>
+    <string name="large_heap">Heap lớn</string>
+    <string name="main_activity">Hoạt động chính</string>
+    <string name="data_path">Đường dẫn dữ liệu</string>
+    <string name="dir_path">Đường dẫn thư mục</string>
+    <string name="apk_path">Đường dẫn APK</string>
+    <string name="uid">UID</string>
+    <string name="installed_time">Thời gian cài đặt</string>
+    <string name="last_updated">Cập nhật lần cuối</string>
+    <string name="package_installer">Trình cài đặt gói</string>
+    <string name="share_apk">Chia sẻ APK</string>
+    <string name="browse_with">Mở bằng</string>
+    <string name="selected_file">Tệp đã chọn: %1$s</string>
+    <string name="failed_to_extract">Trích xuất thất bại: %1$s</string>
+    <string name="failed_to_process_file">Xử lý tệp thất bại: %1$s</string>
+    <string name="android">ANDROID</string>
+    <string name="info_package_default">Package: com.example.app</string>
+    <string name="info_version_default">Version: 1.0</string>
+    <string name="info_version_code_default">Version Code: 1</string>
+    <string name="info_min_sdk_default">Min SDK: 26</string>
+    <string name="info_target_sdk_default">Target SDK: 35</string>
+    <string name="unknown_extraction_error">Lỗi trích xuất không xác định</string>
+    <string name="apk_file_not_found">Không tìm thấy tệp APK: %1$s</string>
+    <string name="output_name_format_title">Định dạng tên đầu ra</string>
+    <string name="keep_file_original_name">Giữ tên tệp gốc</string>
+    <string name="format_name_title">Tên định dạng</string>
+    <string name="format_name_subtitle">Tùy chỉnh tên tệp đầu ra</string>
+    <string name="prefix_suffix">Tiền tố &amp; Hậu tố</string>
+    <string name="output_prefix_hint">Tiền tố</string>
+    <string name="output_prefix_helper">Văn bản thêm vào trước tên tệp.</string>
+    <string name="output_suffix_hint">Hậu tố</string>
+    <string name="output_suffix_helper">Văn bản thêm vào sau tên tệp.</string>
+    <string name="append_signing_schemes">Thêm sơ đồ ký</string>
+    <string name="signing_status">Trạng thái ký</string>
+    <string name="timestamp">Mốc thời gian</string>
+    <string name="sdk_versions">Phiên bản SDK</string>
+    <string name="preview_format">Xem trước</string>
+    <string name="preview_package_name">&lt;Package Name&gt;</string>
+    <string name="preview_version_name">&lt;Version Name&gt;</string>
+    <string name="preview_version_code">&lt;Version Code&gt;</string>
+    <string name="preview_abi">&lt;ABI&gt;</string>
+    <string name="preview_dpi">&lt;DPI&gt;</string>
+    <string name="preview_language">&lt;Language&gt;</string>
+    <string name="preview_signing_status">&lt;Signing Status&gt;</string>
+    <string name="preview_signing_schemes">&lt;Signing Schemes&gt;</string>
+    <string name="preview_timestamp">&lt;Timestamp&gt;</string>
+    <string name="preview_sdk_versions">&lt;SDK Versions&gt;</string>
+    <string name="save_to_original_path_preview">Giống vị trí tệp gốc</string>
+    <string name="custom_directory_path">Đường dẫn thư mục tùy chỉnh</string>
+    <string name="reorder">Sắp xếp lại</string>
+    <string name="fallback_option">Tùy chọn dự phòng</string>
+    <string name="choose_whether_to_use_any_remaining_compatible_splits_as_a_fallback_or_show_the_split_selector_dialog">Chọn có sử dụng các phân đoạn tương thích còn lại làm dự phòng hay không.</string>
+    <string name="use_available_split">Sử dụng phân đoạn có sẵn</string>
+    <string name="show_split_selector">Hiển thị bộ chọn phân đoạn</string>
+    <string name="deselect_all">Bỏ chọn tất cả</string>
+    <string name="missing_abi">Thiếu ABI</string>
+    <string name="missing_dpi">Thiếu DPI</string>
+    <string name="missing_language">Thiếu Ngôn ngữ</string>
+    <string name="no_matching_abi_was_found_select_a_split_instead">Không tìm thấy ABI phù hợp, hãy chọn một phân đoạn.</string>
+    <string name="no_matching_dpi_was_found_select_a_split_instead">Không tìm thấy DPI phù hợp, hãy chọn một phân đoạn.</string>
+    <string name="no_matching_language_was_found_select_a_split_instead">Không tìm thấy Ngôn ngữ phù hợp, hãy chọn một phân đoạn.</string>
+    <string name="select_at_least_one_file">Chọn ít nhất một tệp</string>
+    <string name="basic_information">Thông tin cơ bản</string>
+    <string name="required_fields_to_create_your_keystore">Các trường bắt buộc để tạo keystore</string>
+    <string name="keystore_hint">vd. UngDungCuaToi</string>
+    <string name="the_name_of_the_keystore_file">Tên của tệp keystore.</string>
+    <string name="password_hint">12345678</string>
+    <string name="the_password_used_to_protect_the_keystore">Mật khẩu dùng để bảo vệ keystore.</string>
+    <string name="repeat_password">Nhập lại mật khẩu</string>
+    <string name="re_enter_the_password_to_confirm_it">Nhập lại mật khẩu để xác nhận.</string>
+    <string name="keystore_type">Loại Keystore</string>
+    <string name="select_the_keystore_type_of_your_keystore">Chọn loại keystore của bạn</string>
+    <string name="advanced_options">Tùy chọn nâng cao</string>
+    <string name="key_algorithm">Thuật toán khóa</string>
+    <string name="key_size">Kích thước khóa</string>
+    <string name="signature_algorithm">Thuật toán chữ ký</string>
+    <string name="certificate_information">Thông tin chứng chỉ</string>
+    <string name="subject_details_for_the_certificate">Chi tiết chủ thể chứng chỉ.</string>
+    <string name="common_name">Tên chung (CN)</string>
+    <string name="organization">Tổ chức (O)</string>
+    <string name="organizational_unit">Đơn vị (OU)</string>
+    <string name="locality">Thành phố (L)</string>
+    <string name="state_province">Tỉnh/Bang (ST)</string>
+    <string name="country">Quốc gia (C)</string>
+    <string name="validity">Thời hạn hiệu lực</string>
+    <string name="ec_curve_title">Đường cong EC</string>
+    <string-array name="rsa_key_sizes">
+        <item>1024</item>
+        <item>2048</item>
+        <item>3072</item>
+        <item>4096</item>
+    </string-array>
+    <string-array name="rsa_signature_algorithms">
+        <item>SHA256withRSA</item>
+        <item>SHA384withRSA</item>
+        <item>SHA512withRSA</item>
+    </string-array>
+    <string-array name="ec_signature_algorithms">
+        <item>SHA256withECDSA</item>
+        <item>SHA384withECDSA</item>
+        <item>SHA512withECDSA</item>
+    </string-array>
+    <string-array name="ec_key_sizes">
+        <item>secp256r1</item>
+        <item>secp384r1</item>
+        <item>secp521r1</item>
+    </string-array>
+    <string-array name="keystore_types">
+        <item>JKS</item>
+        <item>PKCS12</item>
+        <item>JCEKS</item>
+        <item>BKS</item>
+        <item>BKS-V1</item>
+        <item>UBER</item>
+        <item>BCFKS</item>
+    </string-array>
+    <string-array name="validity_options">
+        <item>1 Tháng</item>
+        <item>3 Tháng</item>
+        <item>6 Tháng</item>
+        <item>1 Năm</item>
+        <item>2 Năm</item>
+        <item>3 Năm</item>
+        <item>5 Năm</item>
+        <item>10 Năm</item>
+        <item>15 Năm</item>
+        <item>20 Năm</item>
+        <item>30 Năm</item>
+        <item>50 Năm</item>
+    </string-array>
+    <string name="keystore_password_helper">Mật khẩu dùng để mở keystore.</string>
+    <string name="keystore_edit">Chỉnh sửa</string>
+    <string name="keystore_info">Thông tin</string>
+    <string name="keystore_export">Xuất</string>
+    <string name="keystore_delete">Xóa</string>
+    <string name="entries">Mục</string>
+    <string name="entries_subtitle">Quản lý các khóa trong keystore này.</string>
+    <string name="add_entry">Thêm mục</string>
+    <string name="delete_entry">Xóa mục</string>
+    <string name="key_password">Mật khẩu khóa</string>
+    <string name="key_password_helper">Để trống để dùng mật khẩu keystore. Tối thiểu 6 ký tự.</string>
+    <string name="alias_helper">Chọn hoặc nhập bí danh khóa.</string>
+    <string name="about_version_default">Version 1.0.0 (1)</string>
+    <string name="about_description">Mergify kết hợp các APK phân đoạn thành một tệp APK duy nhất dễ sao lưu, di chuyển và cài đặt.
+
+Các ứng dụng thường được cung cấp thành nhiều phần. Mergify gộp chúng lại, ký tên và giúp bạn cài đặt.</string>
+    <string name="about">Giới thiệu</string>
+    <string name="developer_name">szn1205</string>
+    <string name="developer_subtitle">Tác giả Mergify</string>
+    <string name="source_code">Mã nguồn</string>
+    <string name="view_repository">Xem kho mã nguồn</string>
+    <string name="donate">Ủng hộ</string>
+    <string name="donate_subtitle">Ủng hộ Mergify qua SociaBuzz</string>
+    <string name="license">Giấy phép</string>
+    <string name="license_subtitle">Apache License 2.0</string>
+    <string name="disclaimer">Tuyên bố miễn trừ trách nhiệm</string>
+    <string name="disclaimer_description">Mergify là công cụ hợp nhất APK phân đoạn cho mục đích cá nhân.</string>
+    <string name="title_appearance">Giao diện</string>
+    <string name="title_device_installation">Thiết bị &amp; Cài đặt</string>
+    <string name="last_checked_never">Kiểm tra lần cuối: chưa bao giờ</string>
+    <string name="whats_new">Có gì mới</string>
+    <string name="check_updates">Kiểm tra cập nhật</string>
+    <string name="checking">Đang kiểm tra...</string>
+    <string name="about_mergify">Về Mergify</string>
+    <string name="credits_and_more">Ghi nhận &amp; Khác</string>
+    <string name="preferences">Sở thích</string>
+    <string name="general_subtitle">Ngôn ngữ, hành vi và khác</string>
+    <string name="appearance_subtitle">Giao diện, màu sắc &amp; UI</string>
+    <string name="merging">Hợp nhất</string>
+    <string name="device_installation_subtitle">Tự động phát hiện, cài đặt</string>
+    <string name="apk_signing">Ký tên APK</string>
+    <string name="apk_signing_subtitle">Keystore và tùy chọn ký</string>
+    <string name="processing_subtitle">Nén, trích xuất và khác</string>
+    <string name="files_and_storage">Tệp &amp; Lưu trữ</string>
+    <string name="files_and_storage_subtitle">Thư mục đầu ra, tệp tạm</string>
+    <string name="history">Lịch sử</string>
+    <string name="history_subtitle">Quản lý lịch sử và nhật ký</string>
+    <string name="back">Quay lại</string>
+    <string name="report_a_bug">Báo lỗi</string>
+    <string name="search_settings">Tìm kiếm cài đặt</string>
+    <string name="accent_color">Màu nhấn</string>
+    <string name="use_system_color">Dùng màu hệ thống</string>
+    <string-array name="accent_names">
+        <item>Mặc định</item>
+        <item>Xanh lam</item>
+        <item>Xanh ngọc</item>
+        <item>Xanh lá</item>
+        <item>Vàng</item>
+        <item>Cam</item>
+        <item>Đỏ</item>
+        <item>Hồng</item>
+        <item>Tím</item>
+        <item>Chàm</item>
+        <item>Xanh lơ</item>
+        <item>Nâu</item>
+    </string-array>
+    <string name="tap_copy_info">Nhấn vào giá trị để sao chép, giữ để chọn văn bản.</string>
+    <string name="permissions">Quyền hạn</string>
+    <string name="metadata">Metadata</string>
+    <string name="close">Đóng</string>
+    <string name="copy_all">Sao chép tất cả</string>
+    <string name="at_least_1_option_selected">Đã chọn ít nhất 1 tùy chọn</string>
+    <string name="reorder_helper">Tích để chọn, kéo để sắp xếp</string>
+    <string name="reset_order">Đặt lại thứ tự</string>
+    <string name="edit_keystore">Chỉnh sửa Keystore</string>
+    <string name="section_format">ĐỊNH DẠNG</string>
+    <string name="current">Hiện tại</string>
+    <string name="convert_to">Chuyển đổi sang</string>
+    <string name="keep">Giữ nguyên</string>
+    <string name="convert_format_info">Chọn định dạng để chuyển đổi tệp.</string>
+    <string name="keystore_edit_info">Thay đổi bí danh hoặc mật khẩu sẽ ghi lại tệp keystore.</string>
+    <string name="tap_to_change">Chạm để thay đổi</string>
+    <string name="import_entries_info">Tất cả các mục sẽ được nhập.</string>
+    <string name="type">Loại</string>
+    <string name="next_expiry">Hết hạn tiếp theo</string>
+    <string name="date_added">Ngày thêm</string>
+    <string name="last_modified">Sửa đổi lần cuối</string>
+    <string name="section_entry">MỤC</string>
+    <string name="section_key">KHÓA</string>
+    <string name="section_issued_to">CẤP CHO (CHỦ THỂ)</string>
+    <string name="common_name_cn">Tên chung (CN)</string>
+    <string name="organization_o">Tổ chức (O)</string>
+    <string name="org_unit_ou">Đơn vị (OU)</string>
+    <string name="locality_l">Thành phố (L)</string>
+    <string name="state_st">Tỉnh/Bang (ST)</string>
+    <string name="country_c">Quốc gia (C)</string>
+    <string name="section_issued_by">CẤP BỞI (BÊN PHÁT HÀNH)</string>
+    <string name="validity_status">Trạng thái thời hạn</string>
+    <string name="certificate_version">Phiên bản chứng chỉ</string>
+    <string name="serial_number">Số sê-ri</string>
+    <string name="section_fingerprints">DẤU VÂN TAY</string>
+    <string name="sha1_fingerprint">SHA-1 Fingerprint</string>
+    <string name="sha256_fingerprint">SHA-256 Fingerprint</string>
+    <string name="section_additional">BỔ SUNG</string>
+    <string name="private_key_availability">Khả dụng của khóa riêng</string>
+    <string name="public_key">Khóa công khai</string>
+    <string name="certificate_signature">Chữ ký chứng chỉ</string>
+    <string name="subject_alternative_names">Tên thay thế chủ thể (SAN)</string>
+    <string name="copy">Sao chép</string>
+    <string name="clear">Xóa</string>
+    <string name="sort">Sắp xếp</string>
+    <string name="delete_keystore_title">Xóa keystore?</string>
+    <string name="delete_keystore_message">Thao tác này không thể hoàn tác.</string>
+    <string name="browse_directory">Duyệt thư mục</string>
+    <string name="leave_empty_original_path">Để trống để tự động dùng đường dẫn gốc.</string>
+    <string name="custom_validity">Thời hạn tùy chỉnh</string>
+    <string name="set_validity_start_expiry">Đặt thời gian bắt đầu và hết hạn chứng chỉ.</string>
+    <string name="start">BẮT ĐẦU</string>
+    <string name="date">Ngày</string>
+    <string name="select_date">Chọn ngày</string>
+    <string name="time">Giờ</string>
+    <string name="select_time">Chọn giờ</string>
+    <string name="expiry">HẾT HẠN</string>
+    <string name="selected_alias_used_for_signing">Bí danh được chọn sẽ dùng để ký</string>
+    <string name="drag_to_reorder">Kéo để sắp xếp lại</string>
+    <string name="locked">Đã khóa</string>
+    <string name="leave_empty_use_keystore_password">Để trống để dùng mật khẩu keystore</string>
+    <string name="section_install">CÀI ĐẶT</string>
+    <string name="more_options">Tùy chọn khác</string>
+    <string name="theme">Giao diện</string>
+    <string name="system_default">Mặc định hệ thống</string>
+    <string name="options">Tùy chọn</string>
+    <string name="stop">Dừng</string>
+    <string name="extracting_please_wait">Đang trích xuất, vui lòng chờ...</string>
+    <string name="path_field_is_empty">Trường đường dẫn trống!</string>
+    <string name="path_valid_toast">Đường dẫn hợp lệ</string>
+    <string name="search_apps_count">Tìm kiếm %1$d %2$s</string>
+    <string name="apps_plural">ứng dụng</string>
+    <string name="sort_name_asc">Tên (A–Z)</string>
+    <string name="sort_name_desc">Tên (Z–A)</string>
+    <string name="sort_size_desc">Kích thước (lớn nhất)</string>
+    <string name="sort_size_asc">Kích thước (nhỏ nhất)</string>
+    <string name="sort_splits_desc">Nhiều phân đoạn nhất</string>
+    <string name="sort_updated_desc">Cập nhật gần đây</string>
+    <string name="splits_meta_format">%1$d phân đoạn · %2$s</string>
+    <string name="output_file_not_found">Không tìm thấy tệp đầu ra</string>
+    <string name="failed_with_message">Thất bại: %1$s</string>
+    <string name="no_logs_to_copy">Không có nhật ký để sao chép</string>
+    <string name="logs_copied">Đã sao chép nhật ký</string>
+    <string name="merge_in_progress">Đang hợp nhất, vui lòng chờ trong giây lát.</string>
+    <string name="failed_create_output_file">Tạo tệp đầu ra thất bại</string>
+    <string name="failed_open_output_stream">Mở luồng đầu ra thất bại</string>
+    <string name="success_with_name">Thành công: %1$s</string>
+    <string name="out_of_memory">Tràn bộ nhớ (tệp quá lớn)</string>
+    <string name="cant_open_file">Không thể mở tệp</string>
+    <string name="theme_mode_pure_black">Đen thuần</string>
+    <string name="theme_info_message">Màu nhấn: dùng cho nút và công tắc.</string>
+    <string name="custom_selected_count">Tùy chỉnh: %1$d đã chọn</string>
+    <string name="output_info_message">Thư mục đầu ra: nơi lưu APK đã hợp nhất.</string>
+    <string name="options_info_message">Trích xuất thư viện gốc khi cài đặt.</string>
+    <string name="path_error_access_revoked">Quyền truy cập bị thu hồi, hãy chọn lại</string>
+    <string name="path_error_folder_not_found">Không tìm thấy thư mục</string>
+    <string name="path_error_not_a_folder">Không phải là thư mục</string>
+    <string name="path_error_no_write_access">Không có quyền ghi</string>
+    <string name="path_error_must_start_with_slash">Đường dẫn phải bắt đầu bằng /</string>
+    <string name="at_least_1_option_must_be_selected">Phải chọn ít nhất 1 tùy chọn</string>
+    <string name="signing_failed_with_message">Ký tên thất bại: %1$s</string>
+    <string name="private_key_not_found_debug">Không tìm thấy PrivateKey hoặc Chứng chỉ trong debug.keystore!</string>
+    <string name="signing_info_message">Việc ký tên sẽ áp dụng chữ ký của bạn vào APK đã hợp nhất.</string>
+    <string name="keystore_info_message">Keystore lưu trữ các khóa ký được bảo vệ bằng mật khẩu.</string>
+    <string name="required">Bắt buộc</string>
+    <string name="contains_invalid_characters">Chứa ký tự không hợp lệ</string>
+    <string name="at_least_6_characters">Tối thiểu 6 ký tự</string>
+    <string name="password_doesnt_match">Mật khẩu không khớp</string>
+    <string name="keystore_created">Đã tạo Keystore: %1$s</string>
+    <string name="alias_already_used">Bí danh đã được sử dụng</string>
+    <string name="use_2_letters_country">Dùng 2 chữ cái (vd. VN, US)</string>
+    <string name="country_must_be_2_letters">"%1$s": quốc gia phải có 2 chữ cái</string>
+    <string name="invalid_validity_period">"%1$s": thời hạn không hợp lệ</string>
+    <string name="select_keystore_first">Hãy chọn keystore trước</string>
+    <string name="password_required">Yêu cầu mật khẩu</string>
+    <string name="imported_type">Đã nhập (%1$s)</string>
+    <string name="import_failed">Nhập thất bại</string>
+    <string name="entries_count">%1$d mục</string>
+    <string name="ready">Sẵn sàng</string>
+    <string name="wrong_key_password">Sai mật khẩu khóa</string>
+    <string name="cannot_delete_old_temp_file">Không thể xóa tệp tạm cũ: %1$s</string>
+    <string name="cannot_replace_apk">Không thể thay thế %1$s</string>
+    <string name="cannot_move_signed_apk">Không thể di chuyển APK đã ký: %1$s</string>
+    <string name="input_output_must_be_different">Tệp APK đầu vào và đầu ra phải khác nhau</string>
+    <string name="no_signing_scheme_enabled">Chưa bật sơ đồ ký nào.</string>
+    <string name="v4_needs_v2_or_v3">V4 yêu cầu phải bật V2 hoặc V3.</string>
+    <string name="max_entries_reached">Tối đa %1$d mục</string>
+    <string name="entry_removed_press_save">Đã xóa mục, nhấn Lưu để áp dụng</string>
+    <string name="custom">Tùy chỉnh</string>
+    <string name="select_start_date">Chọn ngày bắt đầu</string>
+    <string name="select_start_time">Chọn giờ bắt đầu</string>
+    <string name="select_expiry_date">Chọn ngày hết hạn</string>
+    <string name="select_expiry_time">Chọn giờ hết hạn</string>
+    <string name="expiry_must_be_after_start">Ngày hết hạn phải sau ngày bắt đầu</string>
+    <string name="until_date">Cho đến %1$s</string>
+    <string name="at_least_one_entry_required">Yêu cầu ít nhất một mục</string>
+    <string name="alias_required">Yêu cầu bí danh</string>
+    <string name="duplicate_alias">Bí danh trùng lặp: %1$s</string>
+    <string name="cannot_create_directory">Không thể tạo thư mục</string>
+    <string name="file_already_exists">"%1$s" đã tồn tại</string>
+    <string name="cannot_read_selected_file">Không thể đọc tệp đã chọn</string>
+    <string name="keystore_password_required">Yêu cầu mật khẩu keystore</string>
+    <string name="no_private_key_entry_found">Không tìm thấy khóa riêng trong keystore này</string>
+    <string name="unlock_at_least_one_key">Mở khóa ít nhất một khóa để nhập</string>
+    <string name="this_key_is_locked">Khóa này đã bị khóa</string>
+    <string name="builtin_key_cant_be_edited">Không thể chỉnh sửa khóa tích hợp</string>
+    <string name="keystore_needs_at_least_one_entry">Keystore cần ít nhất một mục</string>
+    <string name="unlock_first_or_remove">Mở khóa "%1$s" trước hoặc xóa nó</string>
+    <string name="a_file_with_this_name_already_exists">Một tệp với tên này đã tồn tại</string>
+    <string name="keystore_has_no_key_entries">Keystore này không có mục khóa nào</string>
+    <string name="cant_unlock_key_with_saved_password">Không thể mở khóa "%1$s" bằng mật khẩu đã lưu</string>
+    <string name="verification_failed_nothing_changed">Xác minh thất bại, không có gì thay đổi</string>
+    <string name="cant_write_keystore_file">Không thể ghi tệp keystore</string>
+    <string name="extracting_app_name">Đang trích xuất %1$s…</string>
+    <string name="builtin_key_cant_be_deleted">Không thể xóa khóa gỡ lỗi tích hợp</string>
+    <string name="cant_open_editor_here">Không thể mở trình chỉnh sửa ở đây</string>
+    <string name="converting_type_info">Đang chuyển đổi %1$s sang %2$s.</string>
+    <string name="single_password_info">%1$s sử dụng một mật khẩu cho toàn bộ tệp.</string>
+    <string name="name_cant_be_empty">Tên không được để trống</string>
+    <string name="file_name_cant_be_empty">Tên tệp không được để trống</string>
+    <string name="file_name_invalid_characters">Tên tệp chứa ký tự không hợp lệ</string>
+    <string name="keystore_updated">Đã cập nhật Keystore</string>
+    <string name="keystore_file_not_found">Không tìm thấy tệp keystore</string>
+    <string name="no_certificate_found">Không tìm thấy chứng chỉ</string>
+    <string name="available">Có sẵn</string>
+    <string name="cert_single">1 chứng chỉ</string>
+    <string name="cert_plural">%1$d chứng chỉ</string>
+    <string name="label_copied">Đã sao chép %1$s</string>
+    <string name="keystore_file_not_found_exclamation">Không tìm thấy tệp keystore!</string>
+    <string name="cant_create_folder">Không thể tạo thư mục</string>
+    <string name="share_keystore">Chia sẻ keystore</string>
+    <string name="share_failed">Chia sẻ thất bại: %1$s</string>
+    <string name="copied">Đã sao chép</string>
+    <string name="permissions_help">Các quyền nguy hiểm yêu cầu người dùng chấp thuận.</string>
+    <string name="receivers_help">Các bộ thu xuất có thể nhận phát sóng từ ứng dụng khác.</string>
+    <string name="providers_help">Các nhà cung cấp xuất có thể truy cập bởi ứng dụng khác.</string>
+    <string name="activities_help">Các hoạt động xuất có thể mở bởi ứng dụng khác.</string>
+    <string name="services_help">Các dịch vụ xuất có thể khởi chạy bởi ứng dụng khác.</string>
+    <string name="metadata_help">Metadata ứng dụng từ manifest.</string>
+    <string name="search_permissions">Tìm kiếm quyền</string>
+    <string name="search_receivers">Tìm kiếm bộ thu</string>
+    <string name="search_providers">Tìm kiếm nhà cung cấp</string>
+    <string name="search_activities">Tìm kiếm hoạt động</string>
+    <string name="search_services">Tìm kiếm dịch vụ</string>
+    <string name="search_metadata">Tìm kiếm metadata</string>
+    <string name="dangerous">Nguy hiểm</string>
+    <string name="normal">Bình thường</string>
+    <string name="signature">Chữ ký</string>
+    <string name="other_filter">Khác</string>
+    <string name="all">Tất cả</string>
+    <string name="exported">Đã xuất</string>
+    <string name="private_visibility">Riêng tư</string>
+    <string name="version_format">Phiên bản %1$s (%2$d)</string>
+    <string name="no_notes">Không có ghi chú</string>
+    <string name="no_releases_yet">Chưa có bản phát hành nào</string>
+    <string name="failed_load_changelog">Tải nhật ký thay đổi thất bại.</string>
+    <string name="last_checked_format">Kiểm tra lần cuối: %1$s</string>
+    <string name="never">chưa bao giờ</string>
+    <string name="check_failed">Kiểm tra thất bại</string>
+    <string name="update_available">Có bản cập nhật mới</string>
+    <string name="up_to_date">Đã là mới nhất</string>
+    <string name="whats_new_header">Có gì mới:
+</string>
+    <string name="download_now">Tải về ngay</string>
+    <string name="no_browser_found">Không tìm thấy trình duyệt</string>
+    <string name="please_allow_storage_access">Vui lòng cấp quyền truy cập lưu trữ.</string>
+    <string name="count_format">%1$d %2$s</string>
+    <string name="splits_header_format">PHÂN ĐOẠN · %1$d</string>
+    <string name="label_package">Gói</string>
+    <string name="label_version">Phiên bản</string>
+    <string name="label_build">Bản dựng</string>
+    <string name="label_installed">Đã cài đặt</string>
+    <string name="label_updated">Đã cập nhật</string>
 </resources>

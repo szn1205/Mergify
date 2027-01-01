@@ -602,7 +602,7 @@ public class InstalledAppsManager {
             holder.appName.setText(manager.getAppLabel(app));
             holder.appIcon.setImageDrawable(manager.getAppIcon(app));
             holder.appSize.setText(manager.getFormattedSize(app));
-            holder.appSplits.setText(context.getString(R.string.splits_count_format, splitCount, context.getString(R.string.splits)));
+            holder.appSplits.setText(context.getString(R.string.count_format, splitCount, context.getString(R.string.splits)));
             holder.appSplits.setOnClickListener(v -> holder.itemView.performClick());
 
             bindExpandState(holder, position);

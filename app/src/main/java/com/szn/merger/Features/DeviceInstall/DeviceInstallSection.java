@@ -114,9 +114,9 @@ public class DeviceInstallSection {
     }
 
     private int getLabel(int caller) {
-        if (caller == DeviceInstallManager.ABI) return R.string.label_abi;
-        if (caller == DeviceInstallManager.DPI) return R.string.label_dpi;
-        return R.string.label_language;
+        if (caller == DeviceInstallManager.ABI) return R.string.abi;
+        if (caller == DeviceInstallManager.DPI) return R.string.dpi;
+        return R.string.language;
     }
 
     private CustomDropdownItem getDropdown(int caller) {
@@ -127,7 +127,7 @@ public class DeviceInstallSection {
 
     private void setupDropdown(CustomDropdownItem dropdown, int caller) {
         dropdown.setOptions(activity.getString(R.string.mode_disabled), activity.getString(R.string.mode_from_device));
-        dropdown.setCustomAction(activity.getString(R.string.mode_custom), () -> showCustomSheet(caller));
+        dropdown.setCustomAction(activity.getString(R.string.custom), () -> showCustomSheet(caller));
         dropdown.setOnDismissListener(() -> {
             int i = dropdown.getSelectedIndex();
             if (i == 0) DeviceInstallManager.saveMode(activity, caller, DeviceInstallManager.MODE_DISABLED);

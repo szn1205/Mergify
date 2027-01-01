@@ -1,146 +1,80 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="app_header" translatable="false">Mergify</string>
     <string name="paste_path">Paste the path here</string>
     <string name="merge_button">Merge</string>
     <string name="extract_from_apps_installed">Extract from Apps</string>
     <string name="select_app">Select App</string>
-    <string name="search_app">Search App...</string>
     <string name="confirm_app">Confirm</string>
     <string name="cancel_app">Cancel</string>
-    <string name="logs_hint">Logs will appear here...</string>
     <string name="built_by">Built with 🤍 by szn</string>
-
     <string name="theme_system">System (Default)</string>
     <string name="theme_light">Light</string>
     <string name="theme_dark">Dark</string>
     <string name="theme_mode">Theme Mode</string>
-    <string name="material_you_switch">Material You</string>
-    <string name="pure_black_switch">Pure Black</string>
-
     <string name="setting_header">Settings</string>
-    <string name="general_subheader">General</string>
-    <string name="automation_subheader">Automation</string>
-    <string name="signing_subheader">Signing</string>
-
+    <string name="general">General</string>
     <string name="title_auto_detect">Auto Detect</string>
     <string name="desc_auto_detect">Auto Detect uses the APK splits that match your device. Auto Configuration lets you set a rule for ABI, DPI, and language: From Device matches your device, Custom lets you pick specific splits, and Disabled keeps them as they are.</string>
     <string name="select_mode">Select Mode</string>
     <string name="mode_disabled">Disabled</string>
     <string name="mode_from_device">From Device</string>
-    <string name="mode_custom">Custom</string>
-
-    <string name="header_detection_rules">Detection Rules</string>
-    <string name="desc_detection_rules">Choose what to detect and how each setting should be applied.</string>
-
     <string name="title_auto_config">Auto Configuration</string>
-    <string name="label_abi">ABI</string>
-    <string name="label_dpi">DPI</string>
-    <string name="label_language">Language</string>
-    <string name="info_auto_config">Auto Configuration uses the rules above to automatically select APK splits. Disable it to choose APK splits manually during merging. Only rules set to From Device or Custom will be applied.</string>
-
     <string name="select_picker">Select %1$s</string>
     <string name="search_picker">Search %1$s</string>
-    <string name="custom_mode">Custom : %1$s</string>
     <string name="search_language_hint">Search Language...</string>
-
     <string name="title_auto_install">Auto Install</string>
     <string name="desc_auto_install">Automatically install the merged APK after the merge process is completed.</string>
-    <string name="header_installation_options">Installation Options</string>
-    <string name="desc_installation_options">Choose what happens before and after installation.</string>
     <string name="switch_enable_auto_install">Enable Auto Install</string>
     <string name="switch_remove_existing_app">Remove Existing App</string>
     <string name="switch_delete_output_apk">Delete Output APK</string>
-    <string name="info_auto_install">Auto Install requires permission to install applications from unknown sources. Remove Existing App will uninstall the current version before installation, while Delete Output APK removes the merged APK only after a successful installation.</string>
-
     <string name="select_splits">Select Splits</string>
     <string name="select_splits_subtitle">Choose which splits to merge</string>
     <string name="selected_count">%1$d/%2$d selected</string>
     <string name="select_all">Select All</string>
-
     <string name="title_signing">Signing</string>
-    <string name="desc_signing">Sign merged APKs and configure signing options.</string>
-    <string name="signing_switch">Sign After Merge</string>
     <string name="sign_switch">Sign APK File</string>
     <string name="signing_schemes">Signing Schemes</string>
-    <string name="signing_desc">Choose which schemes to apply on signing progress.</string>
     <string name="desc_signing_schemes">V1, V2, V3, V4</string>
-
     <string name="desc_signing_schemes_dialog">Choose which signature schemes to generate.</string>
-
     <string name="scheme_v1_title">APK Signature Scheme v1</string>
     <string name="scheme_v1_desc">JAR-based signing supported on Android 1.0+</string>
-
     <string name="scheme_v2_title">APK Signature Scheme v2</string>
     <string name="scheme_v2_desc">Whole-file signing supported on Android 7.0+</string>
-
     <string name="scheme_v3_title">APK Signature Scheme v3</string>
     <string name="scheme_v3_desc">Key rotation support available on Android 9.0+</string>
-
     <string name="scheme_v31_title">APK Signature Scheme v3.1</string>
     <string name="scheme_v31_desc">Enhanced key rotation supported on Android 13+</string>
-
     <string name="scheme_v4_title">APK Signature Scheme v4</string>
     <string name="scheme_v4_desc">Incremental installation supported on Android 11+</string>
-
     <string name="title_keystore">Keystore</string>
-    <string name="desc_keystore">Generate a new keystore or import an existing one.</string>
-    <string name="info_keystore">The selected keystore will be used to sign merged APKs. APKs must be signed before installation unless you are using a rooted device with signature verification disabled.</string>
-
     <string name="title_generate_keystore">Generate Keystore</string>
     <string name="desc_generate_keystore">Create a new keystore to sign merged APKs.</string>
     <string name="keystore_name">Keystore Name</string>
-    <string name="hint_keystore_name">my-release</string>
     <string name="alias">Alias</string>
-    <string name="hint_alias">release</string>
-    <string name="password">Password</string>
-    <string name="hint_password">Create a password</string>
-    <string name="confirm_password">Confirm Password</string>
-    <string name="hint_confirm_password">Repeat your password</string>
     <string name="btn_generate">Generate</string>
-
     <string name="title_import_keystore">Import Keystore</string>
     <string name="desc_import_keystore">Select an existing keystore to sign merged APKs.</string>
     <string name="select_keystore_file">Select Keystore File</string>
-    <string name="select_keystore_file_desc">Supports .jks and .p12 files</string>
     <string name="keystore_password">Keystore Password</string>
     <string name="hint_keystore_password">Enter your password</string>
     <string name="btn_import">Import</string>
-
     <string name="processing">Processing</string>
-    <string name="desc_processing">Configure processing options before merging.</string>
-    <string name="title_output_directory">Output Directory</string>
     <string name="desc_output_directory">Select directory to save merged files</string>
     <string name="output_directory">Output Directory</string>
     <string name="output_directory_default">storage/emulated/0/Download</string>
-    <string name="info_processing">These options control how the merged APK is generated and processed.</string>
-
     <string name="compression_level">Compression Level</string>
-    <string name="compression_level_desc">Select a compression level for the output file.</string>
     <string name="compression_level_default">Default Level</string>
-
-    <string name="log_type">Log Level</string>
-    <string name="default_value">Default</string>
-    <string name="log_type_default">Default</string>
-    <string name="log_type_simple">Simple</string>
-
-    <string name="done">Done</string>
     <string name="btn_save">Save</string>
-    <string name="features">Features</string>
     <string name="selected">Selected</string>
     <string name="splits">Splits</string>
     <string name="release_key">Release Key</string>
     <string name="release_jks">release.jks</string>
     <string name="size_default">100 MB</string>
-    <string name="version_default">1.0.0</string>
     <string name="bullet">•</string>
     <string name="select_language">Select Language</string>
     <string name="language">Language</string>
-    <string name="language_default">System</string>
     <string name="mergify">Mergify</string>
-
-    <string name="path_valid">Path Valid</string>
     <string name="path_invalid">Path Invalid</string>
-    <string name="splits_found">0 Splits Found</string>
+    <string name="splits_found">%1$d Splits Found</string>
     <string name="or">OR</string>
     <string name="clear_logs">Clear logs</string>
     <string name="logs_will_appear_here">Logs will appear here</string>
@@ -150,9 +84,7 @@
     <string name="share">Share</string>
     <string name="details">Details</string>
     <string name="copy_log">Log</string>
-    <string name="full_details_list_info">Long press to copy the value and Double tap to view the full text..</string>
     <string name="merge_details">Merge Details</string>
-
     <string-array name="abi_list">
         <item>armeabi</item>
         <item>armeabi-v7a</item>
@@ -162,7 +94,6 @@
         <item>mips</item>
         <item>mips64</item>
     </string-array>
-
     <string-array name="dpi_list">
         <item>ldpi</item>
         <item>mdpi</item>
@@ -174,7 +105,6 @@
         <item>nodpi</item>
         <item>anydpi</item>
     </string-array>
-
     <string-array name="language_list">
         <item>Abkhazian (ab)</item>
         <item>Afar (aa)</item>
@@ -351,8 +281,6 @@
         <item>Zhuang (za)</item>
         <item>Zulu (zu)</item>
     </string-array>
-
-
     <string-array name="languages">
         <item>System</item>
         <item>English</item>
@@ -372,7 +300,6 @@
         <item>Tiếng Việt</item>
         <item>中文</item>
     </string-array>
-
     <string-array name="language_codes">
         <item>system</item>
         <item>en</item>
@@ -392,25 +319,13 @@
         <item>vi</item>
         <item>zh</item>
     </string-array>
-
-    <string-array name="compression_levels">
-        <item>Level 1 (Fastest)</item>
-        <item>Level 2 (Very Fast)</item>
-        <item>Level 3 (Fast)</item>
-        <item>Level 4 (Faster)</item>
-        <item>Level 5 (Balanced)</item>
-        <item>Level 6 (Recommended)</item>
-        <item>Level 7 (High Compression)</item>
-        <item>Level 8 (Higher Compression)</item>
-        <item>Level 9 (Maximum Compression)</item>
-    </string-array>
     <string name="yes">Yes</string>
     <string name="no">No</string>
     <string name="unknown">Unknown</string>
     <string name="not_signed">Not Signed</string>
     <string name="not_installed">Not Installed</string>
     <string name="none">None</string>
-    <string name="not_available">Not</string>
+    <string name="not_available">Not Available</string>
     <string name="signature_scheme_v1">V1</string>
     <string name="signature_scheme_v2">V2</string>
     <string name="signature_scheme_v3">V3</string>
@@ -467,41 +382,20 @@
     <string name="installed_time">Installed Time</string>
     <string name="last_updated">Last Updated</string>
     <string name="package_installer">Package Installer</string>
-    <string name="details_count">%1$d %2$s</string>
     <string name="share_apk">Share APK</string>
     <string name="browse_with">Browse with</string>
     <string name="selected_file">Selected file: %1$s</string>
-    <string name="extracting">Extracting...</string>
-    <string name="successfully_extracted">Successfully extracted: %1$s</string>
     <string name="failed_to_extract">Failed to extract: %1$s</string>
     <string name="failed_to_process_file">Failed to process file: %1$s</string>
-
-    <string name="application">APPLICATION</string>
     <string name="android">ANDROID</string>
-    <string name="apk_content">APK CONTENT</string>
-
-    <string name="info_package">Package: %1$s</string>
-    <string name="info_version">Version: %1$s</string>
-    <string name="info_version_code">Version Code: %1$d</string>
-    <string name="info_min_sdk">Min SDK: %1$d</string>
-    <string name="info_target_sdk">Target SDK: %1$d</string>
-    <string name="info_base_apk">Base APK: %1$s</string>
-    <string name="info_total_size">Total Size: %1$s</string>
-    <string name="info_split">Split: %1$s (%2$s)</string>
-
     <string name="info_package_default">Package: com.example.app</string>
     <string name="info_version_default">Version: 1.0</string>
     <string name="info_version_code_default">Version Code: 1</string>
     <string name="info_min_sdk_default">Min SDK: 26</string>
     <string name="info_target_sdk_default">Target SDK: 35</string>
-    <string name="info_base_apk_default">Base APK: 100 MB</string>
-    <string name="info_total_size_default">Total Size: 120 MB</string>
-    <string name="extracting_app">Extracting %1$s...</string>
     <string name="unknown_extraction_error">Unknown extraction error</string>
     <string name="apk_file_not_found">APK file not found: %1$s</string>
-
     <string name="output_name_format_title">Output Name Format</string>
-    <string name="output_name_format_subtitle">Customize the name of the merged APK file.</string>
     <string name="keep_file_original_name">Keep File Original Name</string>
     <string name="format_name_title">Format Name</string>
     <string name="format_name_subtitle">Customize Output File Name</string>
@@ -510,20 +404,7 @@
     <string name="output_prefix_helper">Text added before the file name.</string>
     <string name="output_suffix_hint">Suffix</string>
     <string name="output_suffix_helper">Text added after the file name.</string>
-    <string name="app_information">App Information</string>
-    <string name="append_package_name">Append Package Name</string>
-    <string name="append_version_name">Append Version Name</string>
-    <string name="append_version_code">Append Version Code</string>
-    <string name="device_configuration">Device Configuration</string>
-    <string name="append_abi">Append ABI</string>
-    <string name="append_dpi">Append DPI</string>
-    <string name="append_language">Append Language</string>
-    <string name="signing">Signing</string>
-    <string name="append_signing_status">Append Signing Status</string>
     <string name="append_signing_schemes">Append Signing Schemes</string>
-    <string name="other">Other</string>
-    <string name="append_timestamp">Append Timestamp</string>
-    <string name="append_sdk_versions">Append SDK Versions</string>
     <string name="signing_status">Signing Status</string>
     <string name="timestamp">Timestamp</string>
     <string name="sdk_versions">SDK Versions</string>
@@ -538,15 +419,10 @@
     <string name="preview_signing_schemes">&lt;Signing Schemes&gt;</string>
     <string name="preview_timestamp">&lt;Timestamp&gt;</string>
     <string name="preview_sdk_versions">&lt;SDK Versions&gt;</string>
-    <string name="format_name_info">Keep Original File Name must be enabled if any other option is disabled.</string>
-    <string name="path_info">If Save to Original File Location is enabled, the output path is automatically set to the original file location. Entering a custom path automatically disables this option.</string>
-    <string name="save_to_original_file_location">Save to Original File Path</string>
     <string name="save_to_original_path_preview">Same as original file location</string>
     <string name="custom_directory_path">Custom Directory Path</string>
     <string name="reorder">Reorder</string>
-    <string name="choose_the_setting_manually">Choose the setting manually</string>
     <string name="fallback_option">Fallback Option</string>
-    <string name="choose_how_to_handle_unavailable_splits">Choose how to handle unavailable splits</string>
     <string name="choose_whether_to_use_any_remaining_compatible_splits_as_a_fallback_or_show_the_split_selector_dialog">Choose whether to use any remaining compatible splits as a fallback or show the split selector dialog.</string>
     <string name="use_available_split">Use Available Split</string>
     <string name="show_split_selector">Show Split Selector</string>
@@ -554,7 +430,6 @@
     <string name="missing_abi">Missing ABI</string>
     <string name="missing_dpi">Missing DPI</string>
     <string name="missing_language">Missing Language</string>
-    <string name="missing_split">Missing Split</string>
     <string name="no_matching_abi_was_found_select_a_split_instead">No matching ABI was found, select a split instead.</string>
     <string name="no_matching_dpi_was_found_select_a_split_instead">No matching DPI was found, select a split instead.</string>
     <string name="no_matching_language_was_found_select_a_split_instead">No matching Language was found, select a split instead.</string>
@@ -563,22 +438,16 @@
     <string name="required_fields_to_create_your_keystore">Required fields to create your keystore</string>
     <string name="keystore_hint">e.g. MyApp</string>
     <string name="the_name_of_the_keystore_file">The name of the keystore file.</string>
-    <string name="alias_hint">e.g. release</string>
-    <string name="multiple_aliases_separated_by_commas">Multiple aliases separated by commas.</string>
     <string name="password_hint">12345678</string>
     <string name="the_password_used_to_protect_the_keystore">The password used to protect the keystore.</string>
     <string name="repeat_password">Repeat Password</string>
     <string name="re_enter_the_password_to_confirm_it">Re-enter the password to confirm it.</string>
     <string name="keystore_type">Keystore Type</string>
-    <string name="bks">BKS</string>
     <string name="select_the_keystore_type_of_your_keystore">Select the keystore type of your keystore</string>
     <string name="advanced_options">Advanced Options</string>
     <string name="key_algorithm">Key Algorithm</string>
-    <string name="select_the_key_generation_algorithm">Select the key generation algorithm.</string>
     <string name="key_size">Key Size</string>
-    <string name="select_the_size_of_your_keystore">Select the size of your keystore</string>
     <string name="signature_algorithm">Signature Algorithm</string>
-    <string name="select_the_algorithm_of_your_keystore">Select the algorithm of your keystore</string>
     <string name="certificate_information">Certificate Information</string>
     <string name="subject_details_for_the_certificate">Subject details for the certificate.</string>
     <string name="common_name">Common Name</string>
@@ -588,9 +457,7 @@
     <string name="state_province">State/Province</string>
     <string name="country">Country</string>
     <string name="validity">Validity</string>
-    <string name="set_the_validity_period_of_your_certificate">Set the validity period of your certificate</string>
     <string name="ec_curve_title">EC Curve</string>
-    <string name="ec_curve_subtitle">Select the elliptic curve for the EC key.</string>
     <string-array name="rsa_key_sizes">
         <item>1024</item>
         <item>2048</item>
@@ -602,7 +469,6 @@
         <item>SHA384withRSA</item>
         <item>SHA512withRSA</item>
     </string-array>
-
     <string-array name="ec_signature_algorithms">
         <item>SHA256withECDSA</item>
         <item>SHA384withECDSA</item>
@@ -646,11 +512,8 @@
     <string name="add_entry">Add entry</string>
     <string name="delete_entry">Delete entry</string>
     <string name="key_password">Key Password</string>
-    <string name="key_password_hint">Key password</string>
     <string name="key_password_helper">Leave empty to use the keystore password. Minimum 6 characters.</string>
     <string name="alias_helper">Choose or type a key alias.</string>
-
-    <string name="about_title">About</string>
     <string name="about_version_default">Version 1.0.0 (1)</string>
     <string name="about_description">Mergify combines split APKs into a single APK that is easier to back up, move and install.\n\nApps are often delivered in several parts, such as a base APK plus extra files for your device\'s architecture, screen density and language. Mergify puts those parts together, signs the result and helps you install it, all on your own device.</string>
     <string name="about">About</string>
@@ -666,7 +529,6 @@
     <string name="disclaimer_description">Mergify is a tool for merging split APKs into a single APK for personal use, such as backup, testing, and installing on your own devices.\n\nOnly use it on apps you own or have permission to modify. Do not use it for piracy, redistributing other people\'s apps, or any unlawful activity.\n\nYou are responsible for how you use Mergify. The developer does not endorse misuse and, to the extent permitted by law, is not liable for it. The app is provided as is, without warranty.</string>
     <string name="title_appearance">Appearance</string>
     <string name="title_device_installation">Device &amp; Installation</string>
-    <string name="settings_version_default">Version 3.0.0</string>
     <string name="last_checked_never">Last checked: never</string>
     <string name="whats_new">What\'s new</string>
     <string name="check_updates">Check updates</string>
@@ -690,7 +552,6 @@
     <string name="search_settings">Search settings</string>
     <string name="accent_color">Accent color</string>
     <string name="use_system_color">Use system color</string>
-
     <string-array name="accent_names">
         <item>Default</item>
         <item>Blue</item>
@@ -705,26 +566,15 @@
         <item>Cyan</item>
         <item>Brown</item>
     </string-array>
-
     <string name="tap_copy_info">Tap a value to copy it, or long-press to select and copy specific text.</string>
-    <string name="section_app">APP</string>
-    <string name="section_output">OUTPUT</string>
-    <string name="section_manifest">MANIFEST</string>
     <string name="permissions">Permissions</string>
     <string name="metadata">Metadata</string>
-    <string name="section_security">SECURITY</string>
-    <string name="section_flags">FLAGS</string>
-    <string name="section_installed_info">INSTALLED INFO</string>
     <string name="close">Close</string>
     <string name="copy_all">Copy all</string>
     <string name="at_least_1_option_selected">At least 1 option selected</string>
     <string name="reorder_helper">Check to include, drag to reorder</string>
     <string name="reset_order">Reset order</string>
     <string name="edit_keystore">Edit Keystore</string>
-    <string name="section_general">GENERAL</string>
-    <string name="hint_keystore_name_edit">Keystore name</string>
-    <string name="hint_file_name">File name</string>
-    <string name="hint_keystore_password_edit">Keystore password</string>
     <string name="section_format">FORMAT</string>
     <string name="current">Current</string>
     <string name="convert_to">Convert to</string>
@@ -747,7 +597,6 @@
     <string name="state_st">State (ST)</string>
     <string name="country_c">Country (C)</string>
     <string name="section_issued_by">ISSUED BY (ISSUER)</string>
-    <string name="section_validity">VALIDITY</string>
     <string name="validity_status">Validity Status</string>
     <string name="certificate_version">Certificate Version</string>
     <string name="serial_number">Serial Number</string>
@@ -786,28 +635,15 @@
     <string name="stop">Stop</string>
     <string name="extracting_please_wait">Extracting, please wait...</string>
     <string name="path_field_is_empty">Path field is empty!</string>
-    <string name="path_invalid_toast">Path invalid</string>
     <string name="path_valid_toast">Path valid</string>
     <string name="search_apps_count">Search %1$d %2$s</string>
-    <string name="app_single">app</string>
     <string name="apps_plural">apps</string>
-
-    <string-array name="sort_options">
-        <item>Name (A–Z)</item>
-        <item>Name (Z–A)</item>
-        <item>Size (largest)</item>
-        <item>Size (smallest)</item>
-        <item>Most splits</item>
-        <item>Recently updated</item>
-    </string-array>
-
     <string name="sort_name_asc">Name (A–Z)</string>
     <string name="sort_name_desc">Name (Z–A)</string>
     <string name="sort_size_desc">Size (largest)</string>
     <string name="sort_size_asc">Size (smallest)</string>
     <string name="sort_splits_desc">Most splits</string>
     <string name="sort_updated_desc">Recently updated</string>
-
     <string name="splits_meta_format">%1$d splits · %2$s</string>
     <string name="output_file_not_found">Output file not found</string>
     <string name="failed_with_message">Failed: %1$s</string>
@@ -816,12 +652,9 @@
     <string name="merge_in_progress">Merge is still in progress, please wait a moment.</string>
     <string name="failed_create_output_file">Failed to create output file</string>
     <string name="failed_open_output_stream">Failed to open output stream</string>
-    <string name="failed_delete_existing_output">Failed to delete existing output: %1$s</string>
-    <string name="failed_rename_merged_apk">Failed to rename merged APK to: %1$s</string>
     <string name="success_with_name">Success: %1$s</string>
-    <string name="out_of_memory">Out of memory (file terlalu besar)</string>
+    <string name="out_of_memory">Out of memory (file too large)</string>
     <string name="cant_open_file">Can\'t open file</string>
-    <string name="theme_mode_system_default">System default</string>
     <string name="theme_mode_pure_black">Pure black</string>
     <string name="theme_info_message">Accent color: used for buttons, switches, and highlights.\n\nUse system color: takes the accent color from your wallpaper instead of a preset.\n\nMaterial You: also tints backgrounds and cards with the accent color. When off, they stay neutral.\n\nThese need Android 12 or newer.</string>
     <string name="custom_selected_count">Custom: %1$d selected</string>
@@ -874,9 +707,6 @@
     <string name="cannot_create_directory">Cannot create directory</string>
     <string name="file_already_exists">\"%1$s\" already exists</string>
     <string name="cannot_read_selected_file">Cannot read the selected file</string>
-    <string name="jceks_not_supported">JCEKS keystores are not supported</string>
-    <string name="wrong_keystore_password_or_corrupt">Wrong keystore password, or the JKS file is corrupted</string>
-    <string name="cannot_open_keystore_error">Cannot open keystore: wrong password or unsupported format</string>
     <string name="keystore_password_required">Keystore password required</string>
     <string name="no_private_key_entry_found">No private key entry found in this keystore</string>
     <string name="unlock_at_least_one_key">Unlock at least one key to import</string>
@@ -914,7 +744,6 @@
     <string name="providers_help">Exported providers can be accessed by other apps. Tap to copy, long-press to select.</string>
     <string name="activities_help">Exported activities can be opened by other apps. Tap to copy, long-press to select.</string>
     <string name="services_help">Exported services can be started by other apps. Tap to copy, long-press to select.</string>
-    <string name="metadata_title">Metadata</string>
     <string name="metadata_help">Application metadata from the manifest. Tap to copy, long-press to select.</string>
     <string name="search_permissions">Search permissions</string>
     <string name="search_receivers">Search receivers</string>
@@ -942,8 +771,7 @@
     <string name="download_now">Download now</string>
     <string name="no_browser_found">No browser found</string>
     <string name="please_allow_storage_access">Please allow storage access.</string>
-
-    <string name="splits_count_format">%1$d %2$s</string>
+    <string name="count_format">%1$d %2$s</string>
     <string name="splits_header_format">SPLITS · %1$d</string>
     <string name="label_package">Package</string>
     <string name="label_version">Version</string>

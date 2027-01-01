@@ -67,7 +67,7 @@
 
                         <TextView
                             android:id="@+id/txtVersion"
-                            android:text="@string/settings_version_default"
+                            android:text="@string/about_version_default"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:fontFamily="sans-serif-medium"
@@ -180,7 +180,7 @@
                 android:layout_marginTop="0dp"
                 app:cardBackgroundColor="?attr/colorSurfaceContainer"
                 app:rowIcon="@drawable/ic_setting"
-                app:rowTitle="@string/general_subheader"
+                app:rowTitle="@string/general"
                 app:rowSubtitle="@string/general_subtitle" />
 
             <com.szn.merger.Utils.CustomView.ChevronRowView

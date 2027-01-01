@@ -1,178 +1,784 @@
-<resources>
-    <!--  App  -->
-    <string name="app_header" translatable="false">Mergify</string>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="paste_path">ここにパスを貼り付け</string>
-    <string name="merge_button">結合</string>
-    <string name="extract_from_apps_installed">インストール済みアプリから抽出</string>
+    <string name="merge_button">マージ</string>
+    <string name="extract_from_apps_installed">アプリから抽出</string>
     <string name="select_app">アプリを選択</string>
-    <string name="search_app">アプリを検索...</string>
     <string name="confirm_app">確認</string>
     <string name="cancel_app">キャンセル</string>
-    <string name="logs_hint">ログがここに表示されます...</string>
-    <string name="built_by">szn が 🤍 を込めて作成</string>
-
-    <!--  Theme  -->
-    <string name="theme_system">システム（デフォルト）</string>
+    <string name="built_by">Mit 🤍 erstellt von szn</string>
+    <string name="theme_system">システム (デフォルト)</string>
     <string name="theme_light">ライト</string>
     <string name="theme_dark">ダーク</string>
     <string name="theme_mode">テーマモード</string>
-    <string name="material_you_switch">Material You</string>
-    <string name="pure_black_switch">漆黒 (Pure Black)</string>
-
-    <!--  Settings  -->
     <string name="setting_header">設定</string>
-    <string name="general_subheader">一般</string>
-    <string name="automation_subheader">自動化</string>
-    <string name="signing_subheader">署名</string>
-
-    <!--  Auto Detect  -->
+    <string name="general">一般</string>
     <string name="title_auto_detect">自動検出</string>
-    <string name="desc_auto_detect">デバイスの設定に基づいてアプリを自動的に調整します。</string>
+    <string name="desc_auto_detect">自動検出は、お使いのデバイスに一致するAPK分割を使用します。</string>
     <string name="select_mode">モードを選択</string>
     <string name="mode_disabled">無効</string>
-    <string name="mode_from_device">デバイスから取得</string>
-    <string name="mode_custom">カスタム</string>
-
-    <!--  Detection Rules  -->
-    <string name="header_detection_rules">検出ルール</string>
-    <string name="desc_detection_rules">検出する項目と各設定の適用方法を選択します。</string>
-
-    <!--  Auto Configuration  -->
+    <string name="mode_from_device">デバイスから</string>
     <string name="title_auto_config">自動構成</string>
-    <string name="label_abi">ABI</string>
-    <string name="label_dpi">DPI</string>
-    <string name="label_language">言語</string>
-    <string name="info_auto_config">自動構成は上記のルールを使用して分割 APK を自動的に選択します。結合時に分割 APK を手動で選択する場合は無効にしてください。「デバイスから取得」または「カスタム」に設定されたルールのみが適用されます。</string>
-
-    <!--  Picker  -->
     <string name="select_picker">%1$s を選択</string>
     <string name="search_picker">%1$s を検索</string>
-    <string name="custom_mode">カスタム : %1$s</string>
     <string name="search_language_hint">言語を検索...</string>
-
-    <!--  Auto Install  -->
     <string name="title_auto_install">自動インストール</string>
-    <string name="desc_auto_install">結合プロセス完了後、結合された APK を自動的にインストールします。</string>
-    <string name="header_installation_options">インストールオプション</string>
-    <string name="desc_installation_options">インストール前後の動作を選択します。</string>
+    <string name="desc_auto_install">マージ処理の完了後、マージされたAPKを自動的にインストールします。</string>
     <string name="switch_enable_auto_install">自動インストールを有効化</string>
     <string name="switch_remove_existing_app">既存のアプリを削除</string>
-    <string name="switch_delete_output_apk">出力 APK を削除</string>
-    <string name="info_auto_install">自動インストールには、不明なソースからのアプリをインストールする権限が必要です。「既存のアプリを削除」はインストール前に現在のバージョンをアンインストールします。「出力 APK を削除」はインストールが成功した場合にのみ結合された APK を削除します。</string>
-
-    <!--  Splits  -->
+    <string name="switch_delete_output_apk">出力APKを削除</string>
     <string name="select_splits">分割を選択</string>
-    <string name="select_splits_subtitle">結合する分割を選択してください</string>
+    <string name="select_splits_subtitle">マージする分割を選択</string>
     <string name="selected_count">%1$d/%2$d 選択済み</string>
     <string name="select_all">すべて選択</string>
-
-    <!--  Signing  -->
     <string name="title_signing">署名</string>
-    <string name="desc_signing">結合された APK に署名し、署名オプションを構成します。</string>
-    <string name="signing_switch">結合後に署名</string>
-    <string name="sign_switch">APK ファイルに署名</string>
+    <string name="sign_switch">APKファイルに署名</string>
     <string name="signing_schemes">署名スキーム</string>
-    <string name="signing_desc">署名プロセス中に適用するスキームを選択します。</string>
     <string name="desc_signing_schemes">V1, V2, V3, V4</string>
-
-    <!--  Signature Schemes Dialog  -->
-    <string name="desc_signing_schemes_dialog">生成する署名スキームを選択してください。</string>
+    <string name="desc_signing_schemes_dialog">生成する署名スキームを選択します。</string>
     <string name="scheme_v1_title">V1 (JAR 署名)</string>
     <string name="scheme_v1_desc">Android 1.6 以上と互換性があります。</string>
     <string name="scheme_v2_title">V2 (APK 署名スキーム v2)</string>
     <string name="scheme_v2_desc">Android 7.0 以上で必須です。</string>
     <string name="scheme_v3_title">V3 (APK 署名スキーム v3)</string>
     <string name="scheme_v3_desc">署名証明書のローテーションをサポートします。</string>
+    <string name="scheme_v31_title">APK Signature Scheme v3.1</string>
+    <string name="scheme_v31_desc">Enhanced key rotation supported on Android 13+</string>
     <string name="scheme_v4_title">V4 (APK 署名スキーム v4)</string>
     <string name="scheme_v4_desc">増分インストール用に最適化されています。</string>
-
-    <!--  Keystore  -->
     <string name="title_keystore">キーストア</string>
-    <string name="desc_keystore">新しいキーストアを生成するか、既存のものをインポートします。</string>
-    <string name="info_keystore">選択したキーストアは結合された APK の署名に使用されます。署名検証が無効化された Root 化デバイスを使用している場合を除き、APK はインストール前に署名されている必要があります。</string>
-
-    <!--  Generate Keystore  -->
     <string name="title_generate_keystore">キーストアを生成</string>
-    <string name="desc_generate_keystore">結合された APK に署名するための新しいキーストアを作成します。</string>
+    <string name="desc_generate_keystore">APK署名用の新しいキーストアを作成します。</string>
     <string name="keystore_name">キーストア名</string>
-    <string name="hint_keystore_name">my-release</string>
     <string name="alias">エイリアス</string>
-    <string name="hint_alias">release</string>
-    <string name="password">パスワード</string>
-    <string name="hint_password">パスワードを作成</string>
-    <string name="confirm_password">パスワードを再入力</string>
-    <string name="hint_confirm_password">パスワードを確認</string>
     <string name="btn_generate">生成</string>
-
-    <!--  Import Keystore  -->
     <string name="title_import_keystore">キーストアをインポート</string>
-    <string name="desc_import_keystore">結合された APK に署名するための既存のキーストアを選択します。</string>
+    <string name="desc_import_keystore">署名に使用する既存のキーストアを選択します。</string>
     <string name="select_keystore_file">キーストアファイルを選択</string>
-    <string name="select_keystore_file_desc">.jks および .p12 ファイルをサポート</string>
-    <string name="keystore_password">キーストアのパスワード</string>
+    <string name="keystore_password">キーストアパスワード</string>
     <string name="hint_keystore_password">パスワードを入力</string>
     <string name="btn_import">インポート</string>
-
-    <!--  Processing  -->
     <string name="processing">処理</string>
-    <string name="desc_processing">結合前の処理オプションを構成します。</string>
-    <string name="title_output_directory">出力ディレクトリ</string>
-    <string name="desc_output_directory">結合されたファイルを保存するディレクトリを選択します</string>
+    <string name="desc_output_directory">マージされたファイルを保存するディレクトリを選択</string>
     <string name="output_directory">出力ディレクトリ</string>
     <string name="output_directory_default">storage/emulated/0/Download</string>
-    <string name="info_processing">これらのオプションは、結合された APK の生成および処理方法を制御します。</string>
-
-    <!--  Output Name  -->
-    <string name="output_name_format_title">ファイル名形式</string>
-    <string name="output_name_format_subtitle">接頭辞（Prefix）と接尾辞（Suffix）を使用して結合された APK 名をカスタマイズします。</string>
-    <string name="output_prefix_hint">接頭辞</string>
-    <string name="output_prefix_helper">アプリ名の前に追加されるテキスト</string>
-    <string name="output_app_name_hint">アプリ名</string>
-    <string name="output_suffix_hint">接尾辞</string>
-    <string name="output_suffix_helper">アプリ名の後に追加されるテキスト</string>
-    <string name="output_preview_label">プレビュー</string>
-    <string name="output_preview_default">MyApplication.apk</string>
-    <string name="file_name_prefix_suffix">ファイル名の接頭辞 &amp; 接尾辞</string>
-    <string name="file_name_prefix_suffix_default">デフォルト</string>
-    <string name="append_timestamps">タイムスタンプを追加</string>
-    <string name="append_version_name">バージョン名を追加</string>
-
-    <!--  Compression  -->
     <string name="compression_level">圧縮レベル</string>
-    <string name="compression_level_desc">出力ファイルの圧縮レベルを選択します。</string>
     <string name="compression_level_default">デフォルトレベル</string>
-
-    <!--  Logs  -->
-    <string name="log_type">ログレベル</string>
-    <string name="default_value">デフォルト</string>
-    <string name="log_type_default">デフォルト</string>
-    <string name="log_type_simple">シンプル</string>
-
-    <!--  General UI Controls  -->
-    <string name="done">完了</string>
     <string name="btn_save">保存</string>
-    <string name="features">機能</string>
     <string name="selected">選択済み</string>
     <string name="splits">分割</string>
-    <string name="release_key">Release Key</string>
+    <string name="release_key">リリースキー</string>
     <string name="release_jks">release.jks</string>
     <string name="size_default">100 MB</string>
-    <string name="version_default">1.0.0</string>
     <string name="bullet">•</string>
     <string name="select_language">言語を選択</string>
     <string name="language">言語</string>
-    <string name="language_default">システム</string>
-
-    <!--  Arrays  -->
-    <string-array name="compression_levels">
-        <item>レベル 1</item>
-        <item>レベル 2</item>
-        <item>レベル 3</item>
-        <item>レベル 4</item>
-        <item>レベル 5</item>
-        <item>レベル 6</item>
-        <item>レベル 7</item>
-        <item>レベル 8</item>
-        <item>レベル 9</item>
+    <string name="mergify">Mergify</string>
+    <string name="path_invalid">パスは無効です</string>
+    <string name="splits_found">%1$d 分割が見つかりました</string>
+    <string name="or">または</string>
+    <string name="clear_logs">ログを消去</string>
+    <string name="logs_will_appear_here">ログがここに表示されます</string>
+    <string name="loading_percent">0%</string>
+    <string name="loading_time">0s</string>
+    <string name="browse">参照</string>
+    <string name="share">共有</string>
+    <string name="details">詳細</string>
+    <string name="copy_log">ログ</string>
+    <string name="merge_details">マージの詳細</string>
+    <string-array name="abi_list">
+        <item>armeabi</item>
+        <item>armeabi-v7a</item>
+        <item>arm64-v8a</item>
+        <item>x86</item>
+        <item>x86_64</item>
+        <item>mips</item>
+        <item>mips64</item>
     </string-array>
+    <string-array name="dpi_list">
+        <item>ldpi</item>
+        <item>mdpi</item>
+        <item>tvdpi</item>
+        <item>hdpi</item>
+        <item>xhdpi</item>
+        <item>xxhdpi</item>
+        <item>xxxhdpi</item>
+        <item>nodpi</item>
+        <item>anydpi</item>
+    </string-array>
+    <string-array name="language_list">
+        <item>Abkhazian (ab)</item>
+        <item>Afar (aa)</item>
+        <item>Afrikaans (af)</item>
+        <item>Akan (ak)</item>
+        <item>Albanian (sq)</item>
+        <item>Amharic (am)</item>
+        <item>Arabic (ar)</item>
+        <item>Aragonese (an)</item>
+        <item>Armenian (hy)</item>
+        <item>Assamese (as)</item>
+        <item>Avaric (av)</item>
+        <item>Avestan (ae)</item>
+        <item>Aymara (ay)</item>
+        <item>Azerbaijani (az)</item>
+        <item>Bambara (bm)</item>
+        <item>Bashkir (ba)</item>
+        <item>Basque (eu)</item>
+        <item>Belarusian (be)</item>
+        <item>Bengali (bn)</item>
+        <item>Bihari languages (bh)</item>
+        <item>Bislama (bi)</item>
+        <item>Bosnian (bs)</item>
+        <item>Breton (br)</item>
+        <item>Bulgarian (bg)</item>
+        <item>Burmese (my)</item>
+        <item>Catalan (ca)</item>
+        <item>Chamorro (ch)</item>
+        <item>Chechen (ce)</item>
+        <item>Chinese (zh)</item>
+        <item>Church Slavic (cu)</item>
+        <item>Chuvash (cv)</item>
+        <item>Cornish (kw)</item>
+        <item>Corsican (co)</item>
+        <item>Cree (cr)</item>
+        <item>Croatian (hr)</item>
+        <item>Czech (cs)</item>
+        <item>Danish (da)</item>
+        <item>Divehi (dv)</item>
+        <item>Dutch (nl)</item>
+        <item>Dzongkha (dz)</item>
+        <item>English (en)</item>
+        <item>Esperanto (eo)</item>
+        <item>Estonian (et)</item>
+        <item>Ewe (ee)</item>
+        <item>Faroese (fo)</item>
+        <item>Fijian (fj)</item>
+        <item>Finnish (fi)</item>
+        <item>French (fr)</item>
+        <item>Fulah (ff)</item>
+        <item>Galician (gl)</item>
+        <item>Georgian (ka)</item>
+        <item>German (de)</item>
+        <item>Greek (el)</item>
+        <item>Guarani (gn)</item>
+        <item>Gujarati (gu)</item>
+        <item>Haitian (ht)</item>
+        <item>Hausa (ha)</item>
+        <item>Hebrew (he)</item>
+        <item>Herero (hz)</item>
+        <item>Hindi (hi)</item>
+        <item>Hiri Motu (ho)</item>
+        <item>Hungarian (hu)</item>
+        <item>Interlingua (ia)</item>
+        <item>Indonesian (id)</item>
+        <item>Interlingue (ie)</item>
+        <item>Irish (ga)</item>
+        <item>Igbo (ig)</item>
+        <item>Inupiaq (ik)</item>
+        <item>Ido (io)</item>
+        <item>Icelandic (is)</item>
+        <item>Italian (it)</item>
+        <item>Inuktitut (iu)</item>
+        <item>Japanese (ja)</item>
+        <item>Javanese (jv)</item>
+        <item>Kalaallisut (kl)</item>
+        <item>Kannada (kn)</item>
+        <item>Kanuri (kr)</item>
+        <item>Kashmiri (ks)</item>
+        <item>Kazakh (kk)</item>
+        <item>Central Khmer (km)</item>
+        <item>Kikuyu (ki)</item>
+        <item>Kinyarwanda (rw)</item>
+        <item>Kirghiz (ky)</item>
+        <item>Komi (kv)</item>
+        <item>Kongo (kg)</item>
+        <item>Korean (ko)</item>
+        <item>Kuanyama (kj)</item>
+        <item>Kurdish (ku)</item>
+        <item>Lao (lo)</item>
+        <item>Latin (la)</item>
+        <item>Latvian (lv)</item>
+        <item>Limburgan (li)</item>
+        <item>Lingala (ln)</item>
+        <item>Lithuanian (lt)</item>
+        <item>Luxembourgish (lb)</item>
+        <item>Luba-Katanga (lu)</item>
+        <item>Macedonian (mk)</item>
+        <item>Malagasy (mg)</item>
+        <item>Malay (ms)</item>
+        <item>Malayalam (ml)</item>
+        <item>Maltese (mt)</item>
+        <item>Manx (gv)</item>
+        <item>Maori (mi)</item>
+        <item>Marathi (mr)</item>
+        <item>Marshallese (mh)</item>
+        <item>Mongolian (mn)</item>
+        <item>Nauru (na)</item>
+        <item>Navajo (nv)</item>
+        <item>Ndonga (ng)</item>
+        <item>Nepali (ne)</item>
+        <item>North Ndebele (nd)</item>
+        <item>Norwegian Bokmål (nb)</item>
+        <item>Norwegian Nynorsk (nn)</item>
+        <item>Norwegian (no)</item>
+        <item>Occitan (oc)</item>
+        <item>Ojibwa (oj)</item>
+        <item>Oromo (om)</item>
+        <item>Oriya (or)</item>
+        <item>Ossetian (os)</item>
+        <item>Panjabi (pa)</item>
+        <item>Pali (pi)</item>
+        <item>Persian (fa)</item>
+        <item>Polish (pl)</item>
+        <item>Portuguese (pt)</item>
+        <item>Pushto (ps)</item>
+        <item>Quechua (qu)</item>
+        <item>Romansh (rm)</item>
+        <item>Romanian (ro)</item>
+        <item>Rundi (rn)</item>
+        <item>Russian (ru)</item>
+        <item>Sango (sg)</item>
+        <item>Sanskrit (sa)</item>
+        <item>Sinhala (si)</item>
+        <item>Slovak (sk)</item>
+        <item>Slovenian (sl)</item>
+        <item>Samoan (sm)</item>
+        <item>Shona (sn)</item>
+        <item>Somali (so)</item>
+        <item>Southern Sotho (st)</item>
+        <item>Spanish (es)</item>
+        <item>Serbian (sr)</item>
+        <item>Swati (ss)</item>
+        <item>Sundanese (su)</item>
+        <item>Swedish (sv)</item>
+        <item>Tahitian (ty)</item>
+        <item>Tamil (ta)</item>
+        <item>Tatar (tt)</item>
+        <item>Telugu (te)</item>
+        <item>Tajik (tg)</item>
+        <item>Tagalog (tl)</item>
+        <item>Thai (th)</item>
+        <item>Tibetan (bo)</item>
+        <item>Tigrinya (ti)</item>
+        <item>Tonga (to)</item>
+        <item>Tsonga (ts)</item>
+        <item>Turkish (tr)</item>
+        <item>Turkmen (tk)</item>
+        <item>Twi (tw)</item>
+        <item>Uighur (ug)</item>
+        <item>Ukrainian (uk)</item>
+        <item>Urdu (ur)</item>
+        <item>Uzbek (uz)</item>
+        <item>Venda (ve)</item>
+        <item>Vietnamese (vi)</item>
+        <item>Volapük (vo)</item>
+        <item>Walloon (wa)</item>
+        <item>Welsh (cy)</item>
+        <item>Western Frisian (fy)</item>
+        <item>Wolof (wo)</item>
+        <item>Xhosa (xh)</item>
+        <item>Yiddish (yi)</item>
+        <item>Yoruba (yo)</item>
+        <item>Zhuang (za)</item>
+        <item>Zulu (zu)</item>
+    </string-array>
+    <string-array name="languages">
+        <item>システム</item>
+        <item>English</item>
+        <item>العربية</item>
+        <item>Deutsch</item>
+        <item>Español</item>
+        <item>Français</item>
+        <item>हिन्दी</item>
+        <item>Indonesia</item>
+        <item>Italiano</item>
+        <item>日本語</item>
+        <item>한국어</item>
+        <item>Bahasa Melayu</item>
+        <item>Português</item>
+        <item>Русский</item>
+        <item>Türkçe</item>
+        <item>Tiếng Việt</item>
+        <item>中文</item>
+    </string-array>
+    <string-array name="language_codes">
+        <item>system</item>
+        <item>en</item>
+        <item>ar</item>
+        <item>de</item>
+        <item>es</item>
+        <item>fr</item>
+        <item>hi</item>
+        <item>id</item>
+        <item>it</item>
+        <item>ja</item>
+        <item>ko</item>
+        <item>ms</item>
+        <item>pt</item>
+        <item>ru</item>
+        <item>tr</item>
+        <item>vi</item>
+        <item>zh</item>
+    </string-array>
+    <string name="yes">はい</string>
+    <string name="no">いいえ</string>
+    <string name="unknown">不明</string>
+    <string name="not_signed">未署名</string>
+    <string name="not_installed">未インストール</string>
+    <string name="none">なし</string>
+    <string name="not_available">利用不可</string>
+    <string name="signature_scheme_v1">V1</string>
+    <string name="signature_scheme_v2">V2</string>
+    <string name="signature_scheme_v3">V3</string>
+    <string name="signature_scheme_v31">V3.1</string>
+    <string name="signature_scheme_v4">V4</string>
+    <string name="app">アプリ</string>
+    <string name="output">出力</string>
+    <string name="manifest">マニフェスト</string>
+    <string name="security">セキュリティ</string>
+    <string name="flags">フラグ</string>
+    <string name="installed_info">インストール情報</string>
+    <string name="app_name">アプリ名</string>
+    <string name="package_name">パッケージ名</string>
+    <string name="version_name">バージョン名</string>
+    <string name="version_code">バージョンコード</string>
+    <string name="min_sdk">Min SDK</string>
+    <string name="target_sdk">Target SDK</string>
+    <string name="file_name">ファイル名</string>
+    <string name="file_path">ファイルパス</string>
+    <string name="file_size">ファイルサイズ</string>
+    <string name="abi">ABI</string>
+    <string name="dpi">DPI</string>
+    <string name="splits_count">分割数</string>
+    <string name="dex_count">Dex数</string>
+    <string name="resources_merged">統合リソース</string>
+    <string name="permission">権限</string>
+    <string name="receivers">レシーバー</string>
+    <string name="providers">プロバイダー</string>
+    <string name="activities">アクティビティ</string>
+    <string name="services">サービス</string>
+    <string name="signed">署名済み</string>
+    <string name="signed_source_stamp">署名済みソーススタンプ</string>
+    <string name="signer">署名者</string>
+    <string name="sha256">SHA-256</string>
+    <string name="sha1">SHA-1</string>
+    <string name="md5">MD5</string>
+    <string name="subject">サブジェクト</string>
+    <string name="issuer">発行者</string>
+    <string name="valid_from">有効期間開始</string>
+    <string name="valid_until">有効期間終了</string>
+    <string name="system_app">システムアプリ</string>
+    <string name="updated_system_app">更新されたシステムアプリ</string>
+    <string name="debuggable">デバッグ可能</string>
+    <string name="allow_backups">バックアップを許可</string>
+    <string name="extract_native_libs">ネイティブライブラリを抽出</string>
+    <string name="supports_rtl">RTLをサポート</string>
+    <string name="has_code">コードあり</string>
+    <string name="large_heap">ラージヒープ</string>
+    <string name="main_activity">メインアクティビティ</string>
+    <string name="data_path">データパス</string>
+    <string name="dir_path">ディレクトリパス</string>
+    <string name="apk_path">APKパス</string>
+    <string name="uid">UID</string>
+    <string name="installed_time">インストール日時</string>
+    <string name="last_updated">最終更新日時</string>
+    <string name="package_installer">パッケージインストーラー</string>
+    <string name="share_apk">APKを共有</string>
+    <string name="browse_with">次で開く</string>
+    <string name="selected_file">選択したファイル: %1$s</string>
+    <string name="failed_to_extract">抽出に失敗しました: %1$s</string>
+    <string name="failed_to_process_file">ファイルの処理に失敗しました: %1$s</string>
+    <string name="android">ANDROID</string>
+    <string name="info_package_default">Package: com.example.app</string>
+    <string name="info_version_default">Version: 1.0</string>
+    <string name="info_version_code_default">Version Code: 1</string>
+    <string name="info_min_sdk_default">Min SDK: 26</string>
+    <string name="info_target_sdk_default">Target SDK: 35</string>
+    <string name="unknown_extraction_error">不明な抽出エラー</string>
+    <string name="apk_file_not_found">APKファイルが見つかりません: %1$s</string>
+    <string name="output_name_format_title">出力名フォーマット</string>
+    <string name="keep_file_original_name">元のファイル名を維持</string>
+    <string name="format_name_title">フォーマット名</string>
+    <string name="format_name_subtitle">出力ファイル名をカスタマイズ</string>
+    <string name="prefix_suffix">プレフィックス &amp; サフィックス</string>
+    <string name="output_prefix_hint">プレフィックス</string>
+    <string name="output_prefix_helper">ファイル名の前に追加されるテキスト。</string>
+    <string name="output_suffix_hint">サフィックス</string>
+    <string name="output_suffix_helper">ファイル名の後に追加されるテキスト。</string>
+    <string name="append_signing_schemes">署名スキームを追加</string>
+    <string name="signing_status">署名ステータス</string>
+    <string name="timestamp">タイムスタンプ</string>
+    <string name="sdk_versions">SDKバージョン</string>
+    <string name="preview_format">プレビュー</string>
+    <string name="preview_package_name">&lt;Package Name&gt;</string>
+    <string name="preview_version_name">&lt;Version Name&gt;</string>
+    <string name="preview_version_code">&lt;Version Code&gt;</string>
+    <string name="preview_abi">&lt;ABI&gt;</string>
+    <string name="preview_dpi">&lt;DPI&gt;</string>
+    <string name="preview_language">&lt;Language&gt;</string>
+    <string name="preview_signing_status">&lt;Signing Status&gt;</string>
+    <string name="preview_signing_schemes">&lt;Signing Schemes&gt;</string>
+    <string name="preview_timestamp">&lt;Timestamp&gt;</string>
+    <string name="preview_sdk_versions">&lt;SDK Versions&gt;</string>
+    <string name="save_to_original_path_preview">元のファイルの場所と同じ</string>
+    <string name="custom_directory_path">カスタムディレクトリパス</string>
+    <string name="reorder">順序変更</string>
+    <string name="fallback_option">フォールバックオプション</string>
+    <string name="choose_whether_to_use_any_remaining_compatible_splits_as_a_fallback_or_show_the_split_selector_dialog">残りの互換性のある分割をフォールバックとして使用するか、ダイアログを表示するかを選択します。</string>
+    <string name="use_available_split">利用可能な分割を使用</string>
+    <string name="show_split_selector">分割セレクターを表示</string>
+    <string name="deselect_all">すべての選択を解除</string>
+    <string name="missing_abi">Missing ABI</string>
+    <string name="missing_dpi">Missing DPI</string>
+    <string name="missing_language">Missing Language</string>
+    <string name="no_matching_abi_was_found_select_a_split_instead">一致するABIが見つかりません。代わりに分割を選択してください。</string>
+    <string name="no_matching_dpi_was_found_select_a_split_instead">一致するDPIが見つかりません。代わりに分割を選択してください。</string>
+    <string name="no_matching_language_was_found_select_a_split_instead">一致する言語が見つかりません。代わりに分割を選択してください。</string>
+    <string name="select_at_least_one_file">少なくとも1つのファイルを選択してください</string>
+    <string name="basic_information">基本情報</string>
+    <string name="required_fields_to_create_your_keystore">キーストア作成に必要なフィールド</string>
+    <string name="keystore_hint">例: MyApp</string>
+    <string name="the_name_of_the_keystore_file">キーストアファイルの名前。</string>
+    <string name="password_hint">12345678</string>
+    <string name="the_password_used_to_protect_the_keystore">キーストアを保護するためのパスワード。</string>
+    <string name="repeat_password">パスワードを再入力</string>
+    <string name="re_enter_the_password_to_confirm_it">確認のためにパスワードを再入力してください。</string>
+    <string name="keystore_type">キーストアタイプ</string>
+    <string name="select_the_keystore_type_of_your_keystore">キーストアのタイプを選択</string>
+    <string name="advanced_options">詳細オプション</string>
+    <string name="key_algorithm">キーアルゴリズム</string>
+    <string name="key_size">キーサイズ</string>
+    <string name="signature_algorithm">署名アルゴリズム</string>
+    <string name="certificate_information">証明書情報</string>
+    <string name="subject_details_for_the_certificate">証明書のサブジェクト詳細。</string>
+    <string name="common_name">一般名 (CN)</string>
+    <string name="organization">組織 (O)</string>
+    <string name="organizational_unit">組織単位 (OU)</string>
+    <string name="locality">市区町村 (L)</string>
+    <string name="state_province">都道府県/州 (ST)</string>
+    <string name="country">国 (C)</string>
+    <string name="validity">有効期間</string>
+    <string name="ec_curve_title">EC曲線</string>
+    <string-array name="rsa_key_sizes">
+        <item>1024</item>
+        <item>2048</item>
+        <item>3072</item>
+        <item>4096</item>
+    </string-array>
+    <string-array name="rsa_signature_algorithms">
+        <item>SHA256withRSA</item>
+        <item>SHA384withRSA</item>
+        <item>SHA512withRSA</item>
+    </string-array>
+    <string-array name="ec_signature_algorithms">
+        <item>SHA256withECDSA</item>
+        <item>SHA384withECDSA</item>
+        <item>SHA512withECDSA</item>
+    </string-array>
+    <string-array name="ec_key_sizes">
+        <item>secp256r1</item>
+        <item>secp384r1</item>
+        <item>secp521r1</item>
+    </string-array>
+    <string-array name="keystore_types">
+        <item>JKS</item>
+        <item>PKCS12</item>
+        <item>JCEKS</item>
+        <item>BKS</item>
+        <item>BKS-V1</item>
+        <item>UBER</item>
+        <item>BCFKS</item>
+    </string-array>
+    <string-array name="validity_options">
+        <item>1ヶ月</item>
+        <item>3ヶ月</item>
+        <item>6ヶ月</item>
+        <item>1年</item>
+        <item>2年</item>
+        <item>3年</item>
+        <item>5年</item>
+        <item>10年</item>
+        <item>15年</item>
+        <item>20年</item>
+        <item>30年</item>
+        <item>50年</item>
+    </string-array>
+    <string name="keystore_password_helper">キーストアを開くためのパスワード。</string>
+    <string name="keystore_edit">編集</string>
+    <string name="keystore_info">情報</string>
+    <string name="keystore_export">エクスポート</string>
+    <string name="keystore_delete">削除</string>
+    <string name="entries">エントリ</string>
+    <string name="entries_subtitle">このキーストア内のキーを管理します。</string>
+    <string name="add_entry">エントリを追加</string>
+    <string name="delete_entry">エントリを削除</string>
+    <string name="key_password">キーパスワード</string>
+    <string name="key_password_helper">キーストアパスワードを使用する場合は空欄にします。6文字以上。</string>
+    <string name="alias_helper">キーエイリアスを選択または入力します。</string>
+    <string name="about_version_default">Version 1.0.0 (1)</string>
+    <string name="about_description">Mergifyは、分割されたAPKを、バックアップ、移動、インストールが簡単な単一のAPKに統合します。
+
+アプリはベースAPKやデバイスに合わせた追加ファイルなど複数に分かれて配信されることがあります。Mergifyはそれらを統合し、署名してインストールをサポートします。</string>
+    <string name="about">アプリについて</string>
+    <string name="developer_name">szn1205</string>
+    <string name="developer_subtitle">Mergifyの制作者</string>
+    <string name="source_code">ソースコード</string>
+    <string name="view_repository">リポジトリを表示</string>
+    <string name="donate">寄付</string>
+    <string name="donate_subtitle">SociaBuzzを通じてMergifyを支援</string>
+    <string name="license">ライセンス</string>
+    <string name="license_subtitle">Apache License 2.0</string>
+    <string name="disclaimer">免責事項</string>
+    <string name="disclaimer_description">Mergifyは個人使用目的で分割APKを統合するためのツールです。自身が所有または変更権限を持つアプリに対してのみ使用してください。</string>
+    <string name="title_appearance">外観</string>
+    <string name="title_device_installation">デバイス &amp; インストール</string>
+    <string name="last_checked_never">最終確認: 未確認</string>
+    <string name="whats_new">新機能</string>
+    <string name="check_updates">更新を確認</string>
+    <string name="checking">確認中...</string>
+    <string name="about_mergify">Mergifyについて</string>
+    <string name="credits_and_more">クレジットなど</string>
+    <string name="preferences">設定</string>
+    <string name="general_subtitle">言語、動作など</string>
+    <string name="appearance_subtitle">テーマ、カラー、UI</string>
+    <string name="merging">マージ</string>
+    <string name="device_installation_subtitle">自動検出、インストール設定</string>
+    <string name="apk_signing">APK署名</string>
+    <string name="apk_signing_subtitle">キーストアと署名オプション</string>
+    <string name="processing_subtitle">圧縮、抽出など</string>
+    <string name="files_and_storage">ファイル &amp; ストレージ</string>
+    <string name="files_and_storage_subtitle">出力ディレクトリ、一時ファイル</string>
+    <string name="history">履歴</string>
+    <string name="history_subtitle">履歴とログの管理</string>
+    <string name="back">戻る</string>
+    <string name="report_a_bug">バグを報告</string>
+    <string name="search_settings">設定を検索</string>
+    <string name="accent_color">アクセントカラー</string>
+    <string name="use_system_color">システムカラーを使用</string>
+    <string-array name="accent_names">
+        <item>デフォルト</item>
+        <item>ブルー</item>
+        <item>ティール</item>
+        <item>グリーン</item>
+        <item>イエロー</item>
+        <item>オレンジ</item>
+        <item>レッド</item>
+        <item>ピンク</item>
+        <item>パープル</item>
+        <item>インディゴ</item>
+        <item>シアン</item>
+        <item>ブラウン</item>
+    </string-array>
+    <string name="tap_copy_info">タップして値をコピー、長押しでテキストを選択。</string>
+    <string name="permissions">権限</string>
+    <string name="metadata">メタデータ</string>
+    <string name="close">閉じる</string>
+    <string name="copy_all">すべてコピー</string>
+    <string name="at_least_1_option_selected">少なくとも1つのオプションが選択されています</string>
+    <string name="reorder_helper">チェックして含める、ドラッグして並べ替え</string>
+    <string name="reset_order">順序をリセット</string>
+    <string name="edit_keystore">キーストアを編集</string>
+    <string name="section_format">フォーマット</string>
+    <string name="current">現在</string>
+    <string name="convert_to">変換先</string>
+    <string name="keep">保持</string>
+    <string name="convert_format_info">ファイルを変換するフォーマットを選択します。</string>
+    <string name="keystore_edit_info">エイリアスまたはパスワードを変更するとキーストアファイルが書き換えられます。</string>
+    <string name="tap_to_change">タップして変更</string>
+    <string name="import_entries_info">すべてのエントリがインポートされます。</string>
+    <string name="type">タイプ</string>
+    <string name="next_expiry">次回有効期限</string>
+    <string name="date_added">追加日</string>
+    <string name="last_modified">最終更新日</string>
+    <string name="section_entry">エントリ</string>
+    <string name="section_key">キー</string>
+    <string name="section_issued_to">発行先 (サブジェクト)</string>
+    <string name="common_name_cn">一般名 (CN)</string>
+    <string name="organization_o">組織 (O)</string>
+    <string name="org_unit_ou">組織単位 (OU)</string>
+    <string name="locality_l">市区町村 (L)</string>
+    <string name="state_st">都道府県 (ST)</string>
+    <string name="country_c">国 (C)</string>
+    <string name="section_issued_by">発行者 (イシューア)</string>
+    <string name="validity_status">有効性ステータス</string>
+    <string name="certificate_version">証明書バージョン</string>
+    <string name="serial_number">シリアル番号</string>
+    <string name="section_fingerprints">フィンガープリント</string>
+    <string name="sha1_fingerprint">SHA-1 Fingerprint</string>
+    <string name="sha256_fingerprint">SHA-256 Fingerprint</string>
+    <string name="section_additional">追加情報</string>
+    <string name="private_key_availability">秘密鍵の利用可能性</string>
+    <string name="public_key">公開鍵</string>
+    <string name="certificate_signature">証明書の署名</string>
+    <string name="subject_alternative_names">サブジェクト代替名 (SAN)</string>
+    <string name="copy">コピー</string>
+    <string name="clear">クリア</string>
+    <string name="sort">並べ替え</string>
+    <string name="delete_keystore_title">キーストアを削除しますか？</string>
+    <string name="delete_keystore_message">この操作は取り消せません。</string>
+    <string name="browse_directory">ディレクトリを参照</string>
+    <string name="leave_empty_original_path">空欄にすると自動的に元のパスが使用されます。</string>
+    <string name="custom_validity">カスタム有効期間</string>
+    <string name="set_validity_start_expiry">証明書の開始日と終了日を設定します。</string>
+    <string name="start">開始</string>
+    <string name="date">日付</string>
+    <string name="select_date">日付を選択</string>
+    <string name="time">時刻</string>
+    <string name="select_time">時刻を選択</string>
+    <string name="expiry">期限切れ</string>
+    <string name="selected_alias_used_for_signing">選択されたエイリアスが署名に使用されます</string>
+    <string name="drag_to_reorder">ドラッグして並べ替え</string>
+    <string name="locked">ロック中</string>
+    <string name="leave_empty_use_keystore_password">空欄にするとキーストアパスワードを使用します</string>
+    <string name="section_install">インストール</string>
+    <string name="more_options">その他のオプション</string>
+    <string name="theme">テーマ</string>
+    <string name="system_default">システムデフォルト</string>
+    <string name="options">オプション</string>
+    <string name="stop">停止</string>
+    <string name="extracting_please_wait">抽出中、お待ちください...</string>
+    <string name="path_field_is_empty">パスフィールドが空です！</string>
+    <string name="path_valid_toast">パスは有効です</string>
+    <string name="search_apps_count">%1$d 個の %2$s を検索</string>
+    <string name="apps_plural">アプリ</string>
+    <string name="sort_name_asc">Name (A–Z)</string>
+    <string name="sort_name_desc">Name (Z–A)</string>
+    <string name="sort_size_desc">Size (largest)</string>
+    <string name="sort_size_asc">Size (smallest)</string>
+    <string name="sort_splits_desc">Most splits</string>
+    <string name="sort_updated_desc">Recently updated</string>
+    <string name="splits_meta_format">%1$d 分割 · %2$s</string>
+    <string name="output_file_not_found">出力ファイルが見つかりません</string>
+    <string name="failed_with_message">失敗: %1$s</string>
+    <string name="no_logs_to_copy">コピーするログがありません</string>
+    <string name="logs_copied">ログをコピーしました</string>
+    <string name="merge_in_progress">マージ処理中です。しばらくお待ちください。</string>
+    <string name="failed_create_output_file">出力ファイルの作成に失敗しました</string>
+    <string name="failed_open_output_stream">出力ストリームのオープンに失敗しました</string>
+    <string name="success_with_name">成功: %1$s</string>
+    <string name="out_of_memory">メモリ不足 (ファイルが大きすぎます)</string>
+    <string name="cant_open_file">ファイルを開けません</string>
+    <string name="theme_mode_pure_black">ピュアブラック</string>
+    <string name="theme_info_message">アクセントカラー: ボタンやスイッチに使用されます。</string>
+    <string name="custom_selected_count">カスタム: %1$d 選択済み</string>
+    <string name="output_info_message">出力ディレクトリ: マージされたAPKが保存される場所。</string>
+    <string name="options_info_message">ネイティブライブラリを抽出: インストール時に展開されます。</string>
+    <string name="path_error_access_revoked">アクセス権が取り消されました。再選択してください</string>
+    <string name="path_error_folder_not_found">フォルダが見つかりません</string>
+    <string name="path_error_not_a_folder">フォルダではありません</string>
+    <string name="path_error_no_write_access">書き込み権限がありません</string>
+    <string name="path_error_must_start_with_slash">パスは / で始まる必要があります</string>
+    <string name="at_least_1_option_must_be_selected">少なくとも1つのオプションを選択する必要があります</string>
+    <string name="signing_failed_with_message">署名失敗: %1$s</string>
+    <string name="private_key_not_found_debug">debug.keystore 内に PrivateKey または証明書が見つかりません！</string>
+    <string name="signing_info_message">署名はマージされたAPKにあなたの署名を適用します。</string>
+    <string name="keystore_info_message">キーストアは署名キーをパスワードで保護して保持します。</string>
+    <string name="required">必須</string>
+    <string name="contains_invalid_characters">無効な文字が含まれています</string>
+    <string name="at_least_6_characters">6文字以上</string>
+    <string name="password_doesnt_match">パスワードが一致しません</string>
+    <string name="keystore_created">キーストアが作成されました: %1$s</string>
+    <string name="alias_already_used">エイリアスは既に使用されています</string>
+    <string name="use_2_letters_country">2文字の国コードを使用 (例: JP, US)</string>
+    <string name="country_must_be_2_letters">"%1$s": 国コードは2文字である必要があります</string>
+    <string name="invalid_validity_period">"%1$s": 有効期間が無効です</string>
+    <string name="select_keystore_first">最初にキーストアを選択してください</string>
+    <string name="password_required">パスワードが必要です</string>
+    <string name="imported_type">インポート済み (%1$s)</string>
+    <string name="import_failed">インポート失敗</string>
+    <string name="entries_count">%1$d 個のエントリ</string>
+    <string name="ready">準備完了</string>
+    <string name="wrong_key_password">キーパスワードが正しくありません</string>
+    <string name="cannot_delete_old_temp_file">古い一時ファイルを削除できません: %1$s</string>
+    <string name="cannot_replace_apk">%1$s を置換できません</string>
+    <string name="cannot_move_signed_apk">署名済みAPKを移動できません: %1$s</string>
+    <string name="input_output_must_be_different">入力と出力のAPKファイルは異なる必要があります</string>
+    <string name="no_signing_scheme_enabled">有効な署名スキームがありません。</string>
+    <string name="v4_needs_v2_or_v3">V4を使用するにはV2またはV3も有効にする必要があります。</string>
+    <string name="max_entries_reached">最大 %1$d エントリ</string>
+    <string name="entry_removed_press_save">エントリを削除しました。保存を押して適用してください</string>
+    <string name="custom">カスタム</string>
+    <string name="select_start_date">開始日を選択</string>
+    <string name="select_start_time">開始時刻を選択</string>
+    <string name="select_expiry_date">終了日を選択</string>
+    <string name="select_expiry_time">終了時刻を選択</string>
+    <string name="expiry_must_be_after_start">終了日は開始日より後である必要があります</string>
+    <string name="until_date">%1$s まで</string>
+    <string name="at_least_one_entry_required">少なくとも1つのエントリが必要です</string>
+    <string name="alias_required">エイリアスが必要です</string>
+    <string name="duplicate_alias">重複したエイリアス: %1$s</string>
+    <string name="cannot_create_directory">ディレクトリを作成できません</string>
+    <string name="file_already_exists">"%1$s" は既に存在します</string>
+    <string name="cannot_read_selected_file">選択したファイルを読み込めません</string>
+    <string name="keystore_password_required">キーストアパスワードが必要です</string>
+    <string name="no_private_key_entry_found">このキーストア内に秘密鍵エントリが見つかりません</string>
+    <string name="unlock_at_least_one_key">インポートするには少なくとも1つのキーのロックを解除してください</string>
+    <string name="this_key_is_locked">このキーはロックされています</string>
+    <string name="builtin_key_cant_be_edited">組み込みキーは編集できません</string>
+    <string name="keystore_needs_at_least_one_entry">キーストアには少なくとも1つのエントリが必要です</string>
+    <string name="unlock_first_or_remove">最初に "%1$s" のロックを解除するか、削除してください</string>
+    <string name="a_file_with_this_name_already_exists">この名前のファイルは既に存在します</string>
+    <string name="keystore_has_no_key_entries">このキーストアにはキーエントリがありません</string>
+    <string name="cant_unlock_key_with_saved_password">保存されたパスワードでキー "%1$s" のロックを解除できません</string>
+    <string name="verification_failed_nothing_changed">検証に失敗しました。変更はありません</string>
+    <string name="cant_write_keystore_file">キーストアファイルを書き込めません</string>
+    <string name="extracting_app_name">%1$s を抽出中…</string>
+    <string name="builtin_key_cant_be_deleted">組み込みデバッグキーは削除できません</string>
+    <string name="cant_open_editor_here">ここでエディタを開くことはできません</string>
+    <string name="converting_type_info">%1$s を %2$s に変換中。</string>
+    <string name="single_password_info">%1$s はファイル全体で1つのパスワードを使用します。</string>
+    <string name="name_cant_be_empty">名前を空にすることはできません</string>
+    <string name="file_name_cant_be_empty">ファイル名を空にすることはできません</string>
+    <string name="file_name_invalid_characters">ファイル名に無効な文字が含まれています</string>
+    <string name="keystore_updated">キーストアを更新しました</string>
+    <string name="keystore_file_not_found">キーストアファイルが見つかりません</string>
+    <string name="no_certificate_found">証明書が見つかりません</string>
+    <string name="available">利用可能</string>
+    <string name="cert_single">1 証明書</string>
+    <string name="cert_plural">%1$d 証明書</string>
+    <string name="label_copied">%1$s をコピーしました</string>
+    <string name="keystore_file_not_found_exclamation">キーストアファイルが見つかりません！</string>
+    <string name="cant_create_folder">フォルダを作成できません</string>
+    <string name="share_keystore">キーストアを共有</string>
+    <string name="share_failed">共有失敗: %1$s</string>
+    <string name="copied">コピーしました</string>
+    <string name="permissions_help">危険な権限にはユーザーの承認が必要です。</string>
+    <string name="receivers_help">エクスポートされたレシーバーは他のアプリからのブロードキャストを受信できます。</string>
+    <string name="providers_help">エクスポートされたプロバイダーは他のアプリからアクセス可能です。</string>
+    <string name="activities_help">エクスポートされたアクティビティは他のアプリから開くことができます。</string>
+    <string name="services_help">エクスポートされたサービスは他のアプリから開始できます。</string>
+    <string name="metadata_help">マニフェストからのアプリケーションメタデータ。</string>
+    <string name="search_permissions">権限を検索</string>
+    <string name="search_receivers">レシーバーを検索</string>
+    <string name="search_providers">プロバイダーを検索</string>
+    <string name="search_activities">アクティビティを検索</string>
+    <string name="search_services">サービスを検索</string>
+    <string name="search_metadata">メタデータを検索</string>
+    <string name="dangerous">危険</string>
+    <string name="normal">標準</string>
+    <string name="signature">署名</string>
+    <string name="other_filter">その他</string>
+    <string name="all">すべて</string>
+    <string name="exported">エクスポート済み</string>
+    <string name="private_visibility">非公開</string>
+    <string name="version_format">バージョン %1$s (%2$d)</string>
+    <string name="no_notes">メモなし</string>
+    <string name="no_releases_yet">リリースはまだありません</string>
+    <string name="failed_load_changelog">変更ログの読み込みに失敗しました。</string>
+    <string name="last_checked_format">最終確認: %1$s</string>
+    <string name="never">未確認</string>
+    <string name="check_failed">確認失敗</string>
+    <string name="update_available">アップデートが利用可能です</string>
+    <string name="up_to_date">最新の状態です</string>
+    <string name="whats_new_header">新機能:
+</string>
+    <string name="download_now">今すぐダウンロード</string>
+    <string name="no_browser_found">ブラウザが見つかりません</string>
+    <string name="please_allow_storage_access">ストレージへのアクセスを許可してください。</string>
+    <string name="count_format">%1$d %2$s</string>
+    <string name="splits_header_format">分割 · %1$d</string>
+    <string name="label_package">パッケージ</string>
+    <string name="label_version">バージョン</string>
+    <string name="label_build">ビルド</string>
+    <string name="label_installed">インストール済み</string>
+    <string name="label_updated">更新日時</string>
 </resources>

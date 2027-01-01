@@ -1,81 +1,39 @@
-<resources>
-    <!--  App  -->
-    <string name="app_header" translatable="false">Mergify</string>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="paste_path">Pfad hier einfügen</string>
     <string name="merge_button">Zusammenführen</string>
     <string name="extract_from_apps_installed">Aus Apps extrahieren</string>
     <string name="select_app">App auswählen</string>
-    <string name="search_app">App suchen...</string>
     <string name="confirm_app">Bestätigen</string>
     <string name="cancel_app">Abbrechen</string>
-    <string name="logs_hint">Protokolle erscheinen hier...</string>
     <string name="built_by">Mit 🤍 erstellt von szn</string>
-
-    <!--  Theme  -->
     <string name="theme_system">System (Standard)</string>
     <string name="theme_light">Hell</string>
     <string name="theme_dark">Dunkel</string>
     <string name="theme_mode">Design-Modus</string>
-    <string name="material_you_switch">Material You</string>
-    <string name="pure_black_switch">Reines Schwarz</string>
-
-    <!--  Settings  -->
     <string name="setting_header">Einstellungen</string>
-    <string name="general_subheader">Allgemein</string>
-    <string name="automation_subheader">Automatisierung</string>
-    <string name="signing_subheader">Signierung</string>
-
-    <!--  Auto Detect  -->
+    <string name="general">Allgemein</string>
     <string name="title_auto_detect">Automatische Erkennung</string>
-    <string name="desc_auto_detect">Passt die App automatisch basierend auf Ihren Geräteeinstellungen an.</string>
+    <string name="desc_auto_detect">Automatische Erkennung verwendet die APK-Splits, die zu Ihrem Gerät passen. Automatische Konfiguration ermöglicht Ihnen die Festlegung von Regeln für ABI, DPI und Sprache.</string>
     <string name="select_mode">Modus auswählen</string>
     <string name="mode_disabled">Deaktiviert</string>
     <string name="mode_from_device">Vom Gerät</string>
-    <string name="mode_custom">Benutzerdefiniert</string>
-
-    <!--  Detection Rules  -->
-    <string name="header_detection_rules">Erkennungsregeln</string>
-    <string name="desc_detection_rules">Wählen Sie, was erkannt werden soll und wie die Einstellungen angewendet werden.</string>
-
-    <!--  Auto Configuration  -->
     <string name="title_auto_config">Automatische Konfiguration</string>
-    <string name="label_abi">ABI</string>
-    <string name="label_dpi">DPI</string>
-    <string name="label_language">Sprache</string>
-    <string name="info_auto_config">Die automatische Konfiguration verwendet die obigen Regeln, um APK-Splits automatisch auszuwählen. Deaktivieren Sie sie, um APK-Splits während des Zusammenführens manuell auszuwählen. Es werden nur Regeln angewendet, die auf \"Vom Gerät\" oder \"Benutzerdefiniert\" eingestellt sind.</string>
-
-    <!--  Picker  -->
     <string name="select_picker">%1$s auswählen</string>
     <string name="search_picker">%1$s suchen</string>
-    <string name="custom_mode">Benutzerdefiniert : %1$s</string>
     <string name="search_language_hint">Sprache suchen...</string>
-
-    <!--  Auto Install  -->
     <string name="title_auto_install">Automatische Installation</string>
     <string name="desc_auto_install">Installiert die zusammengefügte APK automatisch nach Abschluss des Vorgangs.</string>
-    <string name="header_installation_options">Installationsoptionen</string>
-    <string name="desc_installation_options">Wählen Sie, was vor und nach der Installation geschieht.</string>
     <string name="switch_enable_auto_install">Automatische Installation aktivieren</string>
     <string name="switch_remove_existing_app">Vorhandene App entfernen</string>
     <string name="switch_delete_output_apk">Erstellte APK löschen</string>
-    <string name="info_auto_install">Die automatische Installation erfordert die Berechtigung, Anwendungen aus unbekannten Quellen zu installieren. \"Vorhandene App entfernen\" deinstalliert die aktuelle Version vor der Installation, während \"Erstellte APK löschen\" die zusammengefügte APK erst nach erfolgreicher Installation löscht.</string>
-
-    <!--  Splits  -->
     <string name="select_splits">Splits auswählen</string>
     <string name="select_splits_subtitle">Wählen Sie die zusammenzuführenden Splits aus</string>
     <string name="selected_count">%1$d/%2$d ausgewählt</string>
     <string name="select_all">Alle auswählen</string>
-
-    <!--  Signing  -->
     <string name="title_signing">Signierung</string>
-    <string name="desc_signing">Signieren Sie zusammengefügte APKs und konfigurieren Sie Signaturoptionen.</string>
-    <string name="signing_switch">Nach Zusammenführen signieren</string>
     <string name="sign_switch">APK-Datei signieren</string>
     <string name="signing_schemes">Signaturschemata</string>
-    <string name="signing_desc">Wählen Sie die Schemata aus, die beim Signieren angewendet werden sollen.</string>
     <string name="desc_signing_schemes">V1, V2, V3, V4</string>
-
-    <!--  Signature Schemes Dialog  -->
     <string name="desc_signing_schemes_dialog">Wählen Sie die zu erstellenden Signaturschemata aus.</string>
     <string name="scheme_v1_title">V1 (JAR-Signatur)</string>
     <string name="scheme_v1_desc">Kompatibel mit Android 1.6 und höher.</string>
@@ -83,96 +41,756 @@
     <string name="scheme_v2_desc">Erforderlich für Android 7.0 und höher.</string>
     <string name="scheme_v3_title">V3 (APK-Signaturschema v3)</string>
     <string name="scheme_v3_desc">Unterstützt die Rotation von Signaturzertifikaten.</string>
+    <string name="scheme_v31_title">APK Signature Scheme v3.1</string>
+    <string name="scheme_v31_desc">Enhanced key rotation supported on Android 13+</string>
     <string name="scheme_v4_title">V4 (APK-Signaturschema v4)</string>
     <string name="scheme_v4_desc">Optimiert für inkrementelle Installation.</string>
-
-    <!--  Keystore  -->
     <string name="title_keystore">Keystore</string>
-    <string name="desc_keystore">Erstellen Sie einen neuen Keystore oder importieren Sie einen vorhandenen.</string>
-    <string name="info_keystore">Der ausgewählte Keystore wird zum Signieren zusammengefügter APKs verwendet. APKs müssen vor der Installation signiert werden, es sei denn, Sie verwenden ein gerootetes Gerät mit deaktivierter Signaturprüfung.</string>
-
-    <!--  Generate Keystore  -->
     <string name="title_generate_keystore">Keystore erstellen</string>
-    <string name="desc_generate_keystore">Erstellen Sie einen neuen Keystore zum Signieren zusammengefügter APKs.</string>
+    <string name="desc_generate_keystore">Erstellen Sie einen neuen Keystore zum Signieren.</string>
     <string name="keystore_name">Keystore-Name</string>
-    <string name="hint_keystore_name">my-release</string>
     <string name="alias">Alias</string>
-    <string name="hint_alias">release</string>
-    <string name="password">Passwort</string>
-    <string name="hint_password">Passwort erstellen</string>
-    <string name="confirm_password">Passwort bestätigen</string>
-    <string name="hint_confirm_password">Passwort wiederholen</string>
     <string name="btn_generate">Erstellen</string>
-
-    <!--  Import Keystore  -->
     <string name="title_import_keystore">Keystore importieren</string>
-    <string name="desc_import_keystore">Wählen Sie einen vorhandenen Keystore zum Signieren zusammengefügter APKs aus.</string>
+    <string name="desc_import_keystore">Wählen Sie einen vorhandenen Keystore zum Signieren aus.</string>
     <string name="select_keystore_file">Keystore-Datei auswählen</string>
-    <string name="select_keystore_file_desc">Unterstützt .jks- und .p12-Dateien</string>
     <string name="keystore_password">Keystore-Passwort</string>
-    <string name="hint_keystore_password">Passwort eingeben</string>
+    <string name="hint_keystore_password">Geben Sie Ihr Passwort ein</string>
     <string name="btn_import">Importieren</string>
-
-    <!--  Processing  -->
     <string name="processing">Verarbeitung</string>
-    <string name="desc_processing">Konfigurieren Sie Verarbeitungsoptionen vor dem Zusammenführen.</string>
-    <string name="title_output_directory">Ausgabeverzeichnis</string>
-    <string name="desc_output_directory">Wählen Sie das Verzeichnis zum Speichern zusammengefügter Dateien</string>
+    <string name="desc_output_directory">Verzeichnis zum Speichern zusammengefügter Dateien auswählen</string>
     <string name="output_directory">Ausgabeverzeichnis</string>
     <string name="output_directory_default">storage/emulated/0/Download</string>
-    <string name="info_processing">Diese Optionen steuern, wie die zusammengefügte APK erstellt und verarbeitet wird.</string>
-
-    <!--  Output Name  -->
-    <string name="output_name_format_title">Dateinamensformat</string>
-    <string name="output_name_format_subtitle">Passen Sie den Namen der zusammengefügten APK mit Präfix und Suffix an.</string>
-    <string name="output_prefix_hint">Präfix</string>
-    <string name="output_prefix_helper">Text, der vor dem App-Namen hinzugefügt wird</string>
-    <string name="output_app_name_hint">App-Name</string>
-    <string name="output_suffix_hint">Suffix</string>
-    <string name="output_suffix_helper">Text, der nach dem App-Namen hinzugefügt wird</string>
-    <string name="output_preview_label">Vorschau</string>
-    <string name="output_preview_default">MeineApp.apk</string>
-    <string name="file_name_prefix_suffix">Dateiname Präfix &amp; Suffix</string>
-    <string name="file_name_prefix_suffix_default">Standard</string>
-    <string name="append_timestamps">Zeitstempel anhängen</string>
-    <string name="append_version_name">Versionsnamen anhängen</string>
-
-    <!--  Compression  -->
     <string name="compression_level">Komprimierungsstufe</string>
-    <string name="compression_level_desc">Wählen Sie eine Komprimierungsstufe für die Ausgabedatei.</string>
     <string name="compression_level_default">Standardstufe</string>
-
-    <!--  Logs  -->
-    <string name="log_type">Protokollstufe</string>
-    <string name="default_value">Standard</string>
-    <string name="log_type_default">Standard</string>
-    <string name="log_type_simple">Einfach</string>
-
-    <!--  General UI Controls  -->
-    <string name="done">Fertig</string>
     <string name="btn_save">Speichern</string>
-    <string name="features">Funktionen</string>
     <string name="selected">Ausgewählt</string>
     <string name="splits">Splits</string>
-    <string name="release_key">Release Key</string>
+    <string name="release_key">Release-Schlüssel</string>
     <string name="release_jks">release.jks</string>
     <string name="size_default">100 MB</string>
-    <string name="version_default">1.0.0</string>
     <string name="bullet">•</string>
     <string name="select_language">Sprache auswählen</string>
     <string name="language">Sprache</string>
-    <string name="language_default">System</string>
-
-    <!--  Arrays  -->
-    <string-array name="compression_levels">
-        <item>Stufe 1</item>
-        <item>Stufe 2</item>
-        <item>Stufe 3</item>
-        <item>Stufe 4</item>
-        <item>Stufe 5</item>
-        <item>Stufe 6</item>
-        <item>Stufe 7</item>
-        <item>Stufe 8</item>
-        <item>Stufe 9</item>
+    <string name="mergify">Mergify</string>
+    <string name="path_invalid">Pfad ungültig</string>
+    <string name="splits_found">%1$d Splits gefunden</string>
+    <string name="or">ODER</string>
+    <string name="clear_logs">Protokolle löschen</string>
+    <string name="logs_will_appear_here">Protokolle erscheinen hier</string>
+    <string name="loading_percent">0%</string>
+    <string name="loading_time">0s</string>
+    <string name="browse">Durchsuchen</string>
+    <string name="share">Teilen</string>
+    <string name="details">Details</string>
+    <string name="copy_log">Protokoll</string>
+    <string name="merge_details">Zusammenführungsdetails</string>
+    <string-array name="abi_list">
+        <item>armeabi</item>
+        <item>armeabi-v7a</item>
+        <item>arm64-v8a</item>
+        <item>x86</item>
+        <item>x86_64</item>
+        <item>mips</item>
+        <item>mips64</item>
     </string-array>
+    <string-array name="dpi_list">
+        <item>ldpi</item>
+        <item>mdpi</item>
+        <item>tvdpi</item>
+        <item>hdpi</item>
+        <item>xhdpi</item>
+        <item>xxhdpi</item>
+        <item>xxxhdpi</item>
+        <item>nodpi</item>
+        <item>anydpi</item>
+    </string-array>
+    <string-array name="language_list">
+        <item>Abkhazian (ab)</item>
+        <item>Afar (aa)</item>
+        <item>Afrikaans (af)</item>
+        <item>Akan (ak)</item>
+        <item>Albanian (sq)</item>
+        <item>Amharic (am)</item>
+        <item>Arabic (ar)</item>
+        <item>Aragonese (an)</item>
+        <item>Armenian (hy)</item>
+        <item>Assamese (as)</item>
+        <item>Avaric (av)</item>
+        <item>Avestan (ae)</item>
+        <item>Aymara (ay)</item>
+        <item>Azerbaijani (az)</item>
+        <item>Bambara (bm)</item>
+        <item>Bashkir (ba)</item>
+        <item>Basque (eu)</item>
+        <item>Belarusian (be)</item>
+        <item>Bengali (bn)</item>
+        <item>Bihari languages (bh)</item>
+        <item>Bislama (bi)</item>
+        <item>Bosnian (bs)</item>
+        <item>Breton (br)</item>
+        <item>Bulgarian (bg)</item>
+        <item>Burmese (my)</item>
+        <item>Catalan (ca)</item>
+        <item>Chamorro (ch)</item>
+        <item>Chechen (ce)</item>
+        <item>Chinese (zh)</item>
+        <item>Church Slavic (cu)</item>
+        <item>Chuvash (cv)</item>
+        <item>Cornish (kw)</item>
+        <item>Corsican (co)</item>
+        <item>Cree (cr)</item>
+        <item>Croatian (hr)</item>
+        <item>Czech (cs)</item>
+        <item>Danish (da)</item>
+        <item>Divehi (dv)</item>
+        <item>Dutch (nl)</item>
+        <item>Dzongkha (dz)</item>
+        <item>English (en)</item>
+        <item>Esperanto (eo)</item>
+        <item>Estonian (et)</item>
+        <item>Ewe (ee)</item>
+        <item>Faroese (fo)</item>
+        <item>Fijian (fj)</item>
+        <item>Finnish (fi)</item>
+        <item>French (fr)</item>
+        <item>Fulah (ff)</item>
+        <item>Galician (gl)</item>
+        <item>Georgian (ka)</item>
+        <item>German (de)</item>
+        <item>Greek (el)</item>
+        <item>Guarani (gn)</item>
+        <item>Gujarati (gu)</item>
+        <item>Haitian (ht)</item>
+        <item>Hausa (ha)</item>
+        <item>Hebrew (he)</item>
+        <item>Herero (hz)</item>
+        <item>Hindi (hi)</item>
+        <item>Hiri Motu (ho)</item>
+        <item>Hungarian (hu)</item>
+        <item>Interlingua (ia)</item>
+        <item>Indonesian (id)</item>
+        <item>Interlingue (ie)</item>
+        <item>Irish (ga)</item>
+        <item>Igbo (ig)</item>
+        <item>Inupiaq (ik)</item>
+        <item>Ido (io)</item>
+        <item>Icelandic (is)</item>
+        <item>Italian (it)</item>
+        <item>Inuktitut (iu)</item>
+        <item>Japanese (ja)</item>
+        <item>Javanese (jv)</item>
+        <item>Kalaallisut (kl)</item>
+        <item>Kannada (kn)</item>
+        <item>Kanuri (kr)</item>
+        <item>Kashmiri (ks)</item>
+        <item>Kazakh (kk)</item>
+        <item>Central Khmer (km)</item>
+        <item>Kikuyu (ki)</item>
+        <item>Kinyarwanda (rw)</item>
+        <item>Kirghiz (ky)</item>
+        <item>Komi (kv)</item>
+        <item>Kongo (kg)</item>
+        <item>Korean (ko)</item>
+        <item>Kuanyama (kj)</item>
+        <item>Kurdish (ku)</item>
+        <item>Lao (lo)</item>
+        <item>Latin (la)</item>
+        <item>Latvian (lv)</item>
+        <item>Limburgan (li)</item>
+        <item>Lingala (ln)</item>
+        <item>Lithuanian (lt)</item>
+        <item>Luxembourgish (lb)</item>
+        <item>Luba-Katanga (lu)</item>
+        <item>Macedonian (mk)</item>
+        <item>Malagasy (mg)</item>
+        <item>Malay (ms)</item>
+        <item>Malayalam (ml)</item>
+        <item>Maltese (mt)</item>
+        <item>Manx (gv)</item>
+        <item>Maori (mi)</item>
+        <item>Marathi (mr)</item>
+        <item>Marshallese (mh)</item>
+        <item>Mongolian (mn)</item>
+        <item>Nauru (na)</item>
+        <item>Navajo (nv)</item>
+        <item>Ndonga (ng)</item>
+        <item>Nepali (ne)</item>
+        <item>North Ndebele (nd)</item>
+        <item>Norwegian Bokmål (nb)</item>
+        <item>Norwegian Nynorsk (nn)</item>
+        <item>Norwegian (no)</item>
+        <item>Occitan (oc)</item>
+        <item>Ojibwa (oj)</item>
+        <item>Oromo (om)</item>
+        <item>Oriya (or)</item>
+        <item>Ossetian (os)</item>
+        <item>Panjabi (pa)</item>
+        <item>Pali (pi)</item>
+        <item>Persian (fa)</item>
+        <item>Polish (pl)</item>
+        <item>Portuguese (pt)</item>
+        <item>Pushto (ps)</item>
+        <item>Quechua (qu)</item>
+        <item>Romansh (rm)</item>
+        <item>Romanian (ro)</item>
+        <item>Rundi (rn)</item>
+        <item>Russian (ru)</item>
+        <item>Sango (sg)</item>
+        <item>Sanskrit (sa)</item>
+        <item>Sinhala (si)</item>
+        <item>Slovak (sk)</item>
+        <item>Slovenian (sl)</item>
+        <item>Samoan (sm)</item>
+        <item>Shona (sn)</item>
+        <item>Somali (so)</item>
+        <item>Southern Sotho (st)</item>
+        <item>Spanish (es)</item>
+        <item>Serbian (sr)</item>
+        <item>Swati (ss)</item>
+        <item>Sundanese (su)</item>
+        <item>Swedish (sv)</item>
+        <item>Tahitian (ty)</item>
+        <item>Tamil (ta)</item>
+        <item>Tatar (tt)</item>
+        <item>Telugu (te)</item>
+        <item>Tajik (tg)</item>
+        <item>Tagalog (tl)</item>
+        <item>Thai (th)</item>
+        <item>Tibetan (bo)</item>
+        <item>Tigrinya (ti)</item>
+        <item>Tonga (to)</item>
+        <item>Tsonga (ts)</item>
+        <item>Turkish (tr)</item>
+        <item>Turkmen (tk)</item>
+        <item>Twi (tw)</item>
+        <item>Uighur (ug)</item>
+        <item>Ukrainian (uk)</item>
+        <item>Urdu (ur)</item>
+        <item>Uzbek (uz)</item>
+        <item>Venda (ve)</item>
+        <item>Vietnamese (vi)</item>
+        <item>Volapük (vo)</item>
+        <item>Walloon (wa)</item>
+        <item>Welsh (cy)</item>
+        <item>Western Frisian (fy)</item>
+        <item>Wolof (wo)</item>
+        <item>Xhosa (xh)</item>
+        <item>Yiddish (yi)</item>
+        <item>Yoruba (yo)</item>
+        <item>Zhuang (za)</item>
+        <item>Zulu (zu)</item>
+    </string-array>
+    <string-array name="languages">
+        <item>System</item>
+        <item>English</item>
+        <item>العربية</item>
+        <item>Deutsch</item>
+        <item>Español</item>
+        <item>Français</item>
+        <item>हिन्दी</item>
+        <item>Indonesia</item>
+        <item>Italiano</item>
+        <item>日本語</item>
+        <item>한국어</item>
+        <item>Bahasa Melayu</item>
+        <item>Português</item>
+        <item>Русский</item>
+        <item>Türkçe</item>
+        <item>Tiếng Việt</item>
+        <item>中文</item>
+    </string-array>
+    <string-array name="language_codes">
+        <item>system</item>
+        <item>en</item>
+        <item>ar</item>
+        <item>de</item>
+        <item>es</item>
+        <item>fr</item>
+        <item>hi</item>
+        <item>id</item>
+        <item>it</item>
+        <item>ja</item>
+        <item>ko</item>
+        <item>ms</item>
+        <item>pt</item>
+        <item>ru</item>
+        <item>tr</item>
+        <item>vi</item>
+        <item>zh</item>
+    </string-array>
+    <string name="yes">Ja</string>
+    <string name="no">Nein</string>
+    <string name="unknown">Unbekannt</string>
+    <string name="not_signed">Nicht signiert</string>
+    <string name="not_installed">Nicht installiert</string>
+    <string name="none">Keine</string>
+    <string name="not_available">Nicht verfügbar</string>
+    <string name="signature_scheme_v1">V1</string>
+    <string name="signature_scheme_v2">V2</string>
+    <string name="signature_scheme_v3">V3</string>
+    <string name="signature_scheme_v31">V3.1</string>
+    <string name="signature_scheme_v4">V4</string>
+    <string name="app">App</string>
+    <string name="output">Ausgabe</string>
+    <string name="manifest">Manifest</string>
+    <string name="security">Sicherheit</string>
+    <string name="flags">Flags</string>
+    <string name="installed_info">Installierte Info</string>
+    <string name="app_name">App-Name</string>
+    <string name="package_name">Paketname</string>
+    <string name="version_name">Versionsname</string>
+    <string name="version_code">Versionscode</string>
+    <string name="min_sdk">Min SDK</string>
+    <string name="target_sdk">Target SDK</string>
+    <string name="file_name">Dateiname</string>
+    <string name="file_path">Dateipfad</string>
+    <string name="file_size">Dateigröße</string>
+    <string name="abi">ABI</string>
+    <string name="dpi">DPI</string>
+    <string name="splits_count">Anzahl Splits</string>
+    <string name="dex_count">Anzahl Dex</string>
+    <string name="resources_merged">Ressourcen zusammengeführt</string>
+    <string name="permission">Berechtigung</string>
+    <string name="receivers">Empfänger</string>
+    <string name="providers">Anbieter</string>
+    <string name="activities">Aktivitäten</string>
+    <string name="services">Dienste</string>
+    <string name="signed">Signiert</string>
+    <string name="signed_source_stamp">Signierter Quellstempel</string>
+    <string name="signer">Unterzeichner</string>
+    <string name="sha256">SHA-256</string>
+    <string name="sha1">SHA-1</string>
+    <string name="md5">MD5</string>
+    <string name="subject">Betreff</string>
+    <string name="issuer">Aussteller</string>
+    <string name="valid_from">Gültig ab</string>
+    <string name="valid_until">Gültig bis</string>
+    <string name="system_app">System-App</string>
+    <string name="updated_system_app">Aktualisierte System-App</string>
+    <string name="debuggable">Debuggbar</string>
+    <string name="allow_backups">Sicherungen zulassen</string>
+    <string name="extract_native_libs">Native Bibliotheken entpacken</string>
+    <string name="supports_rtl">Unterstützt RTL</string>
+    <string name="has_code">Hat Code</string>
+    <string name="large_heap">Großer Heap</string>
+    <string name="main_activity">Hauptaktivität</string>
+    <string name="data_path">Datenpfad</string>
+    <string name="dir_path">Verzeichnispfad</string>
+    <string name="apk_path">APK-Pfad</string>
+    <string name="uid">UID</string>
+    <string name="installed_time">Installationszeit</string>
+    <string name="last_updated">Zuletzt aktualisiert</string>
+    <string name="package_installer">Paket-Installer</string>
+    <string name="share_apk">APK teilen</string>
+    <string name="browse_with">Öffnen mit</string>
+    <string name="selected_file">Ausgewählte Datei: %1$s</string>
+    <string name="failed_to_extract">Fehler beim Extrahieren: %1$s</string>
+    <string name="failed_to_process_file">Fehler beim Verarbeiten der Datei: %1$s</string>
+    <string name="android">ANDROID</string>
+    <string name="info_package_default">Package: com.example.app</string>
+    <string name="info_version_default">Version: 1.0</string>
+    <string name="info_version_code_default">Version Code: 1</string>
+    <string name="info_min_sdk_default">Min SDK: 26</string>
+    <string name="info_target_sdk_default">Target SDK: 35</string>
+    <string name="unknown_extraction_error">Unbekannter Extraktionsfehler</string>
+    <string name="apk_file_not_found">APK-Datei nicht gefunden: %1$s</string>
+    <string name="output_name_format_title">Format des Ausgabenamens</string>
+    <string name="keep_file_original_name">Originalen Dateinamen beibehalten</string>
+    <string name="format_name_title">Formatname</string>
+    <string name="format_name_subtitle">Ausgabedateiname anpassen</string>
+    <string name="prefix_suffix">Präfix &amp; Suffix</string>
+    <string name="output_prefix_hint">Präfix</string>
+    <string name="output_prefix_helper">Text vor dem Dateinamen.</string>
+    <string name="output_suffix_hint">Suffix</string>
+    <string name="output_suffix_helper">Text nach dem Dateinamen.</string>
+    <string name="append_signing_schemes">Signaturschemata anhängen</string>
+    <string name="signing_status">Signaturstatus</string>
+    <string name="timestamp">Zeitstempel</string>
+    <string name="sdk_versions">SDK-Versionen</string>
+    <string name="preview_format">Vorschau</string>
+    <string name="preview_package_name">&lt;Package Name&gt;</string>
+    <string name="preview_version_name">&lt;Version Name&gt;</string>
+    <string name="preview_version_code">&lt;Version Code&gt;</string>
+    <string name="preview_abi">&lt;ABI&gt;</string>
+    <string name="preview_dpi">&lt;DPI&gt;</string>
+    <string name="preview_language">&lt;Language&gt;</string>
+    <string name="preview_signing_status">&lt;Signing Status&gt;</string>
+    <string name="preview_signing_schemes">&lt;Signing Schemes&gt;</string>
+    <string name="preview_timestamp">&lt;Timestamp&gt;</string>
+    <string name="preview_sdk_versions">&lt;SDK Versions&gt;</string>
+    <string name="save_to_original_path_preview">Gleich wie ursprünglicher Dateipfad</string>
+    <string name="custom_directory_path">Benutzerdefinierter Verzeichnispfad</string>
+    <string name="reorder">Neu ordnen</string>
+    <string name="fallback_option">Fallback-Option</string>
+    <string name="choose_whether_to_use_any_remaining_compatible_splits_as_a_fallback_or_show_the_split_selector_dialog">Wählen Sie, ob verbleibende kompatible Splits als Fallback verwendet werden oder der Auswahl-Dialog angezeigt wird.</string>
+    <string name="use_available_split">Verfügbaren Split verwenden</string>
+    <string name="show_split_selector">Split-Auswahl anzeigen</string>
+    <string name="deselect_all">Alle abwählen</string>
+    <string name="missing_abi">Fehlendes ABI</string>
+    <string name="missing_dpi">Fehlendes DPI</string>
+    <string name="missing_language">Fehlende Sprache</string>
+    <string name="no_matching_abi_was_found_select_a_split_instead">Kein passendes ABI gefunden, wählen Sie stattdessen einen Split.</string>
+    <string name="no_matching_dpi_was_found_select_a_split_instead">Kein passendes DPI gefunden, wählen Sie stattdessen einen Split.</string>
+    <string name="no_matching_language_was_found_select_a_split_instead">Keine passende Sprache gefunden, wählen Sie stattdessen einen Split.</string>
+    <string name="select_at_least_one_file">Wählen Sie mindestens eine Datei aus</string>
+    <string name="basic_information">Grundlegende Informationen</string>
+    <string name="required_fields_to_create_your_keystore">Erforderliche Felder zum Erstellen Ihres Keystores</string>
+    <string name="keystore_hint">z. B. MeineApp</string>
+    <string name="the_name_of_the_keystore_file">Der Name der Keystore-Datei.</string>
+    <string name="password_hint">12345678</string>
+    <string name="the_password_used_to_protect_the_keystore">Das Passwort zum Schutz des Keystores.</string>
+    <string name="repeat_password">Passwort wiederholen</string>
+    <string name="re_enter_the_password_to_confirm_it">Geben Sie das Passwort erneut ein, um es zu bestätigen.</string>
+    <string name="keystore_type">Keystore-Typ</string>
+    <string name="select_the_keystore_type_of_your_keystore">Wählen Sie den Keystore-Typ Ihres Keystores</string>
+    <string name="advanced_options">Erweiterte Optionen</string>
+    <string name="key_algorithm">Schlüsselalgorithmus</string>
+    <string name="key_size">Schlüsselgröße</string>
+    <string name="signature_algorithm">Signaturalgorithmus</string>
+    <string name="certificate_information">Zertifikatsinformationen</string>
+    <string name="subject_details_for_the_certificate">Subjektdetails für das Zertifikat.</string>
+    <string name="common_name">Common Name (CN)</string>
+    <string name="organization">Organisation</string>
+    <string name="organizational_unit">Organisationseinheit</string>
+    <string name="locality">Ort</string>
+    <string name="state_province">Bundesland/Kanton</string>
+    <string name="country">Land</string>
+    <string name="validity">Gültigkeit</string>
+    <string name="ec_curve_title">EC-Kurve</string>
+    <string-array name="rsa_key_sizes">
+        <item>1024</item>
+        <item>2048</item>
+        <item>3072</item>
+        <item>4096</item>
+    </string-array>
+    <string-array name="rsa_signature_algorithms">
+        <item>SHA256withRSA</item>
+        <item>SHA384withRSA</item>
+        <item>SHA512withRSA</item>
+    </string-array>
+    <string-array name="ec_signature_algorithms">
+        <item>SHA256withECDSA</item>
+        <item>SHA384withECDSA</item>
+        <item>SHA512withECDSA</item>
+    </string-array>
+    <string-array name="ec_key_sizes">
+        <item>secp256r1</item>
+        <item>secp384r1</item>
+        <item>secp521r1</item>
+    </string-array>
+    <string-array name="keystore_types">
+        <item>JKS</item>
+        <item>PKCS12</item>
+        <item>JCEKS</item>
+        <item>BKS</item>
+        <item>BKS-V1</item>
+        <item>UBER</item>
+        <item>BCFKS</item>
+    </string-array>
+    <string-array name="validity_options">
+        <item>1 Monat</item>
+        <item>3 Monate</item>
+        <item>6 Monate</item>
+        <item>1 Jahr</item>
+        <item>2 Jahre</item>
+        <item>3 Jahre</item>
+        <item>5 Jahre</item>
+        <item>10 Jahre</item>
+        <item>15 Jahre</item>
+        <item>20 Jahre</item>
+        <item>30 Jahre</item>
+        <item>50 Jahre</item>
+    </string-array>
+    <string name="keystore_password_helper">Das Passwort zum Öffnen des Keystores.</string>
+    <string name="keystore_edit">Bearbeiten</string>
+    <string name="keystore_info">Info</string>
+    <string name="keystore_export">Exportieren</string>
+    <string name="keystore_delete">Löschen</string>
+    <string name="entries">Einträge</string>
+    <string name="entries_subtitle">Schlüssel in diesem Keystore verwalten.</string>
+    <string name="add_entry">Eintrag hinzufügen</string>
+    <string name="delete_entry">Eintrag löschen</string>
+    <string name="key_password">Schlüssel-Passwort</string>
+    <string name="key_password_helper">Leer lassen, um das Keystore-Passwort zu verwenden. Mindestens 6 Zeichen.</string>
+    <string name="alias_helper">Wählen oder tippen Sie einen Schlüssel-Alias.</string>
+    <string name="about_version_default">Version 1.0.0 (1)</string>
+    <string name="about_description">Mergify kombiniert Split-APKs zu einer einzigen APK-Datei, die einfacher zu sichern, zu übertragen und zu installieren ist.
+
+Apps werden oft in mehreren Teilen bereitgestellt, wie z. B. eine Basis-APK plus Zusatzdateien für die Architektur, Bildschirmdichte und Sprache Ihres Geräts. Mergify fügt diese Teile zusammen, signiert das Ergebnis und hilft Ihnen bei der Installation, alles direkt auf Ihrem Gerät.</string>
+    <string name="about">Über</string>
+    <string name="developer_name">szn1205</string>
+    <string name="developer_subtitle">Ersteller von Mergify</string>
+    <string name="source_code">Quellcode</string>
+    <string name="view_repository">Repository anzeigen</string>
+    <string name="donate">Spenden</string>
+    <string name="donate_subtitle">Unterstützen Sie Mergify über SociaBuzz</string>
+    <string name="license">Lizenz</string>
+    <string name="license_subtitle">Apache License 2.0</string>
+    <string name="disclaimer">Haftungsausschluss</string>
+    <string name="disclaimer_description">Mergify ist ein Werkzeug zum Zusammenführen von Split-APKs für den persönlichen Gebrauch, wie Sicherung, Testen und Installation auf eigenen Geräten.
+
+Verwenden Sie es nur für Apps, die Ihnen gehören oder für die Sie eine Änderungserlaubnis haben. Nutzen Sie es nicht für Raubkopien, Weiterverbreitung oder illegale Aktivitäten.
+
+Sie sind für die Nutzung von Mergify verantwortlich. Der Entwickler befürwortet keinen Missbrauch. Die App wird \'wie besehen\' ohne Garantie bereitgestellt.</string>
+    <string name="title_appearance">Erscheinungsbild</string>
+    <string name="title_device_installation">Gerät &amp; Installation</string>
+    <string name="last_checked_never">Zuletzt geprüft: nie</string>
+    <string name="whats_new">Was gibt\'s Neues</string>
+    <string name="check_updates">Auf Updates prüfen</string>
+    <string name="checking">Wird geprüft...</string>
+    <string name="about_mergify">Über Mergify</string>
+    <string name="credits_and_more">Mitwirkende und mehr</string>
+    <string name="preferences">Einstellungen</string>
+    <string name="general_subtitle">Sprache, Verhalten und mehr</string>
+    <string name="appearance_subtitle">Design, Farben und Benutzeroberfläche</string>
+    <string name="merging">Zusammenführen</string>
+    <string name="device_installation_subtitle">Automatische Erkennung, Installationsoptionen</string>
+    <string name="apk_signing">APK-Signierung</string>
+    <string name="apk_signing_subtitle">Keystore- und Signaturoptionen</string>
+    <string name="processing_subtitle">Komprimierung, Extraktion und mehr</string>
+    <string name="files_and_storage">Dateien &amp; Speicher</string>
+    <string name="files_and_storage_subtitle">Ausgabeverzeichnis, temporäre Dateien</string>
+    <string name="history">Verlauf</string>
+    <string name="history_subtitle">Verlauf und Protokolle verwalten</string>
+    <string name="back">Zurück</string>
+    <string name="report_a_bug">Fehler melden</string>
+    <string name="search_settings">Einstellungen suchen</string>
+    <string name="accent_color">Akzentfarbe</string>
+    <string name="use_system_color">Systemfarbe verwenden</string>
+    <string-array name="accent_names">
+        <item>Standard</item>
+        <item>Blau</item>
+        <item>Teal</item>
+        <item>Grün</item>
+        <item>Gelb</item>
+        <item>Orange</item>
+        <item>Rot</item>
+        <item>Rosa</item>
+        <item>Violett</item>
+        <item>Indigo</item>
+        <item>Cyan</item>
+        <item>Braun</item>
+    </string-array>
+    <string name="tap_copy_info">Tippen Sie auf einen Wert zum Kopieren oder halten Sie gedrückt, um bestimmten Text auszuwählen.</string>
+    <string name="permissions">Berechtigungen</string>
+    <string name="metadata">Metadaten</string>
+    <string name="close">Schließen</string>
+    <string name="copy_all">Alle kopieren</string>
+    <string name="at_least_1_option_selected">Mindestens 1 Option ausgewählt</string>
+    <string name="reorder_helper">Ankreuzen zum Einschließen, ziehen zum Umordnen</string>
+    <string name="reset_order">Reihenfolge zurücksetzen</string>
+    <string name="edit_keystore">Keystore bearbeiten</string>
+    <string name="section_format">FORMAT</string>
+    <string name="current">Aktuell</string>
+    <string name="convert_to">Konvertieren in</string>
+    <string name="keep">Beibehalten</string>
+    <string name="convert_format_info">Wählen Sie ein Format zum Konvertieren der Datei. Schlüssel und Zertifikat bleiben gleich.</string>
+    <string name="keystore_edit_info">Das Ändern eines Alias oder Passworts schreibt die Keystore-Datei neu.</string>
+    <string name="tap_to_change">Tippen zum Ändern</string>
+    <string name="import_entries_info">Alle Einträge werden importiert. Einträge ohne korrektes Passwort werden aufbewahrt, können aber nicht signiert werden.</string>
+    <string name="type">Typ</string>
+    <string name="next_expiry">Nächstes Ablaufdatum</string>
+    <string name="date_added">Hinzugefügt am</string>
+    <string name="last_modified">Zuletzt geändert</string>
+    <string name="section_entry">EINTRAG</string>
+    <string name="section_key">SCHLÜSSEL</string>
+    <string name="section_issued_to">AUSGESTELLT FÜR (SUBJEKT)</string>
+    <string name="common_name_cn">Common Name (CN)</string>
+    <string name="organization_o">Organisation (O)</string>
+    <string name="org_unit_ou">Organisationseinheit (OU)</string>
+    <string name="locality_l">Ort (L)</string>
+    <string name="state_st">Bundesland (ST)</string>
+    <string name="country_c">Land (C)</string>
+    <string name="section_issued_by">AUSGESTELLT VON (AUSSTELLER)</string>
+    <string name="validity_status">Gültigkeitsstatus</string>
+    <string name="certificate_version">Zertifikatsversion</string>
+    <string name="serial_number">Seriennummer</string>
+    <string name="section_fingerprints">FINGERABDRÜCKE</string>
+    <string name="sha1_fingerprint">SHA-1 Fingerprint</string>
+    <string name="sha256_fingerprint">SHA-256 Fingerprint</string>
+    <string name="section_additional">ZUSÄTZLICH</string>
+    <string name="private_key_availability">Verfügbarkeit des privaten Schlüssels</string>
+    <string name="public_key">Öffentlicher Schlüssel</string>
+    <string name="certificate_signature">Zertifikatssignatur</string>
+    <string name="subject_alternative_names">Alternative Subjektnamen (SAN)</string>
+    <string name="copy">Kopieren</string>
+    <string name="clear">Löschen</string>
+    <string name="sort">Sortieren</string>
+    <string name="delete_keystore_title">Keystore löschen?</string>
+    <string name="delete_keystore_message">Dies kann nicht rückgängig gemacht werden. Mit diesem Schlüssel signierte Apps können nicht mit einem anderen aktualisiert werden.</string>
+    <string name="browse_directory">Verzeichnis durchsuchen</string>
+    <string name="leave_empty_original_path">Leer lassen, um automatisch den ursprünglichen Pfad zu verwenden.</string>
+    <string name="custom_validity">Benutzerdefinierte Gültigkeit</string>
+    <string name="set_validity_start_expiry">Legen Sie fest, wann das Zertifikat beginnt und abläuft.</string>
+    <string name="start">START</string>
+    <string name="date">Datum</string>
+    <string name="select_date">Datum auswählen</string>
+    <string name="time">Uhrzeit</string>
+    <string name="select_time">Uhrzeit auswählen</string>
+    <string name="expiry">ABLAUF</string>
+    <string name="selected_alias_used_for_signing">Dieser ausgewählte Alias wird zum Signieren verwendet</string>
+    <string name="drag_to_reorder">Ziehen zum Umordnen</string>
+    <string name="locked">Gesperrt</string>
+    <string name="leave_empty_use_keystore_password">Leer lassen, um das Keystore-Passwort zu verwenden</string>
+    <string name="section_install">INSTALLATION</string>
+    <string name="more_options">Weitere Optionen</string>
+    <string name="theme">Design</string>
+    <string name="system_default">Systemstandard</string>
+    <string name="options">Optionen</string>
+    <string name="stop">Stopp</string>
+    <string name="extracting_please_wait">Wird extrahiert, bitte warten...</string>
+    <string name="path_field_is_empty">Pfadfeld ist leer!</string>
+    <string name="path_valid_toast">Pfad gültig</string>
+    <string name="search_apps_count">%1$d %2$s suchen</string>
+    <string name="apps_plural">Apps</string>
+    <string name="sort_name_asc">Name (A–Z)</string>
+    <string name="sort_name_desc">Name (Z–A)</string>
+    <string name="sort_size_desc">Größe (größte)</string>
+    <string name="sort_size_asc">Größe (kleinste)</string>
+    <string name="sort_splits_desc">Meiste Splits</string>
+    <string name="sort_updated_desc">Kürzlich aktualisiert</string>
+    <string name="splits_meta_format">%1$d Splits · %2$s</string>
+    <string name="output_file_not_found">Ausgabedatei nicht gefunden</string>
+    <string name="failed_with_message">Fehlgeschlagen: %1$s</string>
+    <string name="no_logs_to_copy">Keine Protokolle zum Kopieren</string>
+    <string name="logs_copied">Protokolle kopiert</string>
+    <string name="merge_in_progress">Zusammenführen läuft noch, bitte warten Sie einen Moment.</string>
+    <string name="failed_create_output_file">Ausgabedatei konnte nicht erstellt werden</string>
+    <string name="failed_open_output_stream">Ausgabestrom konnte nicht geöffnet werden</string>
+    <string name="success_with_name">Erfolg: %1$s</string>
+    <string name="out_of_memory">Nicht genügend Speicher (Datei zu groß)</string>
+    <string name="cant_open_file">Datei kann nicht geöffnet werden</string>
+    <string name="theme_mode_pure_black">Reines Schwarz</string>
+    <string name="theme_info_message">Akzentfarbe: wird für Schaltflächen, Schalter und Hervorhebungen verwendet.
+
+Systemfarbe verwenden: übernimmt die Akzentfarbe Ihres Hintergrundbilds.
+
+Material You: färbt auch Hintergründe und Karten ein.</string>
+    <string name="custom_selected_count">Benutzerdefiniert: %1$d ausgewählt</string>
+    <string name="output_info_message">Ausgabeverzeichnis: wo zusammengefügte APKs gespeichert werden.
+
+Dateinamensformat: Präfix, Suffix und Teile des Dateinamens auswählen.</string>
+    <string name="options_info_message">Native Libs entpacken: Native Bibliotheken werden bei der Installation entpackt.
+
+Komprimierungsstufe: 1 ist am schnellsten, 9 erzeugt die kleinste Datei.</string>
+    <string name="path_error_access_revoked">Zugriff widerrufen, erneut auswählen</string>
+    <string name="path_error_folder_not_found">Ordner nicht gefunden</string>
+    <string name="path_error_not_a_folder">Kein Ordner</string>
+    <string name="path_error_no_write_access">Kein Schreibzugriff</string>
+    <string name="path_error_must_start_with_slash">Pfad muss mit / beginnen</string>
+    <string name="at_least_1_option_must_be_selected">Mindestens 1 Option muss ausgewählt werden</string>
+    <string name="signing_failed_with_message">Signierung fehlgeschlagen: %1$s</string>
+    <string name="private_key_not_found_debug">PrivateKey oder Zertifikat nicht in debug.keystore gefunden!</string>
+    <string name="signing_info_message">Die Signierung versieht die zusammengefügte APK mit Ihrer Signatur. Android installiert keine unsignierten APKs.</string>
+    <string name="keystore_info_message">Ein Keystore schützt Ihre Signaturschlüssel mit einem Passwort. Sichere ihn gut ab.</string>
+    <string name="required">Erforderlich</string>
+    <string name="contains_invalid_characters">Enthält ungültige Zeichen</string>
+    <string name="at_least_6_characters">Mindestens 6 Zeichen</string>
+    <string name="password_doesnt_match">Passwörter stimmen nicht überein</string>
+    <string name="keystore_created">Keystore erstellt: %1$s</string>
+    <string name="alias_already_used">Alias bereits verwendet</string>
+    <string name="use_2_letters_country">Verwenden Sie 2 Buchstaben (z. B. DE, US)</string>
+    <string name="country_must_be_2_letters">"%1$s": Land muss aus 2 Buchstaben bestehen</string>
+    <string name="invalid_validity_period">"%1$s": ungültige Gültigkeitsdauer</string>
+    <string name="select_keystore_first">Wählen Sie zuerst einen Keystore</string>
+    <string name="password_required">Passwort erforderlich</string>
+    <string name="imported_type">Importiert (%1$s)</string>
+    <string name="import_failed">Import fehlgeschlagen</string>
+    <string name="entries_count">%1$d Einträge</string>
+    <string name="ready">Bereit</string>
+    <string name="wrong_key_password">Falsches Schlüssel-Passwort</string>
+    <string name="cannot_delete_old_temp_file">Alte temporäre Datei kann nicht gelöscht werden: %1$s</string>
+    <string name="cannot_replace_apk">%1$s kann nicht ersetzt werden</string>
+    <string name="cannot_move_signed_apk">Signierte APK kann nicht verschoben werden: %1$s</string>
+    <string name="input_output_must_be_different">Eingabe- und Ausgabe-APK müssen unterschiedliche Dateien sein</string>
+    <string name="no_signing_scheme_enabled">Kein Signaturschema aktiviert. Wählen Sie mindestens eines aus.</string>
+    <string name="v4_needs_v2_or_v3">V4 erfordert zusätzlich die Aktivierung von V2 oder V3.</string>
+    <string name="max_entries_reached">Maximal %1$d Einträge</string>
+    <string name="entry_removed_press_save">Eintrag entfernt, zum Übernehmen Speichern drücken</string>
+    <string name="custom">Benutzerdefiniert</string>
+    <string name="select_start_date">Startdatum auswählen</string>
+    <string name="select_start_time">Startzeit auswählen</string>
+    <string name="select_expiry_date">Ablaufdatum auswählen</string>
+    <string name="select_expiry_time">Ablaufzeit auswählen</string>
+    <string name="expiry_must_be_after_start">Ablauf muss nach dem Start liegen</string>
+    <string name="until_date">Bis %1$s</string>
+    <string name="at_least_one_entry_required">Mindestens ein Eintrag erforderlich</string>
+    <string name="alias_required">Alias erforderlich</string>
+    <string name="duplicate_alias">Doppelter Alias: %1$s</string>
+    <string name="cannot_create_directory">Verzeichnis kann nicht erstellt werden</string>
+    <string name="file_already_exists">"%1$s" existiert bereits</string>
+    <string name="cannot_read_selected_file">Ausgewählte Datei kann nicht gelesen werden</string>
+    <string name="keystore_password_required">Keystore-Passwort erforderlich</string>
+    <string name="no_private_key_entry_found">Kein privater Schlüsseleintrag in diesem Keystore gefunden</string>
+    <string name="unlock_at_least_one_key">Entsperren Sie mindestens einen Schlüssel zum Importieren</string>
+    <string name="this_key_is_locked">Dieser Schlüssel ist gesperrt</string>
+    <string name="builtin_key_cant_be_edited">Der integrierte Schlüssel kann nicht bearbeitet werden</string>
+    <string name="keystore_needs_at_least_one_entry">Ein Keystore benötigt mindestens einen Eintrag</string>
+    <string name="unlock_first_or_remove">Entsperren Sie zuerst "%1$s" oder entfernen Sie ihn</string>
+    <string name="a_file_with_this_name_already_exists">Eine Datei mit diesem Namen existiert bereits</string>
+    <string name="keystore_has_no_key_entries">Dieser Keystore enthält keine Schlüsseleinträge</string>
+    <string name="cant_unlock_key_with_saved_password">Schlüssel "%1$s" kann nicht mit dem gespeicherten Passwort entsperrt werden</string>
+    <string name="verification_failed_nothing_changed">Überprüfung fehlgeschlagen, nichts wurde geändert</string>
+    <string name="cant_write_keystore_file">Keystore-Datei kann nicht geschrieben werden</string>
+    <string name="extracting_app_name">%1$s wird extrahiert…</string>
+    <string name="builtin_key_cant_be_deleted">Der integrierte Debug-Schlüssel kann nicht gelöscht werden</string>
+    <string name="cant_open_editor_here">Editor kann hier nicht geöffnet werden</string>
+    <string name="converting_type_info">Konvertierung von %1$s in %2$s. Schlüssel und Zertifikat bleiben gleich.</string>
+    <string name="single_password_info">%1$s verwendet ein Passwort für die gesamte Datei.</string>
+    <string name="name_cant_be_empty">Name darf nicht leer sein</string>
+    <string name="file_name_cant_be_empty">Dateiname darf nicht leer sein</string>
+    <string name="file_name_invalid_characters">Dateiname enthält ungültige Zeichen</string>
+    <string name="keystore_updated">Keystore aktualisiert</string>
+    <string name="keystore_file_not_found">Keystore-Datei nicht gefunden</string>
+    <string name="no_certificate_found">Kein Zertifikat gefunden</string>
+    <string name="available">Verfügbar</string>
+    <string name="cert_single">1 Zertifikat</string>
+    <string name="cert_plural">%1$d Zertifikate</string>
+    <string name="label_copied">%1$s kopiert</string>
+    <string name="keystore_file_not_found_exclamation">Keystore-Datei nicht gefunden!</string>
+    <string name="cant_create_folder">Ordner kann nicht erstellt werden</string>
+    <string name="share_keystore">Keystore teilen</string>
+    <string name="share_failed">Teilen fehlgeschlagen: %1$s</string>
+    <string name="copied">Kopiert</string>
+    <string name="permissions_help">Gefährliche Berechtigungen erfordern die Zustimmung des Benutzers.</string>
+    <string name="receivers_help">Exportierte Empfänger können Übertragungen von anderen Apps empfangen.</string>
+    <string name="providers_help">Exportierte Anbieter können von anderen Apps aufgerufen werden.</string>
+    <string name="activities_help">Exportierte Aktivitäten können von anderen Apps geöffnet werden.</string>
+    <string name="services_help">Exportierte Dienste können von anderen Apps gestartet werden.</string>
+    <string name="metadata_help">Anwendungs-Metadaten aus dem Manifest.</string>
+    <string name="search_permissions">Berechtigungen suchen</string>
+    <string name="search_receivers">Empfänger suchen</string>
+    <string name="search_providers">Anbieter suchen</string>
+    <string name="search_activities">Aktivitäten suchen</string>
+    <string name="search_services">Dienste suchen</string>
+    <string name="search_metadata">Metadaten suchen</string>
+    <string name="dangerous">Gefährlich</string>
+    <string name="normal">Normal</string>
+    <string name="signature">Signatur</string>
+    <string name="other_filter">Sonstige</string>
+    <string name="all">Alle</string>
+    <string name="exported">Exportiert</string>
+    <string name="private_visibility">Privat</string>
+    <string name="version_format">Version %1$s (%2$d)</string>
+    <string name="no_notes">Keine Hinweise</string>
+    <string name="no_releases_yet">Noch keine Veröffentlichungen</string>
+    <string name="failed_load_changelog">Änderungsprotokoll konnte nicht geladen werden.</string>
+    <string name="last_checked_format">Zuletzt geprüft: %1$s</string>
+    <string name="never">nie</string>
+    <string name="check_failed">Prüfung fehlgeschlagen</string>
+    <string name="update_available">Update verfügbar</string>
+    <string name="up_to_date">Auf dem neuesten Stand</string>
+    <string name="whats_new_header">Was gibt\'s Neues:
+</string>
+    <string name="download_now">Jetzt herunterladen</string>
+    <string name="no_browser_found">Kein Browser gefunden</string>
+    <string name="please_allow_storage_access">Bitte erlauben Sie den Speicherzugriff.</string>
+    <string name="count_format">%1$d %2$s</string>
+    <string name="splits_header_format">SPLITS · %1$d</string>
+    <string name="label_package">Paket</string>
+    <string name="label_version">Version</string>
+    <string name="label_build">Build</string>
+    <string name="label_installed">Installiert</string>
+    <string name="label_updated">Aktualisiert</string>
 </resources>
