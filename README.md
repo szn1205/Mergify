@@ -1,559 +1,188 @@
-# 🚀 Mergify: APK Splits Merger
+<div align="center">
 
-An open-source Android application for rebuilding split APK packages into a single, signed,
-installable APK directly on your device.
+# 🚀 Mergify
 
-Mergify supports **APKS, XAPK, and APKM** packages, automatically detects available split APK
-components, and provides flexible controls for device configuration, split selection, APK signing,
-output customization, and installation.
+### APK Splits Merger for Android
 
-Whether you want to automatically configure your APK based on your device or manually select the
-exact splits you want to include, Mergify gives you full control over the APK reconstruction
-process.
+Turn **APKS, XAPK, and APKM** packages into a single APK, directly on your device.
 
----
+<sub>Requires Android 10 or higher</sub><br><br>
 
-## 🔗 Project Links
+[![Stars](https://img.shields.io/github/stars/szn0506/Merger-App?style=for-the-badge&label=Stars)](https://github.com/szn0506/Merger-App/stargazers)
+[![Downloads](https://img.shields.io/github/downloads/szn0506/Merger-App/total?style=for-the-badge&label=Downloads)](https://github.com/szn0506/Merger-App/releases)
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue?style=for-the-badge)](LICENSE)
 
-* 📦 Source Code:
-  [GitHub Repository](https://github.com/szn0506/Merger-App/tree/master)
-* 📥 Download:
-  [GitHub Releases](https://github.com/szn0506/Merger-App/releases)
+**[📥 Download](https://github.com/szn0506/Merger-App/releases)** ·
+**[✨ Features](#-features)** ·
+**[⚙️ How It Works](#️-how-it-works)** ·
+**[🔐 Permissions](#-permissions)**
 
----
 
-## ✨ Features
-
-Mergify's main functionality is organized into four major feature areas:
-
-* 🎯 **Auto Detect** — Automatically configure APK splits based on your device
-* 📲 **Auto Install** — Install the generated APK and optionally remove the existing application
-* ✍️ **Signing** — Sign generated APKs with configurable signing schemes and keystores
-* ⚙️ **Processing** — Configure APK processing, output, compression, filenames, and logs
-
-<details>
-<summary><h3>🎯 Auto Detect & Split Configuration</h3></summary>
-
-Mergify provides flexible ways to determine which APK splits should be included in the final output.
-
-### 🔍 Auto Detect
-
-When enabled, Mergify automatically detects the device configuration, including:
-
-* ABI
-* DPI
-* Language
-
-The detected configuration is then used to determine the appropriate APK splits for the generated
-output.
-
-This allows the resulting APK to be tailored to the target device without requiring manual split
-selection.
-
-### ⚙️ Auto Config
-
-Auto Config provides more granular control over split configuration.
-
-ABI, DPI, and Language can each be configured independently using options such as:
-
-* **From Device** — Automatically use the detected device configuration
-* **Disabled** — Disable the corresponding split type
-* **Custom** — Manually specify the desired configuration
-
-This allows users to combine automatic device detection with manual configuration when needed.
-
-### 🧩 Split Picker
-
-When Auto Config is disabled, Mergify provides a Split Picker before the merge process begins.
-
-Users can manually select which available APK splits should be included in the final output.
-
-This provides complete control over the components included in the generated APK.
-
-### 📦 Split APK Reconstruction
-
-Mergify is designed to rebuild split APK packages into standalone APK files.
-
-* Automatic split APK detection
-* ABI split filtering
-* DPI split filtering
-* Language split filtering
-* Standalone APK generation
-* Optional native library extraction
-* Configurable compression level
-
-### 📱 APK Import & Extraction
-
-Choose how you want to provide the APK package:
-
-* 📁 Import packages using direct file paths
-* 📱 Extract APKs directly from installed applications
-* 📂 Import packages through Android Storage Access Framework (SAF)
-
-Mergify can discover visible installed applications through Android's package visibility system. The
-application filters the available packages to identify non-system applications containing split APK
-components, allowing users to select an installed application and extract its base APK and split
-APKs for further processing.
-
-</details>
-
----
-
-<details>
-<summary><h3>📲 Auto Install</h3></summary>
-
-Mergify can automatically initiate the installation process after the APK has been successfully
-merged.
-
-### ⚡ Auto Install
-
-When enabled, Mergify requests the Android Package Installer immediately after the merge process
-completes.
-
-The final installation decision remains under the control of the user and Android's package
-installation system. Mergify only requests the installation through the appropriate Android
-permission.
-
-Mergify does not silently install applications.
-
-### 🗑️ Remove Existing App
-
-Mergify can optionally request the removal of the existing installed application before installing
-the newly generated APK.
-
-This can be useful when the generated APK has a different signing certificate from the original
-installed application.
-
-The feature uses Android's package deletion request mechanism and still requires confirmation
-through the Android system where applicable.
-
-### 🧹 Delete Output APK
-
-When enabled, Mergify automatically deletes the generated APK file from storage after the
-installation process.
-
-This option is only available when **Auto Install** is enabled.
-
-### 🔐 Installation Requirements
-
-The Auto Install feature requires permission to install applications from unknown sources.
-
-For APKs that are not signed, standard Android installation requirements still apply. Devices using
-modified environments or signature verification patches may behave differently from standard Android
-devices.
-
-</details>
-
----
-
-<details>
-<summary><h3>✍️ APK Signing</h3></summary>
-
-Mergify includes built-in APK signing configuration with support for multiple signing schemes and
-keystore management.
-
-### 🔐 Signing
-
-Signing can be enabled or disabled depending on the user's requirements.
-
-When signing is enabled, users can select the signing schemes to use:
-
-* V1
-* V2
-* V3
-* V4
-
-### 🗝️ Keystore Management
-
-Mergify allows users to manage signing keystores directly from the application.
-
-Supported operations include:
-
-* Generate a new keystore
-* Import an existing keystore
-* Select a previously imported or generated keystore
-* Use the selected keystore to sign generated APKs
-
-Currently supported keystore format:
-
-* **PKCS#12 (`.p12`)**
-
-### ⚠️ Unsigned APKs
-
-Unsigned APKs generally cannot be installed through the standard Android installation process.
-
-On modified or rooted Android environments with signature verification changes, installation
-behavior may differ from standard Android devices.
-
-Mergify itself does not include or require any signature verification bypass mechanism.
-
-</details>
-
----
-
-<details>
-<summary><h3>⚙️ Processing & Output Configuration</h3></summary>
-
-Mergify provides additional configuration options for controlling the APK reconstruction and output
-process.
-
-### 📚 Extract Native Libraries
-
-Users can enable or disable native library extraction during APK processing.
-
-This option exposes the corresponding APKEditor processing configuration directly to the user.
-
-### 📁 Output Directory
-
-Users can configure where generated APK files are stored.
-
-The default output directory is the device's **Download** folder.
-
-### 📝 File Name Customization
-
-Generated APK filenames can be customized using:
-
-* **File Name Prefix**
-* **File Name Suffix**
-* **Append Timestamp**
-* **Append Version Name**
-
-These options allow users to create more descriptive output filenames and avoid filename conflicts
-when generating multiple APKs.
-
-### 🗜️ Compression Level
-
-Users can configure the compression level used during APK output processing.
-
-### 📜 Log Level
-
-Mergify provides configurable logging levels:
-
-* **Default**
-* **Simple**
-
-The selected log level controls the amount and style of processing information displayed during APK
-reconstruction.
-
-</details>
-
----
-
-## 🎨 Appearance & Personalization
-
-Mergify provides a modern Android interface with customizable appearance options.
-
-### 🌈 Material You
-
-Mergify supports Material You and Dynamic Color on supported Android versions, allowing the
-application's interface to adapt to the device's system color palette.
-
-### 🌑 Dark Mode
-
-A dark appearance is available for users who prefer a darker interface.
-
-### 🖤 Pure Black
-
-Mergify also provides a Pure Black theme for a completely black interface.
-
-### 🌍 Multi-Language Support
-
-Mergify supports multiple languages and allows users to either follow the system language or select
-a language manually.
-
-Available languages:
-
-* System
-* English
-* العربية
-* Deutsch
-* Español
-* Français
-* हिन्दी
-* Indonesia
-* Italiano
-* 日本語
-* 한국어
-* Bahasa Melayu
-* Português
-* Русский
-* Türkçe
-* Tiếng Việt
-* 中文
-
----
-
-## 📋 Supported Formats
-
-| Format | Support |
-| ------ | ------- |
-| APKS   | ✅       |
-| XAPK   | ✅       |
-| APKM   | ✅       |
-
-Mergify is focused on processing split APK packages and reconstructing their components into a
-standalone APK.
-
----
-
-## ⚙️ How It Works
-
-A typical Mergify workflow looks like this:
-
-1. Select an **APKS, XAPK, or APKM** package, or extract APKs from an installed application.
-2. Mergify analyzes the available APK split components.
-3. Configure the desired device and split behavior using **Auto Detect**, **Auto Config**, or the *
-   *Split Picker**.
-4. Compatible ABI, DPI, and language splits are selected according to the configured options.
-5. Configure processing and output options if required.
-6. Optionally configure APK signing and select a keystore.
-7. Mergify reconstructs the selected APK components into a standalone APK.
-8. The generated APK is signed if signing is enabled.
-9. The final APK is saved to the configured output directory.
-10. If **Auto Install** is enabled, Mergify requests Android's package installer to install the
-    generated APK.
-11. If configured, the existing application can be requested for removal before installation.
-12. If **Delete Output APK** is enabled, the generated APK file is removed after the installation
-    process.
+</div>
 
 ---
 
 ## 📸 Screenshots
 
-### Main Features
-
-<img src="screenshots/MainFeatures.png" width="300"/>
-
-### Application Screens
-
+<div align="center">
 <table>
-  <tr>
-    <td align="center">
-      <a href="screenshots/MainActivity.jpeg">
-        <img src="screenshots/MainActivity.jpeg" width="200"/>
-      </a>
-    </td>
-    <td align="center">
-      <a href="screenshots/Logs.jpeg">
-        <img src="screenshots/Logs.jpeg" width="200"/>
-      </a>
-    </td>
-    <td align="center">
-      <a href="screenshots/InstalledAppsUI.jpeg">
-        <img src="screenshots/InstalledAppsUI.jpeg" width="200"/>
-      </a>
-    </td>
-    <td align="center">
-      <a href="screenshots/SettingsActivity.jpeg">
-        <img src="screenshots/SettingsActivity.jpeg" width="200"/>
-      </a>
-    </td>
-  </tr>
-  <tr>
-    <td align="center">
-      <a href="screenshots/AutoDetectActivity.jpeg">
-        <img src="screenshots/AutoDetectActivity.jpeg" width="200"/>
-      </a>
-    </td>
-    <td align="center">
-      <a href="screenshots/AutoInstallActivity.jpeg">
-        <img src="screenshots/AutoInstallActivity.jpeg" width="200"/>
-      </a>
-    </td>
-    <td align="center">
-      <a href="screenshots/SigningActivity.jpeg">
-        <img src="screenshots/SigningActivity.jpeg" width="200"/>
-      </a>
-    </td>
-    <td align="center">
-      <a href="screenshots/ProcessingActivity.jpeg">
-        <img src="screenshots/ProcessingActivity.jpeg" width="200"/>
-      </a>
-    </td>
-  </tr>
+<tr>
+<td align="center"><img src="screenshots/MainActivity.png" width="250" alt="Main"/><br><sub>Main</sub></td>
+<td align="center"><img src="screenshots/Logs.png" width="250" alt="Merge Log"/><br><sub>Merge Log</sub></td>
+<td align="center"><img src="screenshots/InstalledAppsUI.png" width="250" alt="Installed Apps"/><br><sub>Installed Apps</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="screenshots/AutoActivity.png" width="250" alt="Auto Detect &amp; Install"/><br><sub>Auto Detect &amp; Install</sub></td>
+<td align="center"><img src="screenshots/SigningActivity.png" width="250" alt="Signing"/><br><sub>Signing</sub></td>
+<td align="center"><img src="screenshots/ProcessingActivity.png" width="250" alt="Processing"/><br><sub>Processing</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="screenshots/SettingsActivity.png" width="250" alt="Settings"/><br><sub>Settings</sub></td>
+<td align="center"><img src="screenshots/AppearanceActivity.png" width="250" alt="Appearance"/><br><sub>Appearance</sub></td>
+<td align="center"><img src="screenshots/AboutActivity.png" width="250" alt="About"/><br><sub>About</sub></td>
+</tr>
 </table>
+</div>
 
-Click any screenshot to view the full-size image.
+## ✨ Features
 
----
+| | |
+| --- | --- |
+| 📦 **Flexible input**<br>Paste a path, tap the folder button, or extract from an installed app | 🎯 **Auto Detect**<br>Match ABI, DPI, and language splits to your device |
+| 🔐 **Signing**<br>V1 to V4 (incl. V3.1) with full keystore management | 📝 **Custom file names**<br>Choose and reorder the parts of the output name |
+| 🖥️ **Live log**<br>Terminal-style log with progress, timer, and stop button | 🎨 **Material 3 Expressive**<br>12 accent colors, wallpaper colors, and pure black |
+
+## ⚙️ How It Works
+
+```text
+Choose input  →  Select splits  →  Merge  →  Sign (optional)  →  Install / Share
+```
+
+After merging you can **browse** to the output, **share** it, view its **details**, or **copy the
+log**.
+
+## 🔎 Explore
+
+<details>
+<summary><b>📥 Input & installed apps</b></summary>
+<br>
+
+- Supports `APKS`, `XAPK`, and `APKM`
+- Paste a path, tap the **folder button** to pick a file (Storage Access Framework), or extract from
+  installed apps
+- Input card shows path validity or name, split count (excluding base), and size
+- Installed apps list with search, sorting, and expandable app info
+
+</details>
+
+<details>
+<summary><b>🎯 Auto Detect & split selection</b></summary>
+<br>
+
+ABI, DPI, and language can each be set to:
+
+| Mode | Behavior |
+| --- | --- |
+| **From Device** | Use your device's configuration |
+| **Custom** | Use the splits you choose |
+| **Disabled** | No filtering, use the splits available in the package |
+
+If your custom choices aren't in the package, the fallback option either shows the **split picker**
+or **uses the available splits**.
+
+</details>
+
+<details>
+<summary><b>📲 Auto Install</b></summary>
+<br>
+
+- **Auto Install:** opens Android's package installer after merging
+- **Remove Existing App:** requests uninstall of the current app first
+- **Delete Output APK:** removes the generated APK after installation (requires Auto Install)
+
+Mergify never installs silently. Android may ask you to confirm.
+
+</details>
+
+<details>
+<summary><b>🔐 Signing & keystores</b></summary>
+<br>
+
+**Formats:** JKS, PKCS12, JCEKS, BKS, BKS-V1, UBER, BCFKS
+
+- **Generate** with multiple aliases and separate keystore and key passwords
+- **Import** and unlock each entry with its own password
+- **Edit** names, passwords, and entries, or convert between formats
+- **Inspect, export, or delete** any keystore
+- **Advanced:** RSA or EC, key size, signature algorithm, certificate info, validity
+
+</details>
+
+<details>
+<summary><b>🛠️ Processing & output</b></summary>
+<br>
+
+- **Output directory:** leave empty to save next to the input file, or pick a folder
+- **Format name:** original name, package name, version name, version code, ABI, DPI, language,
+  signing status, signing schemes, timestamp, SDK versions
+- **Options:** native library extraction and compression level
+
+</details>
+
+<details>
+<summary><b>🎨 Appearance & languages</b></summary>
+<br>
+
+- Theme modes including pure black
+- Wallpaper colors or 12 preset accent colors
+- Material You toggle for tinted backgrounds and cards
+
+English · العربية · Deutsch · Español · Français · हिन्दी · Indonesia · Italiano · 日本語 · 한국어 ·
+Bahasa Melayu · Português · Русский · Türkçe · Tiếng Việt · 中文
+
+</details>
 
 ## 🔐 Permissions
 
-### `READ_EXTERNAL_STORAGE`
+| Permission | Why |
+| --- | --- |
+| `READ_EXTERNAL_STORAGE` | Read packages on supported Android versions |
+| `MANAGE_EXTERNAL_STORAGE` | Direct path input and output |
+| `REQUEST_INSTALL_PACKAGES` | Request APK installation |
+| `REQUEST_DELETE_PACKAGES` | Request removal of the existing app |
+| `INTERNET` | Check GitHub for updates |
 
-Used to read APK split packages and supported files from external storage on supported Android
-versions.
+Installed apps are found through package visibility (apps with a launcher activity).
+`QUERY_ALL_PACKAGES` is not required.
 
-### `WRITE_EXTERNAL_STORAGE`
+> [!IMPORTANT]
+> If you sign the rebuilt APK with a different key from the original, you need to uninstall the
+original app before installing it. Back up your data first.
 
-Legacy storage permission used for writing generated APK files on Android 9 (API 28) and below.
-
-### `MANAGE_EXTERNAL_STORAGE`
-
-Provides broad file-system access for direct file imports and APK output generation without relying
-exclusively on Android's document picker.
-
-### `REQUEST_INSTALL_PACKAGES`
-
-Required to request APK installation through Android's package installer.
-
-Mergify does not silently install applications. The final installation process is handled by
-Android's package installation system and may require user confirmation.
-
-### `REQUEST_DELETE_PACKAGES`
-
-Used to request removal of an existing installed application when the **Remove Existing App** option
-is enabled.
-
-Android may still require user confirmation before the application is removed.
-
-### Package Visibility
-
-Mergify uses Android's package visibility mechanism to discover visible installed applications that
-expose a launcher activity.
-
-The application filters the available packages to identify non-system applications containing split
-APK components, allowing users to select an installed application and extract its base APK and split
-APKs for further processing.
-
-Mergify does not require the broad `QUERY_ALL_PACKAGES` permission for this functionality.
-
----
-
-## 📱 Requirements
-
-* Android 10 (API 29) or higher
-* A device capable of installing APK packages
-* Permission to install applications from unknown sources when using the Auto Install feature
-
----
+> [!NOTE]
+> Unsigned APKs generally can't be installed on standard Android. Mergify does not include or
+require any signature verification bypass.
 
 ## ❤️ Open Source Credits
 
-Mergify is built using and incorporates the following open-source projects and libraries.
-
-### APKEditor — REAndroid
-
-Used for APK processing, package reconstruction, and split APK merging.
-
-Repository:
-https://github.com/REAndroid/APKEditor
-
-License:
-Apache License 2.0
-
-### ARSCLib — REAndroid
-
-Part of the APKEditor ecosystem and included through the APKEditor integration.
-
-Repository:
-https://github.com/REAndroid/ARSCLib
-
-License:
-Apache License 2.0
-
-### Android APK Signature Library — ApkSig
-
-Used for APK signing and signature generation.
-
-Repository:
-https://android.googlesource.com/platform/tools/apksig/
-
-License:
-Apache License 2.0
-
-### AndroidX AppCompat
-
-Used for Android application compatibility and UI framework support.
-
-Repository:
-https://github.com/androidx/androidx/tree/androidx-main/appcompat
-
-License:
-Apache License 2.0
-
-### Material Components for Android
-
-Used for Material Design UI components and application interface elements.
-
-Repository:
-https://github.com/material-components/material-components-android
-
-License:
-Apache License 2.0
-
-### Material Symbols
-
-Some icons used in the Mergify user interface are sourced from Google Material Symbols.
-
-Website:
-https://fonts.google.com/icons
-
-License:
-Apache License 2.0
-
-### Bouncy Castle
-
-Used for cryptographic functionality.
-
-Repository:
-https://github.com/bcgit/bc-java
-
-License:
-MIT License
-
----
-
-All third-party libraries and projects remain the property of their respective authors and
-contributors. Their use in Mergify is subject to the terms and conditions of their respective
-licenses.
-
-Testing-only dependencies, including JUnit and Espresso, are not listed above as they are used
-exclusively for application testing and are not part of the application's runtime functionality.
-
----
-
-## ⚠️ Important Notes
-
-### APK Signing
-
-When an APK is rebuilt and signed with a different signing key from the original application,
-Android treats it as a different signing identity.
-
-As a result, an existing installation of the original application may need to be removed before the
-newly generated APK can be installed.
-
-Mergify provides the **Remove Existing App** option to assist with this workflow through Android's
-package deletion request system.
-
-### Unsigned APKs
-
-Unsigned APKs generally cannot be installed through the standard Android installation process.
-
-On modified or rooted Android environments with signature verification changes, installation
-behavior may differ from standard Android devices.
-
-Mergify itself does not include or require any signature verification bypass mechanism.
-
----
+| Project | Used for | License |
+| --- | --- | --- |
+| [APKEditor](https://github.com/REAndroid/APKEditor) | Split APK merging | Apache 2.0 |
+| [ARSCLib](https://github.com/REAndroid/ARSCLib) | Used through APKEditor | Apache 2.0 |
+| [ApkSig](https://android.googlesource.com/platform/tools/apksig/) | APK signing | Apache 2.0 |
+| [AndroidX AppCompat](https://github.com/androidx/androidx/tree/androidx-main/appcompat) | Compatibility and UI | Apache 2.0 |
+| [AndroidX DocumentFile](https://github.com/androidx/androidx/tree/androidx-main/documentfile) | SAF file access | Apache 2.0 |
+| [Material Components](https://github.com/material-components/material-components-android) | UI components | Apache 2.0 |
+| [Material Symbols](https://fonts.google.com/icons) | Icons | Apache 2.0 |
+| [Bouncy Castle](https://github.com/bcgit/bc-java) | Cryptography (`bcprov`, `bcpkix`) | [Bouncy Castle License](https://www.bouncycastle.org/licence.html) (MIT-style) |
 
 ## ⚠️ Disclaimer
 
 Mergify is intended for educational, research, interoperability, and APK package management
-purposes.
-
-Users are responsible for complying with software licenses, distribution terms, copyright
-requirements, and applicable laws when processing APK packages.
-
-Mergify does not distribute third-party APKs and does not bypass Android security mechanisms.
-
-Users are responsible for ensuring that they have the necessary rights and permissions to process
-any APK packages used with the application.
-
----
+purposes. You are responsible for having the rights to process any package and for complying with
+applicable licenses and laws. Mergify does not distribute third-party APKs or bypass Android
+security mechanisms.
 
 ## 📄 License
 
-Mergify is licensed under the **Apache License, Version 2.0**.
-
-See the [`LICENSE`](LICENSE) file for the full license text.
+Licensed under the [Apache License 2.0](LICENSE).
